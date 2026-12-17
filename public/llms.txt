@@ -1,10 +1,13 @@
 # ZadarIQ
 
-> Live city guide for Zadar, Croatia — what's open right now (pharmacies, dentists, shops), public transport, parking, EV chargers, events, and city alerts. Multilingual (HR/EN/DE/IT).
+> Croatian-language editorial discoveries, trip planning and dated price comparisons alongside the Zadar city guide — what's open right now (pharmacies, dentists, shops), public transport, parking, EV chargers, events, and city alerts. Multilingual (HR/EN/DE/IT).
 
 ## Pages
 
-- [Početna / Home](/): Live "now in Zadar" dashboard with weather, alerts, situational recommendations.
+- [Otkrića / Home](/) Curated discoveries in Zadar and beyond.
+- [Usporedi cijene](/cijene) Dated retail comparisons by barcode, excluding any guarantee of inventory.
+- [Gradski vodič](/grad) City dashboard with weather, alerts and recommendations.
+- [Radar Zadar](/radar) Browse places, services and opening hours.
 - [Pretraživanje / Search](/search): Search businesses and places across Zadar.
 - [Hitno / Emergency](/emergency): Emergency numbers and on-call pharmacies/dentists.
 - [Prijevoz / Transport](/transport): Bus and ferry schedules for Zadar region.

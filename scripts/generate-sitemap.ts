@@ -3,8 +3,9 @@
 
 import { writeFileSync } from "fs";
 import { resolve } from "path";
+import { stories } from "../src/lib/discover/stories";
 
-const BASE_URL = "https://zadariq.lovable.app";
+const BASE_URL = "https://www.zadariq.city";
 const SUPABASE_URL = "https://yxfaovaigwdbziewnppx.supabase.co";
 const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4ZmFvdmFpZ3dkYnppZXducHB4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEwNjMyMzksImV4cCI6MjA4NjYzOTIzOX0.tlIFv3yq9tPRZ5Ush0SGPReLtjEEhqZ7uyX6_ypwj5g";
 
@@ -12,6 +13,10 @@ interface Entry { path: string; changefreq?: string; priority?: string; }
 
 const staticEntries: Entry[] = [
   { path: "/", changefreq: "hourly", priority: "1.0" },
+  { path: "/grad", changefreq: "hourly", priority: "0.9" },
+  { path: "/radar", changefreq: "daily", priority: "0.9" },
+  { path: "/cijene", changefreq: "weekly", priority: "0.9" },
+  ...stories.map(({ slug }) => ({ path: "/otkrice/" + slug, changefreq: "weekly", priority: "0.8" })),
   { path: "/search", changefreq: "weekly", priority: "0.7" },
   { path: "/emergency", changefreq: "weekly", priority: "0.9" },
   { path: "/transport", changefreq: "daily", priority: "0.9" },

@@ -23,13 +23,13 @@ const Index = () => {
       <PageSEO
         title="ZadarIQ — što je otvoreno u Zadru sada"
         description="Brzo pronađi otvorenu ljekarnu, zubara, dućan, prijevoz, parking i događanja u Zadru u realnom vremenu."
-        path="/"
+        path="/grad"
       />
       {/* Header */}
       <header className="sticky top-0 z-30 glass border-b border-border/50">
         <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
           <div>
-            <ZadarIQLogo />
+            <button type="button" onClick={() => navigate('/')} aria-label="Natrag na otkrića"><ZadarIQLogo /></button>
             <p className="text-[11px] text-muted-foreground mt-0.5">{t('app.subtitle')}</p>
           </div>
           <div className="flex items-center gap-2">

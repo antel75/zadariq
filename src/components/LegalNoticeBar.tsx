@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { X } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useLocation } from 'react-router-dom';
 
 const STORAGE_KEY = 'zadariq-legal-dismissed';
 
@@ -12,6 +13,7 @@ const texts = {
 };
 
 export function LegalNoticeBar() {
+  const { pathname } = useLocation();
   const { language } = useLanguage();
   const [dismissed, setDismissed] = useState(true);
 
@@ -19,7 +21,8 @@ export function LegalNoticeBar() {
     setDismissed(localStorage.getItem(STORAGE_KEY) === '1');
   }, []);
 
-  if (dismissed) return null;
+  // The discovery pages have inline source notices and a permanent notice in the footer.
+  if (dismissed || ['/', '/spremljeno', '/cijene'].includes(pathname) || pathname.startsWith('/otkrice/')) return null;
 
   const handleDismiss = () => {
     localStorage.setItem(STORAGE_KEY, '1');

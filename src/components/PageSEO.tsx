@@ -7,7 +7,7 @@ interface PageSEOProps {
   jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
-const BASE = 'https://zadariq.lovable.app';
+const BASE = 'https://www.zadariq.city';
 
 export const PageSEO = ({ title, description, path, jsonLd }: PageSEOProps) => {
   const url = `${BASE}${path}`;

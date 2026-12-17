@@ -161,3 +161,13 @@ Prije objave još treba potvrditi Vercelovu autorizaciju za pravi prostor. Cjelo
 HomeRadarBanner prikazuje Radar Zadar od ponedjeljka do subote, a samo Sunday Radar cijelu nedjelju prema Europe/Zagreb. Provjerava promjenu dana svakih 30 sekundi i pri povratku na karticu. Isti blok koristi rezidentni i turistički prikaz; uklonjena je subotnja najava i ograničenje 06–22.
 
 Dopuna: od srijede do subote Radar Zadar unutar iste kartice ima poveznicu „Otvoreno ovu nedjelju” na `/radar?layer=sunday`. Datum je nadolazeća nedjelja prema Zagrebu; bez objavljenog rasporeda prikazuje se postojeće stanje bez podataka. Ponedjeljkom i utorkom nema dodatne poveznice.
+
+## Lokalna verzija Otkrića, 18. prosinca 2026.
+
+Grana `codex/otkrica` iz GitHub main `c520783`. [Proizvod i urednički postupak](OTKRICA.md). Nova početna i priče su u `src/pages/Discover.tsx`, `src/components/discover/` i `src/lib/discover/`. Dosadašnji Index je na /grad, gradske rute i radari ostaju dostupni. Gradske stranice učitavaju se na zahtjev. Na novoj naslovnici nisu potrebni upiti prema Lovable Cloudu.
+
+Skriptom `scripts/otkrica/cjenici.py` urednik može usporediti Pevex web i Konzum 3280. Ugrađeni presjek 17. 12. 2026. ima 975 parova plus zasebno dodan CM 16. Provjeriti uvjete korištenja i svježinu izvora prije javnog objavljivanja. Nisu zakazani automatski uvoz, obavijesti ni promjene produkcije. Dojave se pripremaju kao e-pošta, a korisnički odabiri ostaju lokalno.
+
+Vite proširenje `scripts/story-cards.ts` stvara dist/otkrice/<slug>/index.html za pretpreglede poveznica. HTML i PageSEO koriste www.zadariq.city. Prije javne objave provjeriti odgovore stvarne domene za pojedine priče, sitemap i robots te povratne poveznice starih gradskih stranica. Aktivacija serverskih funkcija i dalje ide kroz Lovable.
+
+Provjere lokalne verzije prošle su za 26 Vitest testova i 9 Python testova, oba TypeScript projekta te ciljani ESLint. Produkcijski build prolazi uz izostanak bunx i postojeće CSS upozorenje. Ručno je osvježen statički sitemap uz očuvane poslovnice. Vraćene su samo automatski generirane promjene verzije MCP-a. U pregledniku se uz izolirane vanjske zahtjeve otvaraju izbornik, vodič na /grad, nedjeljni radar, devet priča te kalkulatori. To ne potvrđuje dostupnost podataka radara uživo. Ukupni lint i dalje prijavljuje 157 grešaka i 21 upozorenje u ostalim datotekama.

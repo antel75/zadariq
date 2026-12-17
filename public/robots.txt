@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://zadariq.lovable.app/sitemap.xml
+Sitemap: https://www.zadariq.city/sitemap.xml
