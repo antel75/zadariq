@@ -1,12 +1,15 @@
 const methods = new Map([
-  ...['gallery','studio','image','mine'].map(op => [op, 'GET']),
-  ...['login','submit','logout','withdraw','review','preview','moderate'].map(op => [op, 'POST']),
+  ...['gallery','studio','image','mine','download'].map(op => [op, 'GET']),
+  ...['login','submit','logout','withdraw','review','preview','moderate','downloaded','feature','printProfile'].map(op => [op, 'POST']),
 ]);
 const cookieName = '__Secure-iq_studio';
 const validToken = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{22,256}$/.test(value);
 const validId = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(value);
+const photoId = value => typeof value === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value);
 const validFormat = value => ['desktop','mobile'].includes(value);
+const validReceipt = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const isText = (value, limit) => typeof value === 'string' && value.length <= limit && !value.includes('\0');
+const validTitle = value => isText(value,70) && /[^\s\p{Cf}]/u.test(value) && !/[\p{Cc}\u2028\u2029]/u.test(value);
 const fields = (data, names) => data && typeof data === 'object' && !Array.isArray(data) &&
   Object.keys(data).length === names.length && names.every(key => Object.hasOwn(data,key));
 function check(ok, status = 400) {
@@ -26,6 +29,35 @@ function portfolio(value) {
     const url = new URL(value);
     return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
   } catch { return null; }
+}
+// The private address book never supplies public contact details implicitly.
+const channels = ['whatsapp','email','webshop'];
+function printLink(value) {
+  if (!isText(value,300) || /[\s\\\p{Cc}]|%(?![a-f0-9]{2})|%0[ad]/iu.test(value) ||
+      !/^https:\/\/(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?(?:[/?#]|$)/i.test(value)) return null;
+  const href = portfolio(value);
+  return href && href.length <= 300 && new URL(href).hostname.length <= 253 ? href : null;
+}
+function contactFor(channel,value) {
+  if (!isText(value,300) || !value) return null;
+  if (channel==='webshop') return printLink(value);
+  if (channel==='whatsapp') return /^\+[1-9][0-9]{7,14}$/.test(value) ? value : null;
+  if (channel==='email' && value.length<=254 && value.indexOf('@')<=64 &&
+      /^[a-z0-9_+-]+(?:\.[a-z0-9_+-]+)*@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(value)) return value;
+  return null;
+}
+function printProfile(value, status) {
+  check(fields(value,channels),status);
+  return Object.fromEntries(channels.map(channel=>{
+    const contact=value[channel]==='' ? '' : contactFor(channel,value[channel]);
+    check(contact!==null,status);
+    return [channel,contact];
+  }));
+}
+function printOffer(value) {
+  if (!fields(value,['channel','contact'])) return null;
+  const contact=contactFor(value.channel,value.contact);
+  return contact ? {channel:value.channel,contact} : null;
 }
 
 // Each selected format must be a signed canvas export at its native resolution.
@@ -65,18 +97,25 @@ function urls(id, action, hasMobile, hasDesktop) {
 }
 function studio(data) {
   check(typeof data?.author === 'string' && typeof data.username === 'string' && Array.isArray(data.photos), 502);
-  return {author:data.author, username:data.username, photos:data.photos.map(({id,title,status,hasMobile,hasDesktop,publishedAt}) => {
+  const profile=printProfile(data.printProfile ?? {whatsapp:'',email:'',webshop:''},502);
+  return {author:data.author, username:data.username, printProfile:profile, photos:data.photos.map(({id,title,status,hasMobile,hasDesktop,publishedAt,downloads}) => {
     check(validId(id) && typeof title === 'string' && ['pending','published','withdrawn'].includes(status),502);
-    return {id,title,status,publishedAt,...(status === 'withdrawn' ? {desktop:null,mobile:null} : urls(id,'mine',hasMobile,hasDesktop))};
+    const mobile = downloads?.mobile ?? 0, desktop = downloads?.desktop ?? 0;
+    check([mobile,desktop].every(n=>Number.isSafeInteger(n) && n>=0),502);
+    return {id,title,status,publishedAt,downloads:{mobile,desktop},
+      ...(status === 'withdrawn' ? {desktop:null,mobile:null} : urls(id,'mine',hasMobile,hasDesktop))};
   })};
 }
 function gallery(data, review) {
   check(Array.isArray(data), 502);
-  return data.map(({id,title,story,author,portfolio:link,publishedAt,status,hasMobile,hasDesktop}) => {
-    check(validId(id) && typeof title === 'string' && typeof author === 'string' &&
+  return data.map(({id,title,story,author,portfolio:link,printOffer:offer,featuredMonth,publishedAt,status,hasMobile,hasDesktop}) => {
+    check(validId(id) && (validTitle(title) || (review && status === 'pending' && title === '')) && typeof author === 'string' &&
       (hasMobile === true || hasDesktop === true) &&
       (review ? ['pending','published'].includes(status) : status === 'published' && Date.parse(publishedAt)<=Date.now()),502);
-    return {id,title,story:typeof story === 'string' ? story : '',author,portfolio:portfolio(link),publishedAt,
+    const featured = status==='published' && Date.parse(publishedAt)<=Date.now() &&
+      typeof featuredMonth==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(featuredMonth);
+    return {id,title,story:typeof story === 'string' ? story : '',author,portfolio:portfolio(link),printOffer:printOffer(offer),
+      featuredMonth:featured ? featuredMonth : null,publishedAt,
       ...(review ? {mobile:null,desktop:null,status,hasMobile,hasDesktop} : urls(id,'image',hasMobile,hasDesktop))};
   });
 }
@@ -116,7 +155,7 @@ export default async function handler(req, res) {
       res.setHeader('Allow',methods.get(op));
       return json({error:405},405);
     }
-    const imageRequest = op === 'image' || op === 'mine';
+    const imageRequest = op === 'image' || op === 'mine' || op === 'download';
     check([...query].length === (imageRequest ? 3 : 1));
     let p = imageRequest ? {id:query.get('id'),format:query.get('format')} : {};
     if (req.method === 'POST') {
@@ -133,23 +172,49 @@ export default async function handler(req, res) {
         isText(p.password,256) && [...p.password].length >= 14 && [...p.password].length <= 128);
     } else if (imageRequest || op === 'preview') {
       check(fields(p,['id','format']) && validId(p.id) && validFormat(p.format));
+      if (op === 'download') check(photoId(p.id));
+    } else if (op === 'downloaded') {
+      check(fields(p,['receipt']) && validReceipt(p.receipt));
+    } else if (op === 'feature') {
+      check(fields(p,['id','selected']) && photoId(p.id) && typeof p.selected === 'boolean');
     } else if (op === 'moderate') {
-      check(fields(p,['id','status']) && validId(p.id) && ['published','withdrawn'].includes(p.status));
+      // Only an editor publishing an untitled submission may supply a title.
+      // The RPC checks the stored title under lock before accepting the change.
+      if (fields(p,['id','status','title'])) {
+        check(p.status === 'published' && validId(p.id) && validTitle(p.title));
+        p = {...p,title:p.title.trim()};
+      } else {
+        check(fields(p,['id','status']) && validId(p.id) && ['published','withdrawn'].includes(p.status));
+      }
     } else if (op === 'withdraw') {
       check(fields(p,['id']) && validId(p.id));
+    } else if (op === 'printProfile') {
+      check(fields(p,['printProfile']));
+      p = {printProfile:printProfile(p.printProfile,400)};
     } else if (op === 'submit') {
-      check(fields(p,['title','story','portfolio','mobile','desktop','consent']) && p.consent === true &&
-        isText(p.title,70) && p.title.trim() && !/[\r\n]/.test(p.title) && isText(p.story,220) &&
+      const required = ['title','story','portfolio','mobile','desktop','consent','consentVersion'];
+      check((fields(p,required) || fields(p,[...required,'printUrl']) || fields(p,[...required,'printOffer'])) &&
+        p.consent === true && p.consentVersion === 'personal-v3' &&
+        (p.title === '' || validTitle(p.title)) && isText(p.story,220) &&
         isText(p.portfolio,300) && (!p.portfolio || portfolio(p.portfolio)));
+      if (Object.hasOwn(p,'printOffer') && p.printOffer !== null) {
+        const offer=printOffer(p.printOffer);
+        check(offer);
+        p = {...p,printOffer:offer};
+      } else if (Object.hasOwn(p,'printUrl') && p.printUrl !== '') {
+        const href = printLink(p.printUrl);
+        check(href);
+        p = {...p,printUrl:href};
+      }
       p = {...p,title:p.title.trim(),story:p.story.trim()};
     } else check(fields(p,[]));
 
     let auth;
-    if (['review','preview','moderate'].includes(op)) {
+    if (['review','preview','moderate','feature'].includes(op)) {
       auth = req.headers.authorization;
       check(typeof auth === 'string' && /^Bearer [A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(auth),401);
     }
-    if (['studio','mine','logout','withdraw','submit'].includes(op)) {
+    if (['studio','mine','logout','withdraw','submit','printProfile'].includes(op)) {
       const cookies = (req.headers.cookie || '').split(';').map(s => s.trim()).filter(s => s.startsWith(cookieName+'='));
       const token = cookies.length === 1 && cookies[0].slice(cookieName.length+1);
       if (op === 'logout') setSession(res);
@@ -176,10 +241,12 @@ export default async function handler(req, res) {
       if (data === null) setSession(res);
       return json(data === null ? null : studio(data));
     }
+    if (op === 'printProfile') return json(printProfile(data,502));
     if (op === 'gallery' || op === 'review') return json(gallery(data, op === 'review'));
     if (imageRequest || op === 'preview') {
-      const bytes = jpeg(data,p.format,true);
+      const bytes = jpeg(op === 'download' ? data?.image : data,p.format,true);
       if (op === 'preview') return json(bytes.toString('base64'));
+      if (op === 'download' && validReceipt(data.receipt)) res.setHeader('X-Photo-Receipt',data.receipt);
       res.statusCode = 200;
       res.setHeader('Content-Type','image/jpeg');
       return res.end(bytes);

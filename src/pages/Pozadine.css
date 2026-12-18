@@ -47,10 +47,21 @@
 .wall-detail {align-self:center;display:flex;flex-direction:column;gap:13px;padding-block:6px;min-width:0}
 .wall-meta strong {color:var(--pine);font-size:12px;letter-spacing:.11em;text-transform:uppercase}
 .wall-page h2 {font-size:clamp(24px,2.4vw,35px);line-height:1.12;letter-spacing:-.049em;font-weight:800}
-.wall-credit {font-weight:800;color:var(--pine);font-size:17px}
+.wall-credit {font-weight:800;color:var(--pine);font-size:17px;flex-wrap:wrap}
+.wall-credit a:hover,.wall-notes a{text-decoration:underline;text-underline-offset:3px}
+.wall-credit a+a{font-size:14px;max-width:100%;overflow-wrap:anywhere}
 .wall-credit a {display:inline-flex;gap:4px;color:inherit}
 .wall-detail p,.wall-notes p,.wall-call p,.wall-list button span {color:var(--faint);line-height:1.55;font-size:15px}
 .wall-detail p {margin-bottom:5px;text-wrap:pretty}
+.wall-story strong {font-weight:770;font-size:13px;color:var(--ink)}
+.wall-story p {white-space:pre-line;margin-top:3px}
+.wall-print {border-top:1px solid var(--line);padding-top:12px}
+.wall-print a {color:var(--pine);display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.35;font-weight:780;min-height:44px}
+.wall-print a:hover,.wall-copy:hover {text-decoration:underline;text-underline-offset:3px}
+.wall-print small {display:block;overflow-wrap:anywhere}
+.wall-copy {display:inline-flex;align-items:center;min-height:40px;gap:6px;color:var(--pine);font-size:13px;font-weight:730}
+.wall-print label {display:block;font-size:14px;font-weight:740}
+.wall-print textarea {display:block;width:100%;margin-top:7px;padding:12px;border:1px solid var(--line);border-radius:14px;background:hsl(var(--card));font-size:16px;font-weight:500;overflow-wrap:anywhere}
 .wall-detail small {color:var(--faint);font-size:13px}
 .wall-detail p[role=alert] {color:hsl(var(--destructive))}
 .wall-detail p[role=status],.wall-detail p[role=alert] {font-size:13px;margin:0}

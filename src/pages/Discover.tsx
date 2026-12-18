@@ -31,7 +31,8 @@ import { savedTripQuery, storeTripQuery } from '@/lib/discover/bookmarks';
 import { Panels, type Panel } from '@/components/discover/Panels';
 import { TripPlan } from '@/components/discover/TripPlan';
 import { Masthead } from '@/components/discover/Masthead';
-import { PhotoInvite } from '@/components/discover/PhotoInvite';
+import { PhotographerInvite, PhotoInvite } from '@/components/discover/PhotoInvite';
+import { exhibitionCalendar } from '@/lib/photos/spotlight';
 import { previewSrc } from '@/lib/photos/weekly';
 import { useWallpapers } from '@/lib/photos/useWallpapers';
 import type { GalleryEntry } from '@/lib/photos/client';
@@ -102,7 +103,8 @@ function availableGift(shot: GalleryEntry | undefined, broken: string[]) {
 
 function Home({ actions }: { actions: Actions }) {
   const x = useRef<number>();
-  const { gift, archive, fallback } = useWallpapers();
+  const { gift, archive, fallback, shots } = useWallpapers();
+  const { spotlight } = exhibitionCalendar(shots);
   const [broken, setBroken] = useState<string[]>([]);
   const [chosen, setChosen] = useState<Story | null>(null);
   const current = availableGift(gift, broken);
@@ -154,6 +156,7 @@ function Home({ actions }: { actions: Actions }) {
         </section>
         <Suspense fallback={null}><Headlines /></Suspense>
       </div>
+      {spotlight?.mode === 'editorial' && <PhotographerInvite feature={spotlight} />}
       <GuideNav radar />
       <Feed actions={actions} savedOnly={false} highlighted={item} />
     </>

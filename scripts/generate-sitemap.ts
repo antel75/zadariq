@@ -14,6 +14,8 @@ interface Entry { path: string; changefreq?: string; priority?: string; }
 
 const staticEntries: Entry[] = [
   { path: "/pozadine", changefreq: "weekly", priority: "0.8" },
+  { path: "/autori", changefreq: "weekly", priority: "0.7" },
+  { path: "/autori/zadariq", changefreq: "weekly", priority: "0.6" },
   ...launchPhotos.map(item=>({path:photoPath(item.id),changefreq:'monthly',priority:'0.7'})),
   { path: "/", changefreq: "hourly", priority: "1.0" },
   { path: "/grad", changefreq: "hourly", priority: "0.9" },

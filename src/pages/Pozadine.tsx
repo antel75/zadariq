@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { ArrowLeft, ArrowUpRight, Camera, ChevronDown, Gift, Maximize, Monitor, Smartphone, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Camera, Check, ChevronDown, Copy, Frame, Gift, Maximize, Monitor, Smartphone, X } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { PageSEO } from '@/components/PageSEO';
 import { ShareAction } from '@/components/ShareAction';
@@ -9,7 +9,39 @@ import { useWallpapers } from '@/lib/photos/useWallpapers';
 import { authorLink, formatFor, formats, previewSrc, sizes, type Format } from '@/lib/photos/weekly';
 import type { GalleryEntry } from '@/lib/photos/client';
 import { photoPath } from '@/lib/photos/collection';
+import { authorPath } from '@/lib/photos/exhibitions';
+import { printInquiry } from '@/lib/photos/print';
 import './Pozadine.css';
+
+function PrintInquiry({ shot }: { shot: GalleryEntry }) {
+  const [copy, setCopy] = useState<'idle'|'done'|'manual'>('idle');
+  const inquiry = printInquiry(shot);
+  if (!inquiry) return null;
+  const { channel, href, message } = inquiry;
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(message);
+      setCopy('done');
+    } catch { setCopy('manual'); }
+  }
+  return <aside className="wall-print" aria-label="Ispis fotografije">
+    <a href={href} target={channel === 'email' ? undefined : '_blank'} rel="noopener noreferrer"
+      aria-describedby="wall-print-hint">
+      <Frame size={18} aria-hidden/>Želim ovu fotografiju na zidu <ArrowUpRight size={17} aria-hidden/>
+    </a>
+    <small id="wall-print-hint">{channel === 'webshop'
+      ? 'Otvara se autorova web trgovina. Tamo biraš ispis i odlučuješ o narudžbi.'
+      : (channel === 'whatsapp' ? 'Otvara se WhatsApp' : 'Otvara se aplikacija za e-poštu') +
+        ' s upitom o dimenzijama i cijenama. Poruku možeš urediti i poslati izravno autoru.'}</small>
+    <button type="button" className="wall-copy" onClick={copyMessage} aria-live="polite">
+      {copy === 'done' ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
+      {copy === 'done' ? 'Upit je kopiran' : 'Kopiraj tekst upita'}
+    </button>
+    {copy === 'manual' && <label>Označi i kopiraj tekst upita
+      <textarea readOnly value={message} rows={7} onFocus={e => e.currentTarget.select()} />
+    </label>}
+  </aside>;
+}
 
 function Preview({shot,format}:{shot:GalleryEntry;format:Format}) {
   const panel=useRef<HTMLDialogElement>(null);
@@ -39,7 +71,7 @@ export default function Pozadine() {
   const [format, setFormat] = useState<Format>(() => window.innerWidth < 680 ? 'mobile' : 'desktop');
   const {gift,shots,archive,isLoading,isError,refetch}=useWallpapers();
   const found=shots.find(s=>s.id===id);
-  const shot=found || gift;
+  const shot=id ? found : gift;
   const device=shot ? formatFor(shot,format) : format;
   const chosen=sizes[device];
   const link=shot && authorLink(shot);
@@ -66,7 +98,7 @@ export default function Pozadine() {
         {isError ? 'Dio galerije trenutačno nije dostupan.' : 'Ta pozadina više nije dostupna.'}
         {isError && <button onClick={()=>refetch()}>Pokušaj ponovno</button>}
       </p>}
-      {!shot && isLoading ? <p className="wall-loading" role="status">Otvaram pozadinu…</p> : !shot ? (!isError && <p className="wall-notice">Prvi poklon je u pripremi. Ovdje ćeš moći preuzeti pozadinu s potpisom autora.</p>) :
+      {!shot && isLoading ? <p className="wall-loading" role="status">Otvaram pozadinu…</p> : !shot ? (!isError && !unavailable && <p className="wall-notice">Prvi poklon je u pripremi. Ovdje ćeš moći preuzeti pozadinu s potpisom autora.</p>) :
         <section className="wall-feature" aria-label="Odabrana pozadina">
           <Preview key={shot.id+device} shot={shot} format={device}/>
           <div className="wall-detail">
@@ -76,10 +108,14 @@ export default function Pozadine() {
                 title={shot.title} text={shot.title+' · '+credit+' · Besplatna pozadina sa ZadarIQ-a'}/>
             </div>
             <h2>{shot.title}</h2>
-            <div className="wall-credit">{credit}
+            <div className="wall-credit">
+              <Link to={authorPath(shot.author)} title="Pogledaj izložbu autora">{credit}<ArrowUpRight size={16} aria-hidden/></Link>
               {link && <a href={link.url} target="_blank" rel="noopener noreferrer">{link.label}<ArrowUpRight size={17}/></a>}
             </div>
-            {shot.story && <p>{shot.story}</p>}
+            {shot.story && <div className="wall-story">
+              <strong>Priča iza fotografije</strong>
+              <p>{shot.story}</p>
+            </div>}
             {shot.mobile && shot.desktop && <div className="wall-formats" role="group" aria-label="Format pozadine">
               {formats.map(key=>{
                 const Icon=key==='mobile'?Smartphone:Monitor;
@@ -89,8 +125,9 @@ export default function Pozadine() {
               })}
             </div>}
             <DownloadButton key={shot.id+device} shot={shot} format={device} className="iq-btn iq-yellow" long/>
-            <small>{chosen.width} × {chosen.height} px · JPG · Za osobnu upotrebu</small>
+            <small>{chosen.width} × {chosen.height} px · JPG · Samo za osobnu, nekomercijalnu upotrebu</small>
             {!shot.mobile || !shot.desktop ? <small>Autor je poklonio samo verziju za {shot.mobile ? 'mobitel' : 'računalo'}.</small> : null}
+            <PrintInquiry key={shot.id} shot={shot} />
           </div>
         </section>}
       {other.length>0 && <section className="wall-list">
@@ -106,11 +143,11 @@ export default function Pozadine() {
           <p>Preuzmi JPG za svoj uređaj. Ako se slika otvori u pregledniku, zadrži prst na njoj i spremi je u fotografije. U postavkama pozadine odaberi spremljenu sliku i prilagodi kadar tako da potpis ostane vidljiv.</p>
         </details>
         <details><summary>Kako smijem koristiti slike?<ChevronDown size={18}/></summary>
-          <p>Pozadine su poklon za osobnu upotrebu na tvojim ekranima. Sačuvaj potpis autora. Prijateljima pošalji poveznicu na galeriju, a za drugu upotrebu pitaj autora.</p>
+          <p>Postavi fotografiju kao pozadinu svojeg mobitela ili računala. Zadrži potpis autora. Za objavu, preradu, prodaju ili bilo koju drugu upotrebu traži dopuštenje autora. Prijateljima pošalji poveznicu na galeriju. <a href="mailto:kontakt@zadariq.city?subject=Prijava%20zlouporabe%20fotografije">Prijavi zlouporabu</a>.</p>
         </details>
       </div>
       <aside className="wall-call"><div><h2>Imaš pozivnicu za fotografe?</h2><p>Pokloni kadar za mobitel ili računalo i poveži svoj Instagram, trgovinu ili web.</p></div>
-        <Link className="iq-btn" to="/autori">Prijava za autore <ArrowUpRight size={17}/></Link>
+        <Link className="iq-btn" to="/autori/prijava">Prijava za autore <ArrowUpRight size={17}/></Link>
       </aside>
     </main>
     <Footer/>

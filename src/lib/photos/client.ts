@@ -1,13 +1,15 @@
+import type { PrintOffer, PrintProfile } from './print';
 
 export type GalleryEntry = {
   id:string; title:string; story:string; author:string; portfolio:string|null;
   desktop:string|null; mobile:string|null; publishedAt:string; illustration?:boolean;
-  preview?:string; portrait?:string;
+  preview?:string; portrait?:string; printOffer?:PrintOffer|null; featuredMonth?:string|null;
 };
 export type ReviewEntry = GalleryEntry & { status:'pending'|'published'; hasMobile:boolean; hasDesktop:boolean };
 export type StudioData = {
-  author:string; username:string;
-  photos:{id:string;title:string;status:'pending'|'published'|'withdrawn';mobile:string|null;desktop:string|null;publishedAt:string|null}[];
+  author:string; username:string; printProfile?:PrintProfile;
+  photos:{id:string;title:string;status:'pending'|'published'|'withdrawn';mobile:string|null;desktop:string|null;publishedAt:string|null;
+    downloads?:{mobile:number;desktop:number}}[];
 };
 
 async function request<T>(action:string, data?:Record<string,unknown>):Promise<T> {
@@ -25,6 +27,7 @@ async function request<T>(action:string, data?:Record<string,unknown>):Promise<T
 }
 export const getGallery=()=>request<GalleryEntry[]>('gallery');
 export const getStudio=()=>request<StudioData|null>('studio');
+export const savePrintProfile=(printProfile:PrintProfile)=>request<PrintProfile>('printProfile',{printProfile});
 export const redeemInvite=(code:string,password:string)=>request<StudioData>('login',{code,password});
 export const logoutStudio=()=>request<void>('logout',{});
 export const withdrawPhoto=(id:string)=>request<void>('withdraw',{id});
@@ -36,12 +39,12 @@ function base64(file:Blob):Promise<string>{
     reader.readAsDataURL(file);
   });
 }
-export async function submitPhoto(item:{title:string;story:string;portfolio:string;mobile:Blob|null;desktop:Blob|null;consent:boolean}){
+export async function submitPhoto(item:{title:string;story:string;portfolio:string;printOffer:PrintOffer|null;mobile:Blob|null;desktop:Blob|null;consent:boolean}){
   const [mobile,desktop]=await Promise.all([item.mobile && base64(item.mobile),item.desktop && base64(item.desktop)]);
-  return request<void>('submit',{...item,mobile,desktop});
+  return request<void>('submit',{...item,mobile,desktop,consentVersion:'personal-v3'});
 }
 
-async function editor<T>(action:string, data:Record<string,string>):Promise<T> {
+async function editor<T>(action:string, data:Record<string,string|boolean>):Promise<T> {
   const {supabase}=await import('@/integrations/supabase/client');
   const {data:{session}}=await supabase.auth.getSession();
   if(!session)throw Error('Prijavi se kao urednik.');
@@ -67,4 +70,6 @@ export async function reviewList():Promise<ReviewEntry[]> {
     return list;
   } catch(e){urls.forEach(u=>URL.revokeObjectURL(u));throw e;}
 }
-export const moderatePhoto=(id:string,status:'published'|'withdrawn')=>editor<void>('moderate',{id,status});
+export const moderatePhoto=(id:string,status:'published'|'withdrawn',title?:string)=>
+  editor<void>('moderate',status==='published' && title!==undefined ? {id,status,title:title.trim()} : {id,status});
+export const featurePhoto=(id:string,selected:boolean)=>editor<void>('feature',{id,selected});

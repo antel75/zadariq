@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, RefreshCw, X } from 'lucide-react';
-import { reviewList, moderatePhoto, type ReviewEntry } from '@/lib/photos/client';
+import { ArrowUpRight, Check, RefreshCw, Star, X } from 'lucide-react';
+import { featurePhoto, reviewList, moderatePhoto, type ReviewEntry } from '@/lib/photos/client';
 
 import { formats, sizes, monday } from '@/lib/photos/weekly';
-import { addDays } from '@/lib/radar/calendar';
+import { addDays, zagrebDate } from '@/lib/radar/calendar';
+import { isGuest } from '@/lib/photos/spotlight';
+import { normalizePrintContact } from '@/lib/photos/print';
 import { launchPhotos } from '@/lib/photos/collection';
 
 const displayDate=new Intl.DateTimeFormat('hr-HR',{timeZone:'Europe/Zagreb',day:'numeric',month:'long',year:'numeric'});
-type Action = Parameters<typeof moderatePhoto>[1];
+type Action = Parameters<typeof moderatePhoto>[1] | 'feature' | 'unfeature';
 
 function release(items: ReviewEntry[]) {
   for (const { mobile, desktop } of items) {
@@ -26,25 +28,39 @@ function ReviewCard({ item, locked, moderate, nextSlot }: {
   nextSlot: string;
   item: ReviewEntry;
   locked: boolean;
-  moderate: (action: Action) => void;
+  moderate: (action: Action, title?: string) => void;
 }) {
   const [confirm, setConfirm] = useState<Action>();
   const [checked, setChecked] = useState(false);
   const [ready, setReady] = useState({mobile:false, desktop:false});
   const [broken, setBroken] = useState(false);
+  const [editorTitle, setEditorTitle] = useState('');
   const link = reviewLink(item.portfolio);
+  const offer = item.printOffer;
+  const printContact = offer && normalizePrintContact(offer.channel, offer.contact);
   const pending = item.status === 'pending';
+  const needsTitle = pending && item.title === '';
+  const title = needsTitle ? editorTitle.trim() : item.title;
+  const validTitle = /[^\s\p{Cf}]/u.test(title) && !/[\p{Cc}\u2028\u2029]/u.test(title);
+  const caption = item.title || 'Fotografija bez naslova';
   const queued = !pending && Date.parse(item.publishedAt)>Date.now();
+  const eligible = !pending && !queued && isGuest(item);
+  const featured = eligible && item.featuredMonth===zagrebDate().slice(0,7);
   const selected = formats.filter(f=>f==='mobile'?item.hasMobile:item.hasDesktop);
-  const canPublish = selected.length>0 && selected.every(f=>ready[f]) && !broken && (!item.portfolio || link) && checked;
+  const canPublish = validTitle && selected.length>0 && selected.every(f=>ready[f]) && !broken && (!item.portfolio || link) && (!offer || printContact) && checked;
 
   return <article className="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
     <div className="space-y-1 break-words">
       <span className="text-sm font-bold text-muted-foreground">{pending ? 'Čeka pregled'
         : (queued ? 'Zakazano za ' : 'U galeriji od ')+displayDate.format(new Date(item.publishedAt))}</span>
-      <h3 className="text-xl font-bold">{item.title}</h3>
+      <h3 className="text-xl font-bold">{needsTitle ? 'Naslov bira uredništvo' : item.title}</h3>
       <p className="font-bold">© {item.author}</p>
-      {item.story && <p className="whitespace-pre-line text-sm">{item.story}</p>}
+      {featured && <p className="font-bold">Fotograf mjeseca · Na naslovnici</p>}
+      {item.story && <p className="whitespace-pre-line text-sm"><b>Priča iza fotografije</b><br/>{item.story}</p>}
+      {offer && (printContact
+        ? <p className="break-all text-sm"><b>Ispis · {{whatsapp:'WhatsApp', email:'E-mail', webshop:'Webshop'}[offer.channel]}</b><br/>
+          {offer.channel==='webshop' ? <a href={printContact} className="underline" rel="noreferrer noopener" target="_blank">{printContact} <ArrowUpRight size={15} className="inline" /></a> : printContact}</p>
+        : <p className="text-destructive">Provjeri kontakt za ispis.</p>)}
       {item.portfolio && (link
         ? <a className="inline-block break-all text-sm underline" href={link} rel="noreferrer noopener" target="_blank">
             {link} <ArrowUpRight size={15} className="inline" />
@@ -58,8 +74,8 @@ function ReviewCard({ item, locked, moderate, nextSlot }: {
         const url = item[format];
         return <figure key={format}>
           {url?.startsWith('blob:') ?
-            <a href={url} rel="noopener noreferrer" target="_blank" aria-label={'Povećaj · ' + label + ' · ' + item.title}>
-              <img src={url} className="h-64 w-full rounded-xl bg-black object-contain" alt={item.title + ' · ' + label}
+            <a href={url} rel="noopener noreferrer" target="_blank" aria-label={'Povećaj · ' + label + ' · ' + caption}>
+              <img src={url} className="h-64 w-full rounded-xl bg-black object-contain" alt={caption + ' · ' + label}
                 onLoad={({currentTarget:img}) => {
                   if (img.naturalWidth!==width || img.naturalHeight!==height) setBroken(true);
                   else setReady(state => ({ ...state, [format]: true }));
@@ -70,25 +86,40 @@ function ReviewCard({ item, locked, moderate, nextSlot }: {
       })}
     </div> : <p>{selected.map(f=>sizes[f].name).join(' · ')}</p>}
     {broken && <p role="alert">Pregled nije uspio. Provjeri dimenzije i osvježi popis prije objave.</p>}
+    {needsTitle && <label className="block space-y-1">
+      <span className="font-bold">Naslov za objavu</span>
+      <input type="text" className="block w-full rounded-lg border bg-background px-3 py-2"
+        required maxLength={70} value={editorTitle} disabled={locked || !!confirm}
+        aria-invalid={!!editorTitle && !validTitle}
+        onChange={event => { setEditorTitle(event.target.value); setChecked(false); }} />
+      <span className="block text-sm text-muted-foreground">Prije odobrenja upiši naslov do 70 znakova.</span>
+    </label>}
     {pending && <label className="flex items-start gap-2">
-      <input type="checkbox" className="mt-1" checked={checked} disabled={locked || !!confirm} onChange={e => setChecked(e.target.checked)} />
-      <span>Provjerio/la sam potpis i logo na svakom kadru, opis, privatnost i poveznicu autora.</span>
+      <input type="checkbox" className="mt-1" checked={checked} disabled={locked || !!confirm || !validTitle} onChange={e => setChecked(e.target.checked)} />
+      <span>Potpis je čitljiv na svakom kadru. Provjerio/la sam naslov, priču, privatnost i sve poveznice. Ako autor nudi ispis, provjerio/la sam odabrani kontakt ili stranicu za narudžbu ove fotografije.</span>
     </label>}
     {confirm ? <div className="space-y-3 rounded-xl border p-4">
-      <p>{confirm === 'published'
-        ? 'Odobriti poklon za prvi slobodan tjedan? Prema trenutnom rasporedu rad izlazi '+nextSlot+' i ostaje u galeriji.'
+      <p>{confirm === 'feature' ? 'Istaknuti autora ' + item.author + ' s fotografijom „' + caption + '” na naslovnici i u Autorskom kutku do kraja mjeseca? Time ćeš zamijeniti prethodni izbor.'
+        : confirm === 'unfeature' ? 'Ukloniti isticanje za ovaj mjesec? Fotografija ostaje u galeriji.'
+        : confirm === 'published'
+        ? 'Odobriti „'+title+'” za prvi slobodan tjedan? Prema trenutnom rasporedu rad izlazi '+nextSlot+' i ostaje u galeriji.'
         : pending ? 'Odbiti ovu fotografiju i ukloniti je iz reda za pregled?'
           : queued ? 'Ukloniti pozadinu iz rasporeda prije objave?' : 'Povući pozadinu iz javne galerije? Ranije preuzete kopije ostaju kod korisnika.'}</p>
       <div className="flex flex-wrap gap-3">
         <button className="rounded-full bg-primary px-4 py-2 font-bold text-primary-foreground" disabled={locked || (confirm === 'published' && !canPublish)}
-          onClick={() => { moderate(confirm); setConfirm(undefined); }}>
-          {confirm === 'published' ? 'Potvrdi objavu' : pending ? 'Potvrdi odbijanje' : 'Potvrdi povlačenje'}
+          onClick={() => { moderate(confirm, confirm==='published' && needsTitle ? title : undefined); setConfirm(undefined); }}>
+          {confirm === 'feature' ? 'Potvrdi izbor' : confirm === 'unfeature' ? 'Potvrdi uklanjanje isticanja'
+            : confirm === 'published' ? 'Potvrdi objavu' : pending ? 'Potvrdi odbijanje' : 'Potvrdi povlačenje'}
         </button>
         <button className="rounded-full border px-4 py-2 font-bold" disabled={locked} onClick={() => setConfirm(undefined)}>Odustani</button>
       </div>
     </div> : <div className="flex flex-wrap gap-3">
       {pending && <button className="flex items-center gap-2 rounded-full bg-primary px-4 py-2 font-bold text-primary-foreground disabled:opacity-50"
         disabled={locked || !canPublish} onClick={() => setConfirm('published')}><Check size={18} />Odobri za poklon tjedna</button>}
+      {eligible && <button className="flex items-center gap-2 rounded-full border px-4 py-2 font-bold"
+        disabled={locked} onClick={() => setConfirm(featured ? 'unfeature' : 'feature')}>
+        <Star size={18} />{featured ? 'Ukloni izbor mjeseca' : 'Izdvoji kao fotografa mjeseca'}
+      </button>}
       <button className="flex items-center gap-2 rounded-full border px-4 py-2 font-bold text-destructive"
         disabled={locked} onClick={() => setConfirm('withdrawn')}><X size={18} />{pending ? 'Odbij' : queued ? 'Povuci iz rasporeda' : 'Povuci iz galerije'}</button>
     </div>}
@@ -120,15 +151,20 @@ export function PhotoReview() {
     return () => { active = false; release(owned); };
   }, [version]);
 
-  async function moderate(item: ReviewEntry, action: Action) {
+  async function moderate(item: ReviewEntry, action: Action, title?: string) {
     if (saving.current) return;
     saving.current = true;
     setBusy(true);
     setNotice('');
     setProblem('');
     try {
-      await moderatePhoto(item.id, action);
-      setNotice(action === 'published' ? 'Odobreno. Datum je uz naziv pozadine.' : item.status === 'pending' ? 'Fotografija je odbijena.' : 'Fotografija je povučena.');
+      if (action === 'feature' || action === 'unfeature') {
+        await featurePhoto(item.id, action === 'feature');
+        setNotice(action === 'feature' ? 'Spremljen je izbor fotografa mjeseca.' : 'Isticanje je uklonjeno.');
+      } else {
+        await moderatePhoto(item.id, action, title);
+        setNotice(action === 'published' ? 'Odobreno. Datum je uz naziv pozadine.' : item.status === 'pending' ? 'Fotografija je odbijena.' : 'Fotografija je povučena.');
+      }
       setVersion(n => n + 1);
     } catch {
       setProblem('Promjena nije potvrđena. Osvježi popis prije novog pokušaja.');
@@ -152,6 +188,6 @@ export function PhotoReview() {
     {!loading && !problem && <p>Sljedeći odobreni rad izlazi {nextSlot}. Novi tjedan počinje u ponedjeljak u ponoć po zadarskom vremenu.</p>}
     {problem && <p role="alert" className="text-destructive">{problem}</p>}
     <p role="status">{busy ? 'Spremam odluku…' : loading ? 'Otvaram fotografije…' : notice || (!items.length && !problem ? 'Nema fotografija za prikaz.' : '')}</p>
-    {items.map(item => <ReviewCard key={version + ':' + item.id} item={item} nextSlot={nextSlot} locked={busy || loading} moderate={action => moderate(item, action)} />)}
+    {items.map(item => <ReviewCard key={version + ':' + item.id} item={item} nextSlot={nextSlot} locked={busy || loading} moderate={(action, title) => moderate(item, action, title)} />)}
   </section>;
 }

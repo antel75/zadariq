@@ -19,6 +19,14 @@ export default function Privacy() {
           <p>Uredništvu se na provjeru šalju odabrana tema, naziv, sadržaj dojave i poveznica ako je uneseš. Sustav sprema i vrijeme zaprimanja te slučajnu oznaku za prepoznavanje ponovljenog slanja. Izostavi svoje i tuđe osobne podatke. Puls grada sprema odabranu zonu, procjenu gužve, vrijeme i slučajnu oznaku. Za glasanje u Pulsu ne treba GPS.</p>
           <p>Radar na tvoj zahtjev koristi tvoju lokaciju u pregledniku za poredak po blizini. Karta dohvaća podlogu od OpenStreetMapa. Otvaranjem navigacije ili dijeljenjem prelaziš na odabranu vanjsku uslugu. Poveznice za dijeljenje ne sadrže tvoje GPS koordinate.</p>
         </section>
+        <section>
+          <h2 className="font-bold">Autorski kutak</h2>
+          <p>Za pristup fotografa koristimo korisničko ime, zaštićenu lozinku i sesijski kolačić koji vrijedi najviše sedam dana. Izvornik i zasebni logo ostaju na uređaju. Prilikom slanja primamo odabrane potpisane JPG kopije, naslov ako ga upišeš, priču i odabrane poveznice. Uz svaku prijavu bilježimo vrijeme i verziju dopuštenja.</p>
+          <p>Autor u ateljeu vidi broj potvrđenih preuzimanja po fotografiji i formatu. Za zbrajanje koristimo kratkotrajnu jednokratnu potvrdu. U tim brojilima ne pohranjujemo IP adresu, ime ni identifikator posjetitelja.</p>
+          <p>Kontakte za ispis možeš spremiti u svoj privatni profil, mijenjati ih ili izbrisati. Samo ako za pojedini rad uključiš ispis, uz njega će javno biti dostupan odabrani poslovni broj, e-mail ili poveznica na webshop. Promjene profila vrijede za buduće prijave. Za uklanjanje kontakta s već prijavljene fotografije povuci taj rad.</p>
+          <p>Gumb za ispis otvara webshop ili priprema upit s naslovom i poveznicom na rad u WhatsAppu ili aplikaciji za e-poštu. Posjetitelj sam šalje poruku. ZadarIQ ne prima poruke ni podatke o narudžbama. Na odabranom vanjskom servisu primjenjuju se njegova pravila privatnosti.</p>
+          <p>Do objave rad vide autor i uredništvo. Nakon objave ime autora, potpisani kadrovi, naslov, priča i odabrane javne poveznice dostupni su posjetiteljima. Preko opcije „Povuci” možeš ukloniti svoj rad iz prikaza. Kopije fotografija uklanjamo iz aktivne baze, a zapis o prijavi i dopuštenju ostaje. Povlačenje ne briše kopije s uređaja posjetitelja.</p>
+        </section>
         {[
           { title: '1. Voditelj obrade', text: 'Voditelj obrade osobnih podataka je ZadarIQ (zadariq.city). Kontakt za pitanja privatnosti: admin@zadariq.city' },
           { title: '2. Koje podatke prikupljamo', text: 'Prikupljamo: email adresu (obvezno za registraciju), ime i prezime, broj telefona (opcionalno), IP adresu pri registraciji i prijavi, GPS koordinate objekta (samo uz vašu izričitu suglasnost), podatke o korištenju platforme (stranice koje posjećujete, akcije koje poduzimate).' },

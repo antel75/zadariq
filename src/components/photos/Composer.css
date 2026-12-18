@@ -1,0 +1,99 @@
+.au-tools,.au-legal{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.au-first{
+ display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+ border-radius:24px;overflow:hidden;border:1px solid var(--line);background:hsl(var(--card))
+}
+.au-steps,.au-rights{padding:clamp(24px,3vw,46px)}
+.au-steps{color:#fff;background:radial-gradient(ellipse at top left,#1f6356,#0b302b 84%)}
+.au .au-steps .au-eyebrow{color:#ffe27b}
+.au .au-steps h2{margin:18px 0 14px;font-size:clamp(35px,3.8vw,58px);letter-spacing:-.055em;line-height:1.04;text-wrap:balance}
+.au .au-steps em{font:italic 1.07em Georgia,serif;letter-spacing:-.05em;white-space:nowrap}
+.au .au-steps p,.au-steps ol{color:#dfefec;line-height:1.56;font-size:15px}
+.au-steps ol{display:grid;gap:16px;margin-top:24px;font-size:14px}
+.au-steps li{display:flex;align-items:flex-start;gap:15px}
+.au-steps li svg{width:24px;height:24px;margin-top:3px;color:#ffdc74;stroke-width:1.6}
+.au-steps b{display:block;color:white;font-size:16px;font-weight:750;margin-bottom:1px}
+.au .au-rights h3{margin:0;font-size:clamp(23px,2.1vw,30px)}
+.au .au-rights p{margin:0}
+.au .au-rights{justify-content:center;gap:16px}
+.au-rights .au-consent{
+ background:color-mix(in srgb,var(--pine) 5%,var(--paper));border:1px solid var(--line);
+ border-radius:15px;padding:15px 16px
+}
+.au-rights .au-consent:has(input:checked){border-color:var(--pine)}
+.au .au-rights .au-consent span{font-size:14px;font-weight:640}
+.au-rights:has(input:not(:checked)) .iq-btn{background:hsl(var(--muted));color:var(--faint)}
+.au-legal{font-size:13px;font-weight:730;color:var(--pine);gap:8px 18px}
+.au-legal a{text-decoration:underline;text-underline-offset:3px}
+.au-return,.au-tools a{font-size:14px;font-weight:750;color:var(--pine);min-height:38px;justify-content:center}
+.au .au-intake{max-width:680px;display:block;margin:auto}
+.au-intake .au-picks label{height:144px;flex-direction:column;font-size:16px;gap:10px}
+.au-intake .au-specs{margin-block:20px;gap:12px}
+.au-intake .au-return{margin-top:20px}
+.au-compose{scroll-margin:20px}
+.au-compose:has(.au-details) .au-frame canvas{cursor:default;touch-action:auto}
+.au-source{margin-top:16px}
+.au-original{position:relative;margin-inline:auto;overflow:hidden;border-radius:10px;user-select:none;isolation:isolate}
+.au-original:focus-visible{outline:solid 3px var(--pine);outline-offset:3px}
+.au-original canvas{width:100%;height:100%;display:block}
+.au-original span{position:absolute;border:2px solid #ffd039;box-shadow:0 0 0 1500px #061915a3;pointer-events:none}
+.au-original span::before,.au-original span::after{content:'';position:absolute;pointer-events:none}
+.au-original span::before{inset:0 33.333%;border-inline:1px solid #ffffff73}
+.au-original span::after{inset:33.333% 0;border-block:1px solid #ffffff73}
+.au-movable{cursor:grab;touch-action:none}
+.au-movable:active{cursor:grabbing}
+.au .au-source p{display:flex;justify-content:center;align-items:center;gap:7px;font-size:13px;margin-top:9px}
+.au-mark-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.au-mark-options{display:flex;gap:8px;flex-wrap:wrap}
+.au-mark-grid button,.au-mark-options button{justify-content:center;border-radius:12px;font-size:13px;font-weight:730;padding:9px 5px;border:1px solid var(--line);min-height:44px}
+.au-mark-grid button{flex-direction:column;background:#193835;color:#fff;gap:4px;line-height:1.4;padding-block:12px}
+.au-mark-options button{flex:auto}
+.au-mark-grid button[aria-pressed=true]{color:#ffe27b;border-color:#17332f;box-shadow:inset 0 0 0 2px var(--sun)}
+.au-mark-options button[aria-pressed=true]{background:color-mix(in srgb,var(--pine) 10%,var(--paper));border-color:var(--pine);color:var(--pine)}
+.au-example{display:grid;align-items:center;min-height:40px;line-height:1.1;max-width:100%;overflow-wrap:anywhere;color:white;text-shadow:0 1px 5px #0006}
+.au-classic{font:17px/1.2 Georgia,'Times New Roman',serif}
+.au-script{font:italic 20px/1.2 'Snell Roundhand','Segoe Script','Apple Chancery','URW Chancery L',Georgia,serif}
+.au-minimal{font:600 11px/1.35 Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.au-settings .au-picks{margin:0}
+.au .au-inspect{color:var(--pine);font-size:14px;font-weight:750;justify-content:center;min-height:40px}
+.au .au-inspect:hover{text-decoration:underline;text-underline-offset:3px}
+.au-loupe{margin:auto;background:hsl(var(--card));color:var(--ink);border-radius:20px;padding:18px;width:min(92vw,840px)}
+.au-loupe::backdrop{background:#071d1bd6}
+.au-loupe-image{margin:12px auto;max-height:65dvh;overflow:auto;overscroll-behavior:contain}
+.au-loupe canvas{display:block;width:auto;height:auto;max-width:100%;max-height:65dvh;margin:auto}
+.au-loupe canvas.au-uncut{max-width:none;max-height:none;min-width:100%}
+.au-review{padding:14px 16px;border-radius:14px;background:hsl(var(--muted))}
+.au .au-review p{margin:3px 0 0}
+.au .au-details #au-print{font-size:13px;margin-top:7px}
+.au-story-hint span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.au .au-details :is(#au-title,.au-story-hint){font-size:13px;margin-top:-8px}
+.au .au-details [aria-invalid=true]{border-color:#b44934}
+@media(min-width:761px) and (max-height:855px){.au-preview:has(.au-source){position:static}}
+@media(max-width:850px){
+ .au-first{grid-template-columns:1fr}
+ .au .au-rights{gap:13px}
+ .au-steps ol{gap:12px;margin-top:18px}
+}
+@media(max-width:760px){
+ .au-tools{gap:4px 16px}
+ .au-welcome{margin-bottom:13px}
+ .au-steps,.au-rights{padding:22px 18px}
+ .au .au-steps h2{font-size:33px;margin:9px 0 12px}
+ .au .au-steps p,.au .au-steps b{font-size:14px}
+ .au .au-steps ol{font-size:13px}
+ .au-steps li{gap:10px}
+ .au-rights .au-consent{padding:12px}
+ .au .au-first{border-radius:18px}
+ .au .au-rights .au-consent span{font-size:13px}
+ .au-legal{gap:7px 14px}
+ .au .au-mark-grid button{font-size:12px;gap:3px}
+ .au .au-preview{display:grid;gap:8px}
+ .au-source{margin-top:4px}
+ .au .au-stage{margin:5px 0}
+ .au .au-mark-options{gap:6px}
+ .au .au-mark-options button{font-size:12px;gap:6px}
+ .au .au-review{padding:12px}
+ .au-classic{font-size:15px}
+ .au-script{font-size:18px}
+ .au-minimal{font-size:10px}
+}

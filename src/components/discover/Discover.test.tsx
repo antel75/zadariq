@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Discover from '@/pages/Discover';
 import { featured } from '@/lib/discover/stories';
+import { zagrebDate } from '@/lib/radar/calendar';
 import type { GalleryEntry } from '@/lib/photos/client';
 
 // Network-backed headlines have their own integration suite.
@@ -43,9 +44,9 @@ describe('Otkrića u pregledniku', () => {
     gallery.mockResolvedValue([]);
   });
 
-  it('nema praznog slajda ako nema darovane pozadine', () => {
+  it('nema praznog slajda ako nema darovane pozadine', async () => {
     show();
-    expect(screen.getByRole('link', {name:'Istraži rutu'})).toBeVisible();
+    expect(await screen.findByRole('link', {name:'Istraži rutu'})).toBeVisible();
     expect(screen.getAllByRole('button', {name:/^Prikaži · /})).toHaveLength(featured.length);
   });
 
@@ -55,6 +56,7 @@ describe('Otkrića u pregledniku', () => {
     const carousel = screen.getByRole('region', {name:'Izdvojena otkrića'});
     const hit = within(carousel);
     expect(await hit.findByRole('heading', {name:gift.title})).toBeVisible();
+    expect(screen.queryByText('Fotograf mjeseca')).toBeNull();
     expect(hit.getAllByRole('button', {name:/^Prikaži · /})).toHaveLength(featured.length + 1);
     expect(hit.getByRole('button', {name:/^Prikaži · Pozadina/})).toHaveAttribute('aria-pressed', 'true');
     expect(screen.getByRole('heading',{name:featured[0].title,level:3})).toBeVisible();
@@ -66,6 +68,32 @@ describe('Otkrića u pregledniku', () => {
     expect(hit.getByText('Poklon tjedna')).toBeVisible();
     fireEvent.click(hit.getByRole('button', {name:'Prethodno otkriće'}));
     expect(hit.getByRole('button', {name:'Prikaži · '+featured[featured.length - 1].title})).toHaveAttribute('aria-pressed','true');
+  });
+
+  it('samo urednički izbor mjeseca vodi u autorovu izložbu i ne zamjenjuje poklon tjedna', async () => {
+    const featuredMonth = zagrebDate().slice(0,7);
+    gallery.mockResolvedValue([
+      {...gift,author:'ZadarIQ',title:'Protiv vjetra',featuredMonth},
+      {...gift,id:'izbor',title:'Bonaca',author:'Novi autor',publishedAt:'2020-07-14T20:00:00Z',featuredMonth},
+    ]);
+    show();
+    const invite = await screen.findByRole('link',{name:/Fotograf mjeseca.*Novi autor.*Bonaca.*Pogledaj izložbu/});
+    expect(invite).toHaveAttribute('href','/autori/novi-autor');
+    const hit = within(screen.getByRole('region',{name:'Izdvojena otkrića'}));
+    expect(hit.getByRole('heading',{name:'Protiv vjetra'})).toBeVisible();
+    expect(hit.queryByText('Fotograf mjeseca')).toBeNull();
+    fireEvent.click(hit.getByRole('button',{name:'Sljedeće otkriće'}));
+    expect(invite).toBeVisible();
+  });
+
+  it('na naslovnici ne prikazuje staru ni buduću mjesečnu pozivnicu', async () => {
+    gallery.mockResolvedValue([
+      {...gift,featuredMonth:'2020-01'},
+      {...gift,id:'sutra',publishedAt:'2099-12-01T10:00:00Z',featuredMonth:zagrebDate().slice(0,7)},
+    ]);
+    show();
+    expect(await screen.findByRole('heading',{name:gift.title})).toBeVisible();
+    expect(screen.queryByText('Fotograf mjeseca')).toBeNull();
   });
 
   it('uklanja neispravan format, a kada nema druge pozadine prikazuje priču', async () => {

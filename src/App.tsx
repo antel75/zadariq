@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
 import { CityShell } from "@/components/CityShell";
@@ -54,12 +54,21 @@ const DataSources = lazy(() => import("./pages/DataSources"));
 const Marenda = lazy(() => import("./pages/Marenda"));
 const Pozadine = lazy(() => import("./pages/Pozadine"));
 const Autori = lazy(() => import("./pages/Autori"));
+const Izlozbe = lazy(() => import("./pages/Izlozbe"));
 const Puls = lazy(() => import("./pages/Puls"));
 const Izleti = lazy(() => import("./pages/Izleti"));
 const Prognoza = lazy(() => import("./pages/Prognoza"));
 const ZadarDanas = lazy(() => import("./pages/ZadarDanas"));
 
 const queryClient = new QueryClient();
+
+// Keep invitation links issued before /autori became a public exhibition.
+function AuthorEntry() {
+  const { hash } = useLocation();
+  return new URLSearchParams(hash.slice(1)).has('poziv')
+    ? <Navigate replace to={{ pathname: '/autori/prijava', hash }} />
+    : <Izlozbe />;
+}
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
@@ -103,7 +112,9 @@ const App = () => (
                   <Route path="/marenda" element={<Marenda />} />
                   <Route path="/pozadine" element={<Pozadine />} />
                   <Route path="/pozadine/:photoId" element={<Pozadine />} />
-                  <Route path="/autori" element={<Autori />} />
+                  <Route path="/autori" element={<AuthorEntry />} />
+                  <Route path="/autori/prijava" element={<Autori />} />
+                  <Route path="/autori/:slug" element={<Izlozbe />} />
                   <Route path="/puls" element={<Puls />} />
                   <Route path="/izleti" element={<Izleti />} />
                   <Route path="/prognoza" element={<Prognoza />} />

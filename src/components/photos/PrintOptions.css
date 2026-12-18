@@ -1,0 +1,25 @@
+.au .au-contacts{padding:8px 18px;margin:0 0 20px;border-radius:16px;border:1px solid var(--line);background:hsl(var(--card))}
+.au .au-contacts summary{min-height:38px;cursor:pointer}
+.au .au-contacts .au-fields{padding-bottom:10px;gap:12px}
+.au-contacts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.au .au-contacts .au-confirm{padding-inline:22px;background:#176353;color:#fff}
+.au .au-contacts .au-row p{flex:1 1 400px;font-size:13px}
+.au .au-offer{padding:17px;border-radius:16px;border:1px solid var(--line)}
+.au .au-offer:has(input:checked){border-color:color-mix(in srgb,var(--pine) 45%,transparent)}
+.au .au-offer .au-consent span{font-weight:770;font-size:15px}
+.au .au-offer strong{display:block;font-size:14px;margin-top:18px}
+.au .au-offer .au-choices{margin:8px 0 12px;gap:5px}
+.au .au-offer .au-choices button{flex-direction:column;gap:4px;padding:10px 0;font-size:clamp(11px,1.3vw,13px)}
+.au .au-offer p{font-size:13px;margin:7px 0 0}
+.au .au-remember{color:var(--pine);font-size:13px;font-weight:760;text-decoration:underline;text-underline-offset:3px;min-height:38px}
+.au .au-invalid{color:#a03928}
+.au .au-print-help{background:color-mix(in srgb,var(--pine) 7%,var(--paper));border-radius:13px;margin-top:14px;padding:16px}
+.au .au-print-help h3{display:flex;align-items:center;gap:8px;color:var(--pine);font-size:16px;letter-spacing:-.025em;line-height:1.35}
+.au .au-print-help p,.au-print-help blockquote{font-size:13px;line-height:1.58;color:var(--ink)}
+.au .au-print-help summary{margin-top:7px;font-size:13px;justify-content:flex-start}
+.au-print-help blockquote{margin:4px 0 10px;padding:12px 14px;background:hsl(var(--card));border-radius:12px;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:760px){.au-contacts-grid{grid-template-columns:1fr;gap:12px}.au .au-offer,.au .au-print-help{padding:12px}.au .au-contacts .au-confirm{width:100%}}
+.au .au-help-inline{display:none}
+.au .au-preview:has(.au-print-help details[open]){position:static}
+@media(min-width:761px) and (max-height:800px){.au-preview:has(.au-print-help) .au-stage{min-height:260px}.au-preview:has(.au-print-help) .au-mobile .au-frame{width:min(90%,12vh)}}
+@media(max-width:760px){.au .au-help-inline{display:block}.au-preview>.au-print-help{display:none}}

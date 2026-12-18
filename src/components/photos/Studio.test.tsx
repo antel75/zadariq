@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, expect, it, vi } from 'vitest';
@@ -7,7 +7,7 @@ import * as compose from './compose';
 import { availableFormats, frameBox, centered, makeWallpapers, renderFrame } from './compose';
 
 const api = vi.hoisted(() => ({
-  getStudio:vi.fn(), redeemInvite:vi.fn(), logoutStudio:vi.fn(), submitPhoto:vi.fn(), withdrawPhoto:vi.fn(),
+  getStudio:vi.fn(), savePrintProfile:vi.fn(), redeemInvite:vi.fn(), logoutStudio:vi.fn(), submitPhoto:vi.fn(), withdrawPhoto:vi.fn(),
 }));
 vi.mock('@/lib/photos/client',()=>api);
 
@@ -17,6 +17,14 @@ function display() {
       <Autori/>
     </MemoryRouter>
   </HelmetProvider>);
+}
+async function beginGift() {
+  const consent=await screen.findByRole('checkbox');
+  expect(consent).not.toBeChecked();
+  expect(screen.queryByLabelText('Odaberi sliku')).toBeNull();
+  fireEvent.click(consent);
+  fireEvent.click(screen.getByRole('button',{name:'Nastavi do fotografije'}));
+  return screen.findByLabelText('Odaberi sliku');
 }
 afterEach(()=>{
   vi.restoreAllMocks();
@@ -41,7 +49,11 @@ it('uklanja pozivnicu iz adrese i čeka dvije jednake lozinke prije aktivacije',
   fireEvent.click(screen.getByRole('button',{name:'Aktiviraj račun'}));
   expect(api.redeemInvite).toHaveBeenCalledWith('probni-kod',pass);
   expect(await screen.findByText('primjer')).toBeVisible();
-  expect(screen.getByRole('button',{name:'Pošalji na pregled'})).toBeDisabled();
+  expect(screen.queryByRole('button',{name:'Pošalji na pregled'})).toBeNull();
+  expect(screen.getByText(/Hvala ti na pogledu/)).toBeVisible();
+  expect(screen.getByRole('checkbox')).not.toBeChecked();
+  fireEvent.click(screen.getByRole('button',{name:'Nastavi do fotografije'}));
+  expect(screen.queryByLabelText('Odaberi sliku')).toBeNull();
 });
 
 it('obrađuje pozivnicu otvorenu u već učitanoj kartici prijave',async()=>{
@@ -126,12 +138,12 @@ it('automatski nudi samo podržani uređaj i osvježava odabir kad autor promije
   vi.spyOn(compose,'decodeImage')
     .mockResolvedValueOnce({naturalWidth:3840,naturalHeight:2160} as HTMLImageElement)
     .mockResolvedValueOnce({naturalWidth:1440,naturalHeight:3200} as HTMLImageElement);
-  const context={drawImage:vi.fn(),fillRect:vi.fn()};
+  const context={drawImage:vi.fn(),fillRect:vi.fn(),fillText:vi.fn()};
   vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
   const selection={target:{files:[new File(['test'],'test.jpg')]}};
   display();
-  fireEvent.change(await screen.findByLabelText('Odaberi sliku'),selection);
-  const mobile=screen.getByRole('button',{name:'Mobitel 2K'});
+  fireEvent.change(await beginGift(),selection);
+  const mobile=await screen.findByRole('button',{name:'Mobitel 2K'});
   const desktop=screen.getByRole('button',{name:'Računalo 4K'});
   await waitFor(()=>expect(desktop).toHaveAttribute('aria-pressed','true'));
   expect(mobile).toBeDisabled();
@@ -158,32 +170,138 @@ it.each(['mobile','desktop','both'] as const)('šalje odabrane pozadine uz potvr
     cb(new Blob(['test'],{type:'image/jpeg'}));
   });
   display();
-  fireEvent.change(await screen.findByLabelText('Odaberi sliku'), {target:{files:[new File(['test'],'test.jpg')]}});
+  fireEvent.change(await beginGift(), {target:{files:[new File(['test'],'test.jpg')]}});
   const button=(name:string)=>screen.getByRole('button',{name});
   await waitFor(()=>expect(button('Oba formata')).toHaveAttribute('aria-pressed','true'));
   if(choice!=='both') fireEvent.click(button(choice==='desktop'?'Računalo 4K':'Mobitel 2K'));
   const first = choice==='desktop'?'Potvrdi kadar za računalo':'Potvrdi kadar za mobitel';
+  expect(button(first)).toBeEnabled();
+  fireEvent.click(button('Vlastiti logo'));
   expect(button(first)).toBeDisabled();
   fireEvent.change(screen.getByLabelText('Dodaj logo'),{target:{files:[new File(['logo'],'logo.png')]}});
   await waitFor(()=>expect(button(first)).toBeEnabled());
   fireEvent.click(button(first));
-  const consent=screen.getByRole('checkbox');
   if(choice==='both') {
-    expect(consent).toBeDisabled();
+    expect(screen.queryByRole('button',{name:'Pošalji na pregled'})).toBeNull();
     fireEvent.click(button('Potvrdi kadar za računalo'));
   }
-  fireEvent.change(screen.getByLabelText('Naslov'),{target:{value:'More'}});
+  fireEvent.change(screen.getByLabelText(/^Naslov/),{target:{value:'More'}});
   const portfolio=screen.getByLabelText('Tvoja javna poveznica',{exact:false});
   fireEvent.change(portfolio,{target:{value:'https://test:password@example.org'}});
-  fireEvent.click(consent);
   expect(button('Pošalji na pregled')).toBeDisabled();
   fireEvent.change(portfolio,{target:{value:'@foto_primjer'}});
-  expect(consent).not.toBeChecked();
-  fireEvent.click(consent);
+  fireEvent.change(screen.getByLabelText(/^Priča iza fotografije/),{target:{value:'Jugo je na trenutak stalo.'}});
+  fireEvent.click(screen.getByLabelText('Nudim profesionalni ispis ove fotografije'));
+  fireEvent.click(button('Webshop'));
+  const print=screen.getByLabelText(/^Poveznica za ispis/);
+  expect(print).toHaveValue('');
+  for (const value of ['javascript:123','@foto_primjer','https://127.0.0.1/','https://print.example.org/riva%XX']) {
+    fireEvent.change(print,{target:{value}});
+    expect(button('Pošalji na pregled')).toBeDisabled();
+  }
+  fireEvent.change(print,{target:{value:'https://print.example.org/riva'}});
   fireEvent.click(button('Pošalji na pregled'));
   await waitFor(()=>expect(api.submitPhoto).toHaveBeenCalledTimes(1));
   const submitted=api.submitPhoto.mock.calls[0][0];
-  expect(submitted).toMatchObject({consent:true,portfolio:'https://www.instagram.com/foto_primjer/',
+  expect(submitted).toMatchObject({consent:true,portfolio:'https://www.instagram.com/foto_primjer/',printOffer:{channel:'webshop',contact:'https://print.example.org/riva'},story:'Jugo je na trenutak stalo.',
     desktop:choice==='mobile'?null:expect.any(Blob),mobile:choice==='desktop'?null:expect.any(Blob)});
   expect(sizes).toEqual(choice==='both'?[[1440,3200],[3840,2160]]:choice==='mobile'?[[1440,3200]]:[[3840,2160]]);
+  await waitFor(()=>expect(screen.getByRole('checkbox')).not.toBeChecked());
+});
+
+it('nudi Filipov web i dopušta naslov uredništva, različit potpis i pomak okomitog izreza',async()=>{
+  const data={author:'Filip Brala',username:'primjer',photos:[]};
+  api.getStudio.mockResolvedValue(data);
+  api.submitPhoto.mockResolvedValueOnce(true);
+  vi.spyOn(window,'scrollTo').mockImplementation(()=>{});
+  vi.spyOn(compose,'decodeImage').mockResolvedValueOnce(image);
+  const make=vi.spyOn(compose,'makeWallpapers').mockResolvedValue({mobile:new Blob(),desktop:new Blob()});
+  const context={drawImage:vi.fn(),fillText:vi.fn(),fillRect:vi.fn()};
+  vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
+  display();
+  fireEvent.change(await beginGift(),{target:{files:[new File(['test'],'probe.jpg')]}});
+  const frame=await screen.findByRole('group',{name:'Položaj kadra za mobitel'});
+  fireEvent.keyDown(frame,{key:'ArrowRight'});
+  const click=(name:string)=>fireEvent.click(screen.getByRole('button',{name}));
+  click('Rukopisni');
+  click('Potvrdi kadar za mobitel');
+  click('Već je potpisana');
+  click('Potvrdi kadar za računalo');
+  expect(screen.getByLabelText(/^Naslov/)).not.toBeRequired();
+  expect(screen.getByLabelText(/^Tvoja javna/)).toHaveValue('https://www.filipbrala.com/');
+  click('Pošalji na pregled');
+  await waitFor(()=>expect(api.submitPhoto).toHaveBeenCalledTimes(1));
+  expect(api.submitPhoto.mock.calls[0][0]).toMatchObject({title:'',consent:true,portfolio:'https://www.filipbrala.com/',printOffer:null});
+  expect(make.mock.calls[0][3].mobile.x).toBeGreaterThan(.5);
+  expect(make.mock.calls[0][5]).toEqual({mobile:'script',desktop:'existing'});
+});
+
+it('u ateljeu zbraja potvrđena preuzimanja odvojeno po uređajima, bez radova na čekanju',async()=>{
+  const photo={status:'published',title:'Jugo',publishedAt:'2025-12-01T10:00:00Z',downloads:{desktop:12,mobile:17}};
+  api.getStudio.mockResolvedValueOnce({author:'Autor',username:'primjer',photos:[
+    {...photo,id:'first'},{...photo,id:'second',status:'withdrawn'},{...photo,id:'later',status:'pending'},
+  ]});
+  display();
+  const panel=await screen.findByRole('region',{name:'Moja preuzimanja'});
+  expect(panel.querySelectorAll('dd')).toHaveLength(3);
+  expect(Array.from(panel.querySelectorAll('dd'),e=>e.textContent)).toEqual(['58','34','24']);
+  expect(screen.getAllByText(/Mobitel 17 · Računalo 12/)).toHaveLength(2);
+});
+
+it('čuva privatne kontakte na profilu i omogućuje uklanjanje',async()=>{
+  const profile={whatsapp:'+12025550182',email:'studio+ispis@example.org',webshop:''};
+  api.getStudio.mockResolvedValue({author:'Autor',username:'primjer',photos:[]});
+  api.savePrintProfile.mockImplementation(async value=>value);
+  display();
+  fireEvent.click(await screen.findByText('Kontakti za ispis'));
+  const phone=screen.getByLabelText('Profil · Broj za WhatsApp');
+  const save=screen.getByRole('button',{name:'Spremi kontakte'});
+  fireEvent.change(phone,{target:{value:'091'}});
+  expect(save).toBeDisabled();
+  fireEvent.change(phone,{target:{value:'+1 (202) 555-0182'}});
+  fireEvent.change(screen.getByLabelText('Profil · E-mail za upite'),{target:{value:'studio+ispis@EXAMPLE.ORG'}});
+  fireEvent.click(save);
+  await waitFor(()=>expect(phone).toHaveValue(profile.whatsapp));
+  expect(api.savePrintProfile).toHaveBeenCalledWith(profile);
+  fireEvent.change(phone,{target:{value:''}});
+  fireEvent.click(save);
+  await waitFor(()=>expect(api.savePrintProfile).toHaveBeenLastCalledWith({...profile,whatsapp:''}));
+  expect(api.submitPhoto).not.toHaveBeenCalled();
+});
+
+it('nudi spremljeni broj samo nakon odabira ispisa i šalje samo jedan kontakt',async()=>{
+  const profile={whatsapp:'+12025550182',email:'',webshop:'https://print.example.org/riva'};
+  api.getStudio.mockResolvedValue({author:'Autor',username:'primjer',photos:[],printProfile:profile});
+  api.savePrintProfile.mockImplementation(async value=>value);
+  api.submitPhoto.mockResolvedValueOnce(true);
+  vi.spyOn(window,'scrollTo').mockImplementation(()=>{});
+  vi.spyOn(compose,'decodeImage').mockResolvedValueOnce(image);
+  vi.spyOn(compose,'makeWallpapers').mockResolvedValue({mobile:new Blob(),desktop:new Blob()});
+  const context={drawImage:vi.fn(),fillText:vi.fn(),fillRect:vi.fn()};
+  vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue(context as unknown as CanvasRenderingContext2D);
+  display();
+  fireEvent.change(await beginGift(),{target:{files:[new File(['test'],'probe.jpg')]}});
+  const click=async(name:string)=>{
+    const button=await screen.findByRole('button',{name});
+    await act(async()=>{fireEvent.click(button);});
+  };
+  await click('Potvrdi kadar za mobitel');
+  await click('Potvrdi kadar za računalo');
+  const option=screen.getByLabelText('Nudim profesionalni ispis ove fotografije');
+  expect(option).not.toBeChecked();
+  expect(screen.queryByLabelText('Broj za WhatsApp')).toBeNull();
+  fireEvent.click(option);
+  expect(screen.getByLabelText('Broj za WhatsApp')).toHaveValue(profile.whatsapp);
+  await click('E-mail');
+  expect(screen.getByRole('button',{name:'Pošalji na pregled'})).toBeDisabled();
+  fireEvent.change(screen.getByLabelText('E-mail za upite'),{target:{value:'ispis@example.org'}});
+  await click('Spremi u profil za sljedeći put');
+  await screen.findByText(/Kontakt je spremljen/);
+  expect(api.savePrintProfile).toHaveBeenCalledWith({...profile,email:'ispis@example.org'});
+  await click('Pošalji na pregled');
+  await waitFor(()=>expect(api.submitPhoto).toHaveBeenCalledOnce());
+  const item=api.submitPhoto.mock.calls[0][0];
+  expect(item.printOffer).toEqual({channel:'email',contact:'ispis@example.org'});
+  expect(item).not.toHaveProperty('printProfile');
+  expect(JSON.stringify(item)).not.toContain(profile.whatsapp);
 });

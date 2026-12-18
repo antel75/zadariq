@@ -85,10 +85,10 @@ const PravneInformacije = () => {
 
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">7. Privatnost</h2>
         <p className="text-muted-foreground leading-relaxed">
-          Stranica ne prikuplja osobne podatke posjetitelja osim onih koje korisnik dobrovoljno unese radi kontakta ili ispravka informacija.
+          Informacije o podacima za korisničke račune, dojave i Autorski kutak nalaze se u <a className="underline" href="/privacy">Politici privatnosti</a>.
         </p>
         <p className="text-muted-foreground leading-relaxed">
-          Podaci se koriste isključivo za komunikaciju i ne dijele se trećim stranama.
+          Fotografije u galeriji dostupne su za osobnu, nekomercijalnu upotrebu kao pozadina mobitela ili računala uz očuvan potpis autora. Pogledaj <a className="underline" href="/terms">uvjete korištenja pozadina</a>.
         </p>
 
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">8. Kontakt</h2>

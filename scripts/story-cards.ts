@@ -17,6 +17,8 @@ for (const item of [...films, ...series]) {
 }
 for(const [path,title,summary,image] of [
   ['/pozadine','Zadar na ekranu','Poklon tjedna na ZadarIQ-u. Besplatno preuzmi pozadinu za mobitel ili računalo, bez prijave.','zadar'],
+  ['/autori','Autorski kutak','Pogledaj izložbe fotografa i odaberi besplatnu zadarsku pozadinu za svoj ekran.','zadar'],
+  ['/autori/zadariq','ZadarIQ · Izložba pozadina','Galeb nad zelenim morem i šetnica na jugu. Preuzmi potpisane pozadine za mobitel ili računalo.','zadar'],
   ['/gledaj','Što gledati večeras?', 'Filmovi i serije kod kuće ili kino u Zadru. Odaberi prema vremenu i raspoloženju.', 'zadar'],
   ['/marenda','Gdje na marendu u Zadru i okolici?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
   ['/emergency','Hitne službe i defibrilatori u Zadru','Hitni brojevi i četiri lokacije defibrilatora na zadarskom Poluotoku.','zadar'],
@@ -45,7 +47,7 @@ function withStory(html: string, story: Card) {
   const url = 'https://www.zadariq.city' + story.path;
   const title = escapeHtml(story.title + ' · ZadarIQ');
   const description = escapeHtml(story.summary);
-  const cover = story.path === '/pozadine' ? launchPhotos[0] : launchPhotos.find(p=>photoPath(p.id)===story.path);
+  const cover = ['/pozadine','/autori','/autori/zadariq'].includes(story.path) ? launchPhotos[0] : launchPhotos.find(p=>photoPath(p.id)===story.path);
   const image = 'https://www.zadariq.city' + (cover?.preview ?? '/otkrica/'+escapeHtml(story.image)+'.jpg');
   return html
     .replace(/<title data-rh="true">.*?<\/title>/, () => `<title data-rh="true">${title}</title>`)

@@ -42,7 +42,8 @@ it('nudi samo darovani format i čuva potpis bez nesigurne poveznice', () => {
   expect(screen.queryByRole('button', {name:/Preuzmi za računalo/})).toBeNull();
   expect(screen.getByRole('button', {name:/Preuzmi za mobitel/})).toBeVisible();
   expect(screen.getByText('© Probni autor')).toBeVisible();
-  expect(screen.queryByRole('link', {name:/Probni autor/})).toBeNull();
+  expect(screen.getByRole('link', {name:/Probni autor/})).toHaveAttribute('href','/autori/probni-autor');
+  expect(container.querySelector('a[target="_blank"]')).toBeNull();
   const image = container.querySelector('img');
   expect(image).toHaveAttribute('src', example.mobile);
   fireEvent.error(image);

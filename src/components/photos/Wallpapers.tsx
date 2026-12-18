@@ -4,6 +4,29 @@ import type { GalleryEntry } from '@/lib/photos/client';
 import { sizes, type Format } from '@/lib/photos/weekly';
 
 type Props={shot:GalleryEntry;format:Format;className?:string;long?:boolean};
+
+const request:RequestInit={credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'};
+
+async function getFile(src:string) {
+  // Only an explicit download of a public photographer's edition can get a receipt.
+  if (src.startsWith('/api/photos?action=image&')) {
+    try {
+      const response=await fetch(src.replace('action=image&','action=download&'),request);
+      if (response.ok && response.headers.get('content-type')?.startsWith('image/jpeg')) {
+        return {result:response,receipt:response.headers.get('X-Photo-Receipt')};
+      }
+    } catch { /* The public copy remains available if counting is unavailable. */ }
+  }
+  return {result:await fetch(src,request),receipt:null};
+}
+
+async function confirmDownload(receipt:string) {
+  if (!/^[0-9a-f]{64}$/.test(receipt)) return;
+  await fetch('/api/photos?action=downloaded',{
+    ...request,method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({receipt}),
+  });
+}
 export function DownloadButton({shot,format,className,long}:Props) {
   const [busy,setBusy]=useState(false);
   const [failed,setFailed]=useState('');
@@ -16,7 +39,7 @@ export function DownloadButton({shot,format,className,long}:Props) {
     setBusy(true);setFailed('');
     let url='';
     try {
-      const result=await fetch(src,{credentials:'omit',referrerPolicy:'no-referrer'});
+      const {result,receipt}=await getFile(src);
       if (!result.ok) throw Error();
       const blob=await result.blob();
       if (!blob.size || blob.type!=='image/jpeg') throw Error();
@@ -32,6 +55,7 @@ export function DownloadButton({shot,format,className,long}:Props) {
       document.body.appendChild(link);
       link.click();
       link.remove();
+      if(receipt) void confirmDownload(receipt).catch(()=>{ /* Never block a download on stats. */ });
     } catch { setFailed(src); }
     finally {
       if(url) window.setTimeout(()=>URL.revokeObjectURL(url),60000);

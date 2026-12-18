@@ -295,7 +295,7 @@ export function Panels({ panel, close, open }: Props) {
                 </Link>
               ))}
               <Link className="iq-row-link" to="/autori" onClick={close}>
-                Autorski kutak za fotografe <ChevronRight />
+                Autorski kutak · Izložbe fotografa <ChevronRight />
               </Link>
               <Link className="iq-row-link" to="/for-business" onClick={close}>
                 <Building2 /> Za tvrtke <ChevronRight />
