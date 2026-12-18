@@ -273,6 +273,22 @@ test('only an editor approving a photo may submit its missing title',async t=>{
   assert.equal((await run('moderate',{id,status:'withdrawn'},{authorization})).statusCode,200);
 });
 
+test('only pending editor reviews receive an allowlisted hold, never the public gallery or author studio',async t=>{
+  const reasons=['privacy','credit','quality','rights','links','other'];
+  const pending={...card,status:'pending',publishedAt:null};
+  const published={...card,editorHold:'privacy'};
+  const invalid=[null,undefined,'unknown','constructor','privacy ',['privacy'],{reason:'privacy'}];
+  rpc(t,({op})=>op==='review'
+    ? [...reasons,...invalid].map(editorHold=>({...pending,editorHold})).concat(published)
+    : op==='studio' ? {...studio,photos:[{...studio.photos[0],editorHold:'credit'}]} : [published]);
+  const review=await run('review',{},{authorization});
+  assert.equal(review.statusCode,200);
+  assert.deepEqual(review.data.slice(0,reasons.length).map(row=>row.editorHold),reasons);
+  for (const row of review.data.slice(reasons.length)) assert.equal(Object.hasOwn(row,'editorHold'),false);
+  assert.equal(Object.hasOwn((await run('gallery')).data[0],'editorHold'),false);
+  assert.equal(Object.hasOwn((await run('studio',undefined,{cookie})).data.photos[0],'editorHold'),false);
+});
+
 test('editor actions use bearer only and hide upstream errors',async t=>{
   const calls = rpc(t,({op})=>op === 'preview' ? mobile : op === 'review' ? [card] : {error:403,token});
   assert.equal((await run('review',{},{authorization,cookie})).data[0].status,'published');

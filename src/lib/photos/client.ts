@@ -5,7 +5,8 @@ export type GalleryEntry = {
   desktop:string|null; mobile:string|null; publishedAt:string; illustration?:boolean;
   preview?:string; portrait?:string; printOffer?:PrintOffer|null; featuredMonth?:string|null;
 };
-export type ReviewEntry = GalleryEntry & { status:'pending'|'published'; hasMobile:boolean; hasDesktop:boolean };
+export type EditorHold = 'privacy'|'credit'|'quality'|'rights'|'links'|'other';
+export type ReviewEntry = GalleryEntry & { status:'pending'|'published'; hasMobile:boolean; hasDesktop:boolean; editorHold?:EditorHold|null };
 export type StudioData = {
   author:string; username:string; printProfile?:PrintProfile;
   photos:{id:string;title:string;status:'pending'|'published'|'withdrawn';mobile:string|null;desktop:string|null;publishedAt:string|null;

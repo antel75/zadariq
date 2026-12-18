@@ -1,6 +1,6 @@
 import { zagrebDate } from '@/lib/radar/calendar';
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -60,6 +60,8 @@ const today = () => zagrebDate();
 const AdminPanel = () => {
   const { user, loading, isAdmin, adminChecked, signOut } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const openPhotos = params.get('tab') === 'photos' && params.getAll('tab').length === 1;
   const { toast } = useToast();
 
   const [dutyServices, setDutyServices] = useState<DutyService[]>([]);
@@ -71,7 +73,7 @@ const AdminPanel = () => {
     if (loading || !adminChecked) return;
 
     if (!user) {
-      navigate('/admin/login', { replace: true });
+      navigate(openPhotos ? '/admin/login?tab=photos' : '/admin/login', { replace: true });
       return;
     }
 
@@ -79,7 +81,7 @@ const AdminPanel = () => {
       toast({ title: 'Access denied', description: 'You are not an admin.', variant: 'destructive' });
       navigate('/', { replace: true });
     }
-  }, [loading, adminChecked, user, isAdmin, navigate, toast]);
+  }, [loading, adminChecked, user, isAdmin, navigate, toast, openPhotos]);
 
   useEffect(() => {
     if (isAdmin) {
@@ -184,7 +186,7 @@ const AdminPanel = () => {
       </header>
 
       <main className="workspace-body">
-        <Tabs defaultValue="duty">
+        <Tabs key={openPhotos ? 'photos' : 'duty'} defaultValue={openPhotos ? 'photos' : 'duty'}>
           <TabsList className="w-full flex-wrap h-auto gap-1 py-1">
             <TabsTrigger value="duty" className="flex-1 text-xs">Dežurstva</TabsTrigger>
             <TabsTrigger value="transport" className="flex-1 text-xs">Prijevoz</TabsTrigger>

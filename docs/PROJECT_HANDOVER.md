@@ -4,6 +4,15 @@
 
 Ovaj odjeljak ima prednost pred starijim bilješkama ispod. Dana 18. prosinca 2026. na GitHub su poslane grana `codex/otkrica` i produkcijska grana `main` s [izdanjem marendi d293304](https://github.com/antel75/zadariq/commit/d29330467414d3320450f2629a6d28806abf1ff4). Zadržati privatne izvještaje u ignoriranoj mapi `.otkrica/`.
 
+### Foto urednik
+
+Vlasnik je 18. prosinca 2026. odobrio samostalnu provjeru i odobravanje fotografija. Predviđeni termini na HP-u su 08, 14 i 20 sati svakog dana po vremenu u Zadru. Pri preseljenju ugasiti prethodni zadatak i provjeriti da postoji samo jedan aktivni pregled. [Postupak na Windowsima](../scripts/photos/FotoUrednik.md).
+
+- Lovable Cloud je jedini izvor odluka i rasporeda. U potvrđenom projektu prvo primijeniti `scripts/lovable/photos.sql`, zatim `scripts/lovable/photo-editor.sql`. Za postojeću verziju `cd74bee` provjeren je i postupni prijelaz bez ponovne instalacije, dodavanjem stupca `editor_hold` i ograničavanjem prikaza razloga u `iq_photos` na administratorski pregled prijava na čekanju. Provjeriti da urednički zahtjev bez ključa vraća 401. Sam Vercel ne primjenjuje te izmjene.
+- Vercelov `/api/photo-editor` prosljeđuje samo četiri radnje na `iq_photo_editor`. Na HP-u se čuva nasumični ključ od 32 bajta u obliku 64 mala heksadecimalna znaka, zaštićen Windows DPAPI za trenutačnog korisnika. U Lovable Cloud u `private.iq_photo_editor_key.key_hash` unijeti samo SHA-256 UTF-8 teksta tog ključa u heksadecimalnom formatu. Za trenutačnu obustavu pristupa ukloniti red ključa kroz Lovable Cloud i pauzirati zadatak. Za zamjenu uređaja promijeniti sažetak i provjeriti `last_check`. Ključ se ne smije spremati u repozitorij, naredbe, razgovor ili Vercel.
+- Svaki ciklus pregledava sve otvorene prijave, uključujući propuštene. Odluka vrijedi samo za pregledanu verziju rada. Provjeriti sve isporučene formate, dopuštenje, potpis, privatnost, naslov, opis, poveznice i odabrani javni kontakt. Ako nema naslova, urednik ga dodaje. Odobravanje uzima prvi slobodni tjedan prema Europe/Zagreb uz isti lokot kao ručna odluka. Tjedan 14. prosinca pripada početnim pozadinama. Javni prikaz ovisi o datumu objave. Ne objavljivati prijave s dvojbama. Takvi radovi ostaju privatni i zaobilaze sve daljnje automatske odluke dok ih administrator ne riješi u [Fotografijama](https://www.zadariq.city/admin?tab=photos). Klijent nema ovlasti za odbijanje ili povlačenje.
+- Testove `scripts/photos/weekly.sql` i `scripts/photos/editor.sql` pokretati isključivo u izdvojenoj lokalnoj bazi s lažnim ulogama. Za API koristiti `node --test scripts/photos/*.test.mjs`. Produkcijsku provjeru ograničiti na stvarni red i stvarne prijave.
+
 ### Autorske izložbe, privatni atelje i profesionalni ispis
 
 Ovo izdanje nadograđuje `ae6a613`. Za rad su potrebni ažurirani Lovable Cloud i Vercel s oznakom dopuštenja `personal-v3`.

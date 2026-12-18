@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Check, RefreshCw, Star, X } from 'lucide-react';
-import { featurePhoto, reviewList, moderatePhoto, type ReviewEntry } from '@/lib/photos/client';
+import { AlertTriangle, ArrowUpRight, Check, RefreshCw, Star, X } from 'lucide-react';
+import { featurePhoto, reviewList, moderatePhoto, type EditorHold, type ReviewEntry } from '@/lib/photos/client';
 
 import { formats, sizes, monday } from '@/lib/photos/weekly';
 import { addDays, zagrebDate } from '@/lib/radar/calendar';
@@ -10,6 +10,14 @@ import { launchPhotos } from '@/lib/photos/collection';
 
 const displayDate=new Intl.DateTimeFormat('hr-HR',{timeZone:'Europe/Zagreb',day:'numeric',month:'long',year:'numeric'});
 type Action = Parameters<typeof moderatePhoto>[1] | 'feature' | 'unfeature';
+const holdReasons: Record<EditorHold, string> = {
+  privacy: 'Privatnost · Provjeri vide li se prepoznatljiva lica, registracije ili drugi osobni podaci.',
+  credit: 'Potpis autora · Provjeri ime autora i čitljivost potpisa na svakom kadru.',
+  quality: 'Kvaliteta fotografije · Povećaj svaki kadar i provjeri oštrinu i izrez.',
+  rights: 'Prava na fotografiju · Provjeri ima li autor dopuštenje za objavu i dijeljenje pozadine.',
+  links: 'Poveznice i kontakti · Provjeri kamo vode poveznice i koji se kontakt prikazuje uz fotografiju.',
+  other: 'Dodatna provjera · Pregledaj fotografiju, naslov i popratne podatke prije odluke.',
+};
 
 function release(items: ReviewEntry[]) {
   for (const { mobile, desktop } of items) {
@@ -39,6 +47,7 @@ function ReviewCard({ item, locked, moderate, nextSlot }: {
   const offer = item.printOffer;
   const printContact = offer && normalizePrintContact(offer.channel, offer.contact);
   const pending = item.status === 'pending';
+  const holdReason = pending && item.editorHold && holdReasons[item.editorHold];
   const needsTitle = pending && item.title === '';
   const title = needsTitle ? editorTitle.trim() : item.title;
   const validTitle = /[^\s\p{Cf}]/u.test(title) && !/[\p{Cc}\u2028\u2029]/u.test(title);
@@ -50,6 +59,17 @@ function ReviewCard({ item, locked, moderate, nextSlot }: {
   const canPublish = validTitle && selected.length>0 && selected.every(f=>ready[f]) && !broken && (!item.portfolio || link) && (!offer || printContact) && checked;
 
   return <article className="space-y-4 rounded-2xl border bg-card p-4 sm:p-6">
+    {typeof holdReason === 'string' && <div role="note" className="flex items-start gap-3 rounded-xl border border-amber-300 bg-amber-50 p-4 text-amber-950 dark:border-amber-700 dark:bg-amber-950 dark:text-amber-100">
+      <AlertTriangle size={20} className="mt-0.5 shrink-0" aria-hidden="true" />
+      <div className="min-w-0 flex-1 space-y-1 text-sm">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <strong className="text-base">Potrebna tvoja odluka</strong>
+          <span className="text-xs">Referenca <code>{item.id.slice(0,8)}</code></span>
+        </div>
+        <p className="font-semibold">{holdReason}</p>
+        <p>Fotografija je na čekanju i neće se automatski objaviti.</p>
+      </div>
+    </div>}
     <div className="space-y-1 break-words">
       <span className="text-sm font-bold text-muted-foreground">{pending ? 'Čeka pregled'
         : (queued ? 'Zakazano za ' : 'U galeriji od ')+displayDate.format(new Date(item.publishedAt))}</span>

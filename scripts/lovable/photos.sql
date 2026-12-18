@@ -18,6 +18,7 @@ alter table private.iq_photographers
  add column if not exists print_profile jsonb not null default '{"whatsapp":"","email":"","webshop":""}'::jsonb;
 -- No visitor identifiers. Only the photographer sees aggregate counts.
 alter table private.iq_photo_pairs
+ add column if not exists editor_hold text check(editor_hold in ('privacy','credit','quality','rights','links','other')),
  add column if not exists print_offer jsonb,
  add column if not exists featured_month date,
  add column if not exists downloads_mobile bigint not null default 0,
@@ -154,7 +155,7 @@ begin
  elsif op in ('gallery','review') then
    select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'title',s.title,'story',s.story,'portfolio',s.portfolio,'printOffer',s.print_offer,'status',s.status,'author',u.author,'publishedAt',s.published_at,
     'featuredMonth',case when s.featured_month=this_month and s.status='published' and s.published_at<=now() then to_char(this_month,'YYYY-MM') end,
-    'hasMobile',s.mobile is not null,'hasDesktop',s.desktop is not null) order by s.published_at desc nulls first,s.consent_at desc),'[]') into result
+    'hasMobile',s.mobile is not null,'hasDesktop',s.desktop is not null)||case when admin_ok and s.status='pending' and s.editor_hold is not null then jsonb_build_object('editorHold',s.editor_hold) else '{}'::jsonb end order by s.published_at desc nulls first,s.consent_at desc),'[]') into result
    from private.iq_photo_pairs s join private.iq_photographers u on u.username=s.owner_name
    where (s.status='published' and s.published_at<=now()) or (admin_ok and s.status in ('pending','published'));
    return result;

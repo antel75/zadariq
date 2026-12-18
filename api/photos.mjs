@@ -7,6 +7,7 @@ const validToken = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{22,256}
 const validId = value => typeof value === 'string' && /^[a-zA-Z0-9_-]{1,128}$/.test(value);
 const photoId = value => typeof value === 'string' && /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(value);
 const validFormat = value => ['desktop','mobile'].includes(value);
+const editorHolds = new Set(['privacy','credit','quality','rights','links','other']);
 const validReceipt = value => typeof value === 'string' && /^[a-f0-9]{64}$/.test(value);
 const isText = (value, limit) => typeof value === 'string' && value.length <= limit && !value.includes('\0');
 const validTitle = value => isText(value,70) && /[^\s\p{Cf}]/u.test(value) && !/[\p{Cc}\u2028\u2029]/u.test(value);
@@ -61,7 +62,7 @@ function printOffer(value) {
 }
 
 // Each selected format must be a signed canvas export at its native resolution.
-function jpeg(value, format, upstream = false) {
+export function jpeg(value, format, upstream = false) {
   const err = upstream ? 502 : 400;
   check(typeof value === 'string', err);
   const input = upstream ? value.replace(/[\r\n]/g, '') : value;
@@ -108,7 +109,7 @@ function studio(data) {
 }
 function gallery(data, review) {
   check(Array.isArray(data), 502);
-  return data.map(({id,title,story,author,portfolio:link,printOffer:offer,featuredMonth,publishedAt,status,hasMobile,hasDesktop}) => {
+  return data.map(({id,title,story,author,portfolio:link,printOffer:offer,featuredMonth,publishedAt,status,hasMobile,hasDesktop,editorHold}) => {
     check(validId(id) && (validTitle(title) || (review && status === 'pending' && title === '')) && typeof author === 'string' &&
       (hasMobile === true || hasDesktop === true) &&
       (review ? ['pending','published'].includes(status) : status === 'published' && Date.parse(publishedAt)<=Date.now()),502);
@@ -116,6 +117,7 @@ function gallery(data, review) {
       typeof featuredMonth==='string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(featuredMonth);
     return {id,title,story:typeof story === 'string' ? story : '',author,portfolio:portfolio(link),printOffer:printOffer(offer),
       featuredMonth:featured ? featuredMonth : null,publishedAt,
+      ...(review && status==='pending' && editorHolds.has(editorHold) ? {editorHold} : {}),
       ...(review ? {mobile:null,desktop:null,status,hasMobile,hasDesktop} : urls(id,'image',hasMobile,hasDesktop))};
   });
 }

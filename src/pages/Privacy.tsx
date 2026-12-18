@@ -21,6 +21,7 @@ export default function Privacy() {
         </section>
         <section>
           <h2 className="font-bold">Autorski kutak</h2>
+          <p>Za provjeru i odobravanje radova koristimo OpenAI Codex. Pregledava poslane kadrove, potpis, naslov, priču, odabrane javne poveznice i podatke za ispis ako si ih uključio. Ako nedostaje naslov, može ga predložiti i dodati. U dvojbenim slučajevima rad ostaje privatan dok ga ne pregleda urednik. Za ljudski pregled javi se na kontakt@zadariq.city.</p>
           <p>Za pristup fotografa koristimo korisničko ime, zaštićenu lozinku i sesijski kolačić koji vrijedi najviše sedam dana. Izvornik i zasebni logo ostaju na uređaju. Prilikom slanja primamo odabrane potpisane JPG kopije, naslov ako ga upišeš, priču i odabrane poveznice. Uz svaku prijavu bilježimo vrijeme i verziju dopuštenja.</p>
           <p>Autor u ateljeu vidi broj potvrđenih preuzimanja po fotografiji i formatu. Za zbrajanje koristimo kratkotrajnu jednokratnu potvrdu. U tim brojilima ne pohranjujemo IP adresu, ime ni identifikator posjetitelja.</p>
           <p>Kontakte za ispis možeš spremiti u svoj privatni profil, mijenjati ih ili izbrisati. Samo ako za pojedini rad uključiš ispis, uz njega će javno biti dostupan odabrani poslovni broj, e-mail ili poveznica na webshop. Promjene profila vrijede za buduće prijave. Za uklanjanje kontakta s već prijavljene fotografije povuci taj rad.</p>

@@ -10,7 +10,7 @@ export function PhotoPermission({ onStart }: { onStart: () => void }) {
       <ol>
         <li><Images aria-hidden/><div><b>Odaberi fotografiju</b>Izbjegni prepoznatljiva lica i privatne detalje. Izvornik ostaje kod tebe.</div></li>
         <li><Crop aria-hidden/><div><b>Namjesti kadar i potpis</b>Odaberi mobitel, računalo ili oba uređaja. Pregledaj svaki izrez zasebno.</div></li>
-        <li><PenLine aria-hidden/><div><b>Pošalji na pregled</b>Naslov možeš prepustiti uredništvu. Nakon odobrenja vidjet ćeš datum objave u svojim fotografijama.</div></li>
+        <li><PenLine aria-hidden/><div><b>Pošalji na pregled</b>Naslov možeš prepustiti uredništvu. AI urednik može odobriti rad, a dvojbe prepušta čovjeku. Nakon odobrenja vidjet ćeš datum objave u svojim fotografijama.</div></li>
       </ol>
     </div>
     <form className="au-rights au-fields" onSubmit={event=>{

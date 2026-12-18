@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -15,19 +15,22 @@ const AdminLogin = () => {
   const [loading, setLoading] = useState(false);
   const [forgotMode, setForgotMode] = useState(false);
   const [resetSent, setResetSent] = useState(false);
-  const { signIn } = useAuth();
+  const [signedIn, setSignedIn] = useState(false);
+  const { signIn, user, adminChecked } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  const openPhotos = params.get('tab') === 'photos' && params.getAll('tab').length === 1;
   const { toast } = useToast();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     const { error } = await signIn(email, password);
-    setLoading(false);
     if (error) {
+      setLoading(false);
       toast({ title: 'Login failed', description: error.message, variant: 'destructive' });
     } else {
-      navigate('/admin');
+      setSignedIn(true);
     }
   };
 
@@ -48,6 +51,11 @@ const AdminLogin = () => {
       setResetSent(true);
     }
   };
+
+  // The role check may finish after signIn returns. Avoid redirecting back to login in the meantime.
+  if (signedIn && user && adminChecked) {
+    return <Navigate replace to={openPhotos ? '/admin?tab=photos' : '/admin'} />;
+  }
 
   return (
     <div className="city-auth">
