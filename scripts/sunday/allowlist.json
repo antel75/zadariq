@@ -1,0 +1,140 @@
+{
+  "bipa-bleiburskih-zrtava-17": {
+    "id": "ap_f66d4965-5934-4f64-ae93-ce0e0a462b30",
+    "source": "bipa",
+    "name": "Bipa",
+    "address": "Bleiburških žrtava 17, Zadar"
+  },
+  "bipa-siroka-ulica-3": {
+    "id": "ap_73d93880-5328-4e93-a112-4da660859c3f",
+    "source": "bipa",
+    "name": "Bipa",
+    "address": "Široka ulica 3, Zadar"
+  },
+  "bipa-ulica-bana-josipa-jelacica-20": {
+    "id": "ap_1f502919-9ce5-4f75-8509-90850a2272cc",
+    "source": "bipa",
+    "name": "Bipa",
+    "address": "Ulica bana Josipa Jelačića 20, Zadar"
+  },
+  "bipa-ulica-benka-benkovica-17": {
+    "id": "ap_8f03a308-6e43-40c4-aab2-9b0153de037e",
+    "source": "bipa",
+    "name": "Bipa",
+    "address": "Ulica Benka Benkovića 17, Zadar"
+  },
+  "emmezeta": {
+    "id": "ap_a832abbc-5cf6-4b19-bd39-f2bfd8f5de33",
+    "source": "emmezeta",
+    "name": "Emmezeta — Termiti",
+    "address": "Ulica 84. gardijske bojne HV Termiti 20, Zadar"
+  },
+  "hey-park": {
+    "id": "ap_87e11d8c-2009-4030-924e-1bdab211ab81",
+    "source": "hey",
+    "name": "Hey Park",
+    "address": "Ul. Matije Gupca 59, Zadar"
+  },
+  "kaufland-andrije-hebranga-2": {
+    "id": "ap_63404fe8-be93-458d-a040-ae35a987f268",
+    "source": "kaufland1",
+    "name": "Kaufland",
+    "address": "Andrije Hebranga 2, Zadar"
+  },
+  "kaufland-ulica-4-gardijske-brigade-69": {
+    "id": "ap_a332e56f-85bb-42af-a8dd-5857b1bc3f01",
+    "source": "kaufland2",
+    "name": "Kaufland",
+    "address": "Ulica 4. gardijske brigade 69, Zadar"
+  },
+  "lidl-benka-benkovica-17": {
+    "id": "ap_4d159725-5b26-4035-bb82-1d5f98d88395",
+    "source": "lidl1",
+    "name": "Lidl",
+    "address": "Benka Benkovića 17, Zadar"
+  },
+  "lidl-benkovacka-cesta-2": {
+    "id": "ap_68b7229a-9178-4553-a55f-6a17d1d2caea",
+    "source": "lidl3",
+    "name": "Lidl",
+    "address": "Benkovačka cesta 2, Zadar"
+  },
+  "lidl-put-murvice-18": {
+    "id": "ap_ba572331-ad31-4eb2-bfde-669f4346cea1",
+    "source": "lidl2",
+    "name": "Lidl Zadar (Put Murvice)",
+    "address": "Put Murvice 18"
+  },
+  "ribola-put-petrica-51c": {
+    "id": "sh10",
+    "source": "ribola",
+    "name": "Ribola — Petrići",
+    "address": "Put Petrića 51C, Zadar"
+  },
+  "ribola-put-simunova-2": {
+    "id": "ap_690a6b7c-7f11-4ff1-bfe6-c514061cb7f2",
+    "source": "ribola",
+    "name": "Ribola — Šimunova",
+    "address": "Put Šimunova 2, Zadar"
+  },
+  "ribola-ulica-andrije-hebranga-10a": {
+    "id": "sh42",
+    "source": "ribola",
+    "name": "Ribola — Hebranga",
+    "address": "Ulica Andrije Hebranga 10a, Zadar"
+  },
+  "ribola-ulica-ivana-lucica-18": {
+    "id": "ap_9e401c56-b860-4f45-b2be-7c775beef5e2",
+    "source": "ribola",
+    "name": "Ribola",
+    "address": "Ulica Ivana Lucića 18, Zadar"
+  },
+  "ribola-ulica-krste-odaka-5a": {
+    "id": "sh44",
+    "source": "ribola",
+    "name": "Ribola — Odaka",
+    "address": "Ulica Krste Odaka 5a, Zadar"
+  },
+  "ribola-ulica-matije-gupca-22a": {
+    "id": "ap_8fc59852-a04c-4b7c-829e-ccc39a6b9018",
+    "source": "ribola",
+    "name": "Ribola",
+    "address": "Ulica Matije Gupca 22A, Zadar"
+  },
+  "ribola-ulica-miroslava-krleze-1a": {
+    "id": "ap_914b2b5c-92c4-4305-b9b2-1779364978a0",
+    "source": "ribola",
+    "name": "Ribola — Krleže",
+    "address": "Ulica Miroslava Krleže 1A, Zadar"
+  },
+  "ribola-ulica-zrinsko-frankopanska-18": {
+    "id": "sh48",
+    "source": "ribola",
+    "name": "Ribola — Frankopanska",
+    "address": "Ulica Zrinsko Frankopanska 18, Zadar"
+  },
+  "ribola-vukovarska-ulica-6a": {
+    "id": "sh11",
+    "source": "ribola",
+    "name": "Ribola — Vukovarska",
+    "address": "Vukovarska ulica 6a, Zadar"
+  },
+  "spar-galleria": {
+    "id": "sh47",
+    "source": "cgspar",
+    "name": "SPAR — City Galleria",
+    "address": "Polačišće ul. 4, Zadar"
+  },
+  "studenac-ul-mihovila-pavlinovica-49": {
+    "id": "ap_87203d19-eda4-4ec5-8daf-0d0fc742abae",
+    "source": "studenac",
+    "name": "Studenac",
+    "address": "Ul. Mihovila Pavlinovića 49, Zadar"
+  },
+  "supernova": {
+    "id": "ap_1e92defb-1b89-48fc-bddb-a014c0226114",
+    "source": "supernova",
+    "name": "Supernova",
+    "address": "Ul. Akcije Maslenica 1, Zadar"
+  }
+}

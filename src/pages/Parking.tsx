@@ -1,194 +1,118 @@
-import { useEffect, useState } from 'react';
-import { zagrebWallClock } from '@/lib/radar/calendar';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowUpRight, CircleParking, Clock3, Map, MessageSquare } from 'lucide-react';
 import { CityHeading } from '@/components/CityShell';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { LanguageSelector } from '@/components/LanguageSelector';
-import { Car, MessageSquare, ExternalLink } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { PageSEO } from '@/components/PageSEO';
-import { useIsHoliday } from '@/hooks/useIsHoliday';
-import {
-  parkingZones,
-  getCurrentRegime,
-  getRegimeLabel,
-  type ParkingRegime,
-} from '@/data/parkingData';
+import { ShareAction } from '@/components/ShareAction';
+import { displayDay } from '@/components/outings/calendar';
+import { useCityClock, useHolidayCalendar } from '@/hooks/useIsHoliday';
+import { cityTime } from '@/lib/cityCalendar';
+import { addDays } from '@/lib/radar/calendar';
+import { cityLabels } from '@/lib/transport/labels';
+import { parkingZones, parkingAt, parkingRegime, getRegimeLabel } from '@/data/parkingData';
+import sources from '@/data/transport/sources.json';
+import review from '@/data/transport/review.json';
+import './Prijevoz.css';
 
-type ZoneStatus = 'free' | 'cheap' | 'expensive';
-
-function getZoneStatus(zoneId: string, regime: ParkingRegime, now: Date, price?: { eurPerHour: number }, isHoliday: boolean = false): ZoneStatus {
-  if (price && price.eurPerHour === 0) return 'free';
-  // Public holidays: free except in peak summer & Zona 0 (always charged)
-  if (isHoliday && regime !== 'peakSummer' && zoneId !== 'zona-0') return 'free';
-  const day = now.getDay();
-  const h = now.getHours();
-  const m = now.getMinutes();
-  const t = h * 60 + m;
-
-  if (zoneId === 'zona-0') return regime === 'peakSummer' ? 'expensive' : 'cheap';
-
-  if (regime === 'winter') {
-    if (day === 0) return 'free';
-    if (day === 6) return (t >= 480 && t < 840) ? 'cheap' : 'free';
-    return (t >= 480 && t < 960) ? 'cheap' : 'free';
+export default function Parking() {
+  const { language, t } = useLanguage();
+  const l = cityLabels(language);
+  const now = useCityClock();
+  const { day: today, hm: currentTime } = cityTime(now);
+  const getHoliday = useHolidayCalendar(today);
+  const [params, setParams] = useSearchParams();
+  const selectedDay = params.get('dan');
+  const selectedHour = params.get('sat');
+  const days = Array.from({ length: 7 }, (_, index) => addDays(today, index));
+  const day = days.find(d => d === selectedDay) ?? today;
+  const custom = day === selectedDay && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(selectedHour ?? '');
+  const hm = custom ? selectedHour : currentTime;
+  const holiday = getHoliday(day);
+  const regime = parkingRegime(day);
+  const date = displayDay(day, language, { weekday: 'short', day: 'numeric', month: 'short' });
+  const principal = parkingAt('zona-1', day, hm, !!holiday);
+  const label = principal.paid ? t('parking.paid') : t('parking.free');
+  const hours = !principal.hours ? l('allDay') : principal.paid ? l('after') + ' ' + principal.until
+    : hm < principal.from ? l('before') + ' ' + principal.from : l('ended');
+  const money = new Intl.NumberFormat(language, { style: 'currency', currency: 'EUR' });
+  const share = [l('parking'), date, hm, l('zones'), label, hours].join(' · ');
+  function choose(d: string, value: string) {
+    setParams({ dan: d, sat: value || currentTime }, { replace: true });
   }
-  // summer / peakSummer
-  if (day === 0 && regime !== 'peakSummer') return 'free';
-  if (t >= 480 && t < 1320) return regime === 'peakSummer' ? 'expensive' : 'cheap';
-  return 'free';
-}
-
-function getUntilLabel(zoneId: string, regime: ParkingRegime, now: Date, language: string, isHoliday: boolean = false): string {
-  const day = now.getDay();
-  const h = now.getHours();
-  const m = now.getMinutes();
-  const t = h * 60 + m;
-
-  if (zoneId === 'zona-0') {
-    return language === 'hr' ? 'Uvijek se naplaćuje' : 'Always charged';
-  }
-
-  const freeLabel = language === 'hr' ? 'Besplatno' : 'Free';
-  const paidUntil = (until: string) => language === 'hr' ? `Naplata do ${until}` : `Paid until ${until}`;
-
-  // Public holidays: free (except peak summer)
-  if (isHoliday && regime !== 'peakSummer') {
-    return language === 'hr' ? 'Besplatno (praznik)' : 'Free (holiday)';
-  }
-
-  if (regime === 'winter') {
-    if (day === 0) return freeLabel;
-    if (day === 6) {
-      if (t >= 480 && t < 840) return paidUntil('14:00');
-      return freeLabel;
-    }
-    if (t >= 480 && t < 960) return paidUntil('16:00');
-    return freeLabel;
-  }
-  if (day === 0 && regime !== 'peakSummer') return freeLabel;
-  if (t >= 480 && t < 1320) return paidUntil('22:00');
-  return freeLabel;
-}
-
-const statusColors: Record<ZoneStatus, { bg: string; border: string; text: string; dot: string }> = {
-  free:      { bg: 'bg-green-500/10',  border: 'border-green-500/30',  text: 'text-green-500',  dot: 'bg-green-500' },
-  cheap:     { bg: 'bg-yellow-500/10', border: 'border-yellow-500/30', text: 'text-yellow-500', dot: 'bg-yellow-500' },
-  expensive: { bg: 'bg-red-500/10',    border: 'border-red-500/30',    text: 'text-red-500',    dot: 'bg-red-500' },
-};
-
-const statusLabel: Record<ZoneStatus, Record<string, string>> = {
-  free:      { hr: 'BESPLATNO', en: 'FREE',       de: 'KOSTENLOS',           it: 'GRATUITO' },
-  cheap:     { hr: 'NAPLATA',   en: 'PAID',        de: 'GEBÜHRENPFLICHTIG',   it: 'A PAGAMENTO' },
-  expensive: { hr: 'NAPLATA',   en: 'PAID',        de: 'GEBÜHRENPFLICHTIG',   it: 'A PAGAMENTO' },
-};
-
-const Parking = () => {
-  const { language } = useLanguage();
-  const [now, setNow] = useState(() => zagrebWallClock());
-  useEffect(() => {
-    const refresh = () => setNow(zagrebWallClock());
-    const timer = window.setInterval(refresh, 30000);
-    window.addEventListener('focus', refresh);
-    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); };
-  }, []);
-  const regime = getCurrentRegime(now);
-  const regimeLabel = getRegimeLabel(regime);
-  const { data: holidayInfo } = useIsHoliday();
-  const isHoliday = holidayInfo?.isHoliday ?? false;
-
   return (
-    <div className="city-page">
-      <PageSEO
-        title="Parking u Zadru — zone, cijene, radno vrijeme | ZadarIQ"
-        description="Parkirne zone u Zadru, cijene, radno vrijeme i besplatni period. Ljetni i zimski raspored, SMS plaćanje."
-        path="/parking"
-      />
-      <CityHeading title="Parking Zadar" subtitle={regimeLabel[language] || regimeLabel.hr} actions={<LanguageSelector />} />
-
-      <main className="city-content city-parking">
-        {/* Legend */}
-        <section className="mt-4 mb-4 flex gap-3 text-xs text-muted-foreground">
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500 inline-block"/> {language === 'hr' ? 'Besplatno' : 'Free'}</span>
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-yellow-500 inline-block"/> {language === 'hr' ? 'Jeftinije' : 'Cheaper'}</span>
-          <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-red-500 inline-block"/> {language === 'hr' ? 'Skuplje' : 'Expensive'}</span>
+    <div className="city-page medium">
+      <PageSEO title="Parking u Zadru · Zone, cijene i radno vrijeme | ZadarIQ"
+        description="Provjeri naplatu za odabrani dan i sat. Vidi cijene, službenu kartu, brojeve za plaćanje i iznimke za Kolodvor, Zonu 0 i Petrčane." path="/parking" />
+      <CityHeading title={l('parking')} actions={<ShareAction title={l('parking')} label={l('share')}
+        text={share} path={'/parking?dan=' + day + '&sat=' + hm} />} />
+      <main className="city-content city-parking tr-page">
+        {selectedDay && selectedDay < today && <p role="status">{l('expired')}</p>}
+        <section className="tr-feature">
+          <div className="tr-route">
+            <CircleParking size={28} aria-hidden />
+            <strong>{l('zones')}</strong>
+            <span>{getRegimeLabel(regime)[language]}</span>
+          </div>
+          <div className="tr-top">
+            <div aria-live="polite">
+              <h2>{label}</h2><p>{hours}</p>
+            </div>
+            <div>
+              <div className="tr-picker">
+                <select aria-label={l('day')} value={day} onChange={e => choose(e.target.value, hm)}>
+                  {days.map((d, index) => <option key={d} value={d}>
+                    {index < 2 ? l(index === 0 ? 'today' : 'tomorrow') : displayDay(d, language, { weekday: 'short' })}
+                    {' · '}{displayDay(d, language, { day: 'numeric', month: 'numeric' })}
+                  </option>)}
+                </select>
+                <input type="time" aria-label={l('hour')} value={hm} onChange={e => choose(day, e.target.value)} />
+                <button type="button" aria-pressed={!custom} onClick={() => setParams({}, { replace: true })}>
+                  <Clock3 size={15} aria-hidden />{l('now')}
+                </button>
+              </div>
+              <p>{l('local')} {custom && '· ' + date + ' ' + hm}{holiday && ' · ' + holiday}</p>
+            </div>
+          </div>
         </section>
-
-        {/* Zone cards */}
-        <section className="mb-6">
-          <h2 className="text-sm font-semibold text-foreground mb-3">
-            {language === 'hr' ? 'Zone i cijene' : 'Zones & prices'}
-          </h2>
-          <div className="city-grid">
-            {parkingZones.map(zone => {
-              const zoneStatus = getZoneStatus(zone.id, regime, now, zone[regime], isHoliday);
-              const colors = statusColors[zoneStatus];
-              const price = zone[regime];
-              const until = getUntilLabel(zone.id, regime, now, language, isHoliday);
-
-              return (
-                <div key={zone.id} className={`zone-card bg-card border border-border`}>
-                  <div className="zone-head">
-                    <div className="flex items-center gap-2">
-                      <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${colors.dot}`} />
-                      <span className="text-sm font-bold text-foreground">{zone.name}</span>
-                      {zone.note && (
-                        <span className="text-[10px] bg-secondary text-secondary-foreground px-1.5 py-0.5 rounded-full">
-                          {zone.note}
-                        </span>
-                      )}
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className={`text-xs font-bold ${colors.text}`}>
-                        {statusLabel[zoneStatus][language] || statusLabel[zoneStatus].hr}
-                      </span>
-                      <a href={`sms:${zone.smsCode}`} className="flex items-center gap-1 text-xs text-primary font-medium">
-                        <MessageSquare className="h-3 w-3" />
-                        {zone.smsCode}
-                      </a>
-                    </div>
-                  </div>
-                  {(zoneStatus !== 'free' || until.toLocaleLowerCase() !== statusLabel.free[language]?.toLocaleLowerCase()) && <div className="zone-details">
-                    <div className="flex gap-3">
-                      {zoneStatus !== 'free' && (
-                        <>
-                          <span className={`font-semibold ${colors.text}`}>{price.eurPerHour.toFixed(2)} €/sat</span>
-                          {price.eurPerDay !== null && <span>{price.eurPerDay.toFixed(2)} €/dan</span>}
-                        </>
-                      )}
-                    </div>
-                    <span className="text-[11px]">{until}</span>
-                  </div>}
+        <div className="tr-links">
+          <a target="_blank" rel="noopener noreferrer" href={sources.parkingMap}><Map size={17} />{l('map')} <ArrowUpRight size={15} /></a>
+          <a target="_blank" rel="noopener noreferrer" href={sources.bmove}>Bmove <ArrowUpRight size={15} /></a>
+          <a target="_blank" rel="noopener noreferrer" href={sources.oil}>{l('tariff')} · Obala i lučice <ArrowUpRight size={15} /></a>
+        </div>
+        <div className="city-grid">
+          {['zona-1', 'zona-2', 'zona-3', 'zona-4', 'zona-0', 'kolodvor', 'petrcane'].map(id => {
+            const zone = parkingZones.find(z => z.id === id);
+            const { paid, hours } = parkingAt(id, day, hm, !!holiday);
+            const { eurPerHour, eurPerDay } = zone[regime];
+            const limited = id === 'zona-1' && regime === 'peakSummer';
+            const name = id === 'kolodvor' ? l('station') : zone.name;
+            const note = id === 'zona-0' ? l('resident') : id === 'kolodvor' ? l('firstFree') : limited ? l('limit') : null;
+            return (
+              <article key={id} className="zone-card bg-card border border-border" data-zone={id}>
+                <div className="zone-head">
+                  <h3>{name}</h3>
+                  <span className={'tr-state' + (paid ? ' tr-paid' : '')}>{paid ? t('parking.paid') : t('parking.free')}</span>
                 </div>
-              );
-            })}
-          </div>
-          <p className="text-[10px] text-muted-foreground mt-2">
-            {language === 'hr' ? 'Naknada mobilnom operateru: 0,13 €. Izvor: oil.hr' : 'Mobile operator fee: €0.13. Source: oil.hr'}
-          </p>
-        </section>
-
-        {/* Useful links */}
-        <section className="mb-6">
-          <h2 className="text-sm font-semibold text-foreground mb-3">
-            {language === 'hr' ? 'Korisni linkovi' : 'Useful links'}
-          </h2>
-          <div className="city-grid">
-            <a href="https://oil.hr/parking/" target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl bg-card border border-border p-3 text-sm text-foreground hover:bg-secondary/50 transition-colors">
-              <ExternalLink className="h-4 w-4 text-primary" />
-              {language === 'hr' ? 'Interaktivna parking karta' : 'Interactive parking map'}
-            </a>
-            <a href="https://app.bmove.com/language/hr/?next=/odabir_karte/zadar/" target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-xl bg-card border border-border p-3 text-sm text-foreground hover:bg-secondary/50 transition-colors">
-              <ExternalLink className="h-4 w-4 text-primary" />
-              e-Parking (bmove)
-            </a>
-          </div>
-        </section>
+                {note && <p className="tr-note">{note}</p>}
+                <div className="zone-details">
+                  <div>
+                    <div>{hours ? l('hours') + ' · ' + hours : l('allDay')}</div>
+                    {hours && <div><b>{money.format(eurPerHour)} / {l('hour')}</b>
+                      {eurPerDay != null && !limited && ' · ' + money.format(eurPerDay) + ' / ' + l('day')}</div>}
+                  </div>
+                  {paid && !custom && <a className="tr-sms" href={'sms:' + zone.smsCode} aria-label={name + ' · SMS ' + zone.smsCode}>
+                    <MessageSquare size={15} aria-hidden />{zone.smsCode}
+                  </a>}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+        <p className="tr-fine">{l('sms')} <a href={sources.oil} target="_blank" rel="noopener noreferrer">Obala i lučice</a>
+          {' · '}{displayDay(review.parkingCheckedOn, language, { dateStyle: 'medium' })}</p>
       </main>
       <Footer />
     </div>
   );
-};
-
-export default Parking;
+}

@@ -1,7 +1,21 @@
 import type { Plugin } from 'vite';
 import { stories, type Story } from '../src/lib/discover/stories';
 
-const byPath = new Map(stories.map((s) => ['/otkrice/' + s.slug, s]));
+type Card = Pick<Story,'title'|'summary'|'image'> & {path:string};
+const byPath = new Map<string, Card>();
+for (const s of stories) {
+  const path = '/otkrice/' + s.slug;
+  byPath.set(path, {...s,path});
+}
+for(const [path,title,summary,image] of [
+  ['/marenda','Gdje na marendu u Zadru?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
+  ['/izleti','Gdje na izlet iz Zadra?','Tri ideje za ovaj tjedan, s polazištima i prijedlozima za put.','izleti'],
+  ['/puls','Puls grada','Kakva je gužva? Pogledaj svježe dojave i javi kako je u tvom dijelu Zadra.','zadar'],
+  ['/radar','Radar Zadar','Pogledaj što radi u nedjelju, odaberi vrijeme dolaska i pronađi najbližu poslovnicu.','zadar'],
+  ['/events','Događanja u Zadru','Prolistaj najave, provjeri termine i pošalji prijedlog ekipi.','zadar'],
+  ['/prognoza','Prognoza za Zadar','Kad će kiša, kako puše i kad je najbolje prošetati uz more?','zadar'],
+  ['/grad','Gradski vodič za Zadar','Radno vrijeme, dežurstva, događanja i prognoza na jednom mjestu.','zadar'],
+] as const) byPath.set(path,{path,title,summary,image});
 
 function escapeHtml(text: string) {
   return text
@@ -12,8 +26,8 @@ function escapeHtml(text: string) {
     .replaceAll('>', '&gt;');
 }
 
-function withStory(html: string, story: Story) {
-  const url = 'https://www.zadariq.city/otkrice/' + story.slug;
+function withStory(html: string, story: Card) {
+  const url = 'https://www.zadariq.city' + story.path;
   const title = escapeHtml(story.title + ' · ZadarIQ');
   const description = escapeHtml(story.summary);
   const image = 'https://www.zadariq.city/otkrica/' + escapeHtml(story.image) + '.jpg';

@@ -1,112 +1,103 @@
-import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { useEffect, useState } from 'react';
+import { addDays } from '@/lib/radar/calendar';
+import { currentForecast, dateAt, forecastUrl, parseForecast } from '@/lib/weather/forecast';
+import { localWarnings, parseWarnings, seaMeasurement } from '@/lib/weather/dhmz';
+import { useLanguage } from '@/contexts/LanguageContext';
 
-interface WeatherData {
-  tempC: number;
-  isDay: boolean;
-  weatherCode: number;
-  windKmh: number;
-  windGustKmh: number;
-  windDirection: number;
-  humidity: number;
-  precipitationMm: number;
-  precipitationProbability: number;
-  sunset: string;
-  sunrise: string;
-  sunsetISO: string;
-  sunriseNextISO: string;
-  fetchedAt: number; // timestamp ms
-}
+const REFRESH = 10 * 60_000;
+const policy = {
+  staleTime: REFRESH, refetchInterval: REFRESH, retry: 1, refetchOnWindowFocus: true,
+  refetchOnReconnect: true,
+};
 
-const ZADAR_LAT = 44.12;
-const ZADAR_LON = 15.23;
-
-export function useWeather() {
-  const [data, setData] = useState<WeatherData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
+// Local calendar keys must change even when no requests complete around midnight.
+export function useForecastClock() {
+  const [now, setNow] = useState(Date.now);
   useEffect(() => {
-    const fetchWeather = () => {
-      const url = `https://api.open-meteo.com/v1/forecast?latitude=${ZADAR_LAT}&longitude=${ZADAR_LON}&current=temperature_2m,weather_code,wind_speed_10m,wind_gusts_10m,wind_direction_10m,is_day,relative_humidity_2m,precipitation,rain&hourly=precipitation_probability&daily=sunset,sunrise&timezone=Europe%2FZagreb&forecast_days=2&forecast_hours=2`;
-
-      fetch(url)
-        .then(res => {
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          return res.json();
-        })
-        .then(json => {
-          const sunsetRaw = json.daily?.sunset?.[0] ?? '';
-          const sunsetTime = sunsetRaw ? sunsetRaw.split('T')[1]?.slice(0, 5) : '--:--';
-          const sunriseRaw = json.daily?.sunrise?.[0] ?? '';
-          const sunriseTime = sunriseRaw ? sunriseRaw.split('T')[1]?.slice(0, 5) : '--:--';
-          const sunriseNextRaw = json.daily?.sunrise?.[1] ?? sunriseRaw;
-
-          // Get precipitation probability for current/next hour
-          const precipProbs = json.hourly?.precipitation_probability ?? [];
-          const precipProb = precipProbs.length > 0 ? Math.max(precipProbs[0] ?? 0, precipProbs[1] ?? 0) : 0;
-
-          setData({
-            tempC: Math.round(json.current.temperature_2m),
-            isDay: json.current.is_day === 1,
-            weatherCode: json.current.weather_code,
-            windKmh: Math.round(json.current.wind_speed_10m),
-            windGustKmh: Math.round(json.current.wind_gusts_10m ?? 0),
-            windDirection: Math.round(json.current.wind_direction_10m ?? 0),
-            humidity: Math.round(json.current.relative_humidity_2m ?? 50),
-            precipitationMm: json.current.precipitation ?? json.current.rain ?? 0,
-            precipitationProbability: precipProb,
-            sunset: sunsetTime,
-            sunrise: sunriseTime,
-            sunsetISO: sunsetRaw,
-            sunriseNextISO: sunriseNextRaw,
-            fetchedAt: Date.now(),
-          });
-        })
-        .catch(err => setError(err.message))
-        .finally(() => setLoading(false));
-    };
-    fetchWeather();
-
-    // Auto-refresh every 10 minutes
-    const interval = setInterval(fetchWeather, 10 * 60 * 1000);
-
-    // Refresh on focus/reconnect
-    const onFocus = () => fetchWeather();
-    const onOnline = () => fetchWeather();
-    window.addEventListener('focus', onFocus);
-    window.addEventListener('online', onOnline);
-
+    const tick = () => setNow(Date.now());
+    const timer = window.setInterval(tick, 30_000);
+    document.addEventListener('visibilitychange', tick);
+    window.addEventListener('focus', tick);
     return () => {
-      clearInterval(interval);
-      window.removeEventListener('focus', onFocus);
-      window.removeEventListener('online', onOnline);
+      clearInterval(timer);
+      document.removeEventListener('visibilitychange', tick);
+      window.removeEventListener('focus', tick);
     };
   }, []);
-
-  return { data, loading, error };
+  return now;
 }
 
-/** Map WMO weather codes to emoji + translation key */
-export function getWeatherInfo(code: number, isDay: boolean): { icon: string; conditionKey: string } {
-  if (code === 0) return { icon: isDay ? '☀️' : '🌙', conditionKey: isDay ? 'sunny' : 'clear_night' };
-  if (code <= 3) return { icon: isDay ? '⛅' : '☁️', conditionKey: 'partly_cloudy' };
-  if (code <= 48) return { icon: '🌫️', conditionKey: 'foggy' };
-  if (code <= 67) return { icon: '🌧️', conditionKey: 'rainy' };
-  if (code <= 77) return { icon: '🌨️', conditionKey: 'snowy' };
-  if (code <= 82) return { icon: '🌧️', conditionKey: 'rainy' };
-  if (code <= 99) return { icon: '⛈️', conditionKey: 'stormy' };
-  return { icon: '🌤️', conditionKey: 'sunny' };
+async function request(url: string, signal: AbortSignal) {
+  const controller = new AbortController();
+  const cancel = () => controller.abort();
+  const timer = setTimeout(cancel, 10_000);
+  signal.addEventListener('abort', cancel, { once: true });
+  try {
+    const response = await fetch(url, {
+      signal: controller.signal, credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer',
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    return await response.text();
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', cancel);
+  }
 }
 
-/** Determine wind type for Adriatic based on speed */
-export function getWindType(kmh: number): string {
-  if (kmh < 15) return 'calm';
-  if (kmh < 40) return 'moderate';
-  return 'bura';
+export function useWeather() {
+  const now = useForecastClock();
+  const query = useQuery({
+    ...policy,
+    queryKey: ['zadar-forecast', dateAt(now)],
+    queryFn: async ({ signal }) => parseForecast(JSON.parse(await request(forecastUrl, signal))),
+  });
+  const data = currentForecast(query.data, now);
+  return {
+    data, now,
+    loading: !data && query.isFetching,
+    fetching: query.isFetching,
+    error: query.error?.message ?? (query.data && !data ? 'Expired forecast' : null),
+    refresh: query.refetch,
+  };
 }
 
+function useWarningFeed(date: string, file: string) {
+  return useQuery({
+    ...policy,
+    queryKey: ['dhmz-cap', file, date],
+    queryFn: async ({ signal }) =>
+      parseWarnings(await request('/dhmz/' + file + '.xml', signal), date, Date.now()),
+  });
+}
+
+export function useLocalWarnings() {
+  const now = useForecastClock();
+  const { language } = useLanguage();
+  const date = dateAt(now);
+  const today = useWarningFeed(date, 'danas');
+  const tomorrow = useWarningFeed(addDays(date, 1), 'sutra');
+  return {
+    warnings: localWarnings([...(today.data ?? []), ...(tomorrow.data ?? [])], language, now),
+    complete: [today, tomorrow].every(feed => feed.isSuccess && now - feed.dataUpdatedAt < REFRESH * 2),
+    loading: today.isFetching || tomorrow.isFetching,
+    refresh: () => Promise.all([today.refetch(), tomorrow.refetch()]),
+  };
+}
+
+export function useSeaTemperature() {
+  const now = useForecastClock();
+  return useQuery({
+    ...policy,
+    queryKey: ['dhmz-sea', dateAt(now)],
+    queryFn: async ({ signal }) =>
+      seaMeasurement(await request('/dhmz/more.xml', signal), Date.now()),
+    staleTime: 30 * 60_000, refetchInterval: 30 * 60_000,
+  });
+}
 /** Determine wind name based on direction (Adriatic) */
 export function getWindName(direction: number): 'bura' | 'jugo' | 'maestral' | 'tramontana' | 'other' {
+  if (direction == null || !Number.isFinite(direction)) return 'other';
   // Bura: NE (20-80°)
   if (direction >= 20 && direction <= 80) return 'bura';
   // Jugo: SE (100-170°)

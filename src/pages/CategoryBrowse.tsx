@@ -1,5 +1,7 @@
+import { useShopSundaySchedule, getLiveShopHours } from '@/hooks/useShopSundaySchedule';
+import { publicDirectory } from '@/lib/locations/navigation';
 import { CityHeading } from '@/components/CityShell';
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { businesses, isBusinessOpen, categories } from '@/data/mockData';
@@ -56,7 +58,7 @@ export default function CategoryBrowse() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const useProximity = proximitySortCategories.includes(categoryId || '');
-  const [openOnly, setOpenOnly] = useState(searchParams.get('open') === '1' || useProximity);
+  const [openOnly, setOpenOnly] = useState(searchParams.get('open') === '1');
   const [reportTarget, setReportTarget] = useState<Business | null>(null);
   const { data: approvedPlaces } = useApprovedPlaces();
   const { data: healthPlaces } = useHealthPlaces();
@@ -65,20 +67,22 @@ export default function CategoryBrowse() {
   const [healthSub, setHealthSub] = useState<'all' | 'general' | 'dental' | 'specialist' | 'hospital'>('all');
   const isHealth = categoryId === 'doctor';
 
-  // Request geolocation for proximity-sorted categories
-  useEffect(() => {
-    if (!useProximity) return;
-    navigator.geolocation?.getCurrentPosition(
-      (pos) => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      () => {} // silently fail
+  const [unavailable, setUnavailable] = useState(false);
+  function nearMe() {
+    if (!navigator.geolocation) { setUnavailable(true); return; }
+    navigator.geolocation.getCurrentPosition(
+      (pos) => { setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude });setUnavailable(false); },
+      () => setUnavailable(true),
+      {timeout:8000,maximumAge:60000}
     );
-  }, [useProximity]);
+  }
 
+  const {data: sundays} = useShopSundaySchedule();
   const category = categories.find(c => c.id === categoryId);
 
   const results = useMemo(() => {
     const dbHealth = (healthPlaces || []).map(healthPlaceToBusiness);
-    const allBusinesses = [...businesses, ...(approvedPlaces || []), ...dbHealth];
+    const allBusinesses = publicDirectory([...businesses, ...(approvedPlaces || []), ...dbHealth]);
     let r = allBusinesses.filter(b => {
       if (categoryId === 'doctor') {
         const isMedical = b.category === 'doctor' || b.category === 'dentist' || b.category === 'medicine';
@@ -87,7 +91,7 @@ export default function CategoryBrowse() {
         if (healthSub === 'dental') return b.category === 'dentist';
         if (healthSub === 'hospital') {
           const n = b.name.toLowerCase();
-          return n.includes('bolnica') || n.includes('opća bolnica') || n.includes('hitna') || n.includes('odjel') || (b as any).hospitalDept === true;
+          return n.includes('bolnica') || n.includes('opća bolnica') || n.includes('hitna') || n.includes('odjel') || b.hospitalDept === true;
         }
         if (healthSub === 'specialist') {
           if (b.category !== 'medicine') return false;
@@ -98,24 +102,25 @@ export default function CategoryBrowse() {
           const hasSpecialist = specialistMarkers.some(m => n.includes(m));
           if (hasSpecialist) return true;
           // If it's flagged manually
-          if ((b as any).medicalKind === 'specialist') return true;
+          if (b.medicalKind === 'specialist') return true;
           return false;
         }
         if (healthSub === 'general') {
+          if (b.category === 'doctor' || b.medicalKind === 'general') return true;
           if (b.category !== 'medicine') return false;
           const n = b.name.toLowerCase();
           const specialistMarkers = ['pedijatar', 'pedijatrij', 'ginekolog', 'internist', 'okulist', 'oftalmolog', 'dermatolog', 'kardiolog', 'neurolog', 'orl', 'otorinolar', 'urolog', 'ortoped', 'psihijatar', 'endokrinolog', 'reumatolog', 'gastroenterolog', 'pulmolog', 'alergolog', 'radiolog', 'poliklinika', 'kirurg'];
           const hospitalMarkers = ['bolnica', 'odjel', 'hitna'];
           if (specialistMarkers.some(m => n.includes(m))) return false;
           if (hospitalMarkers.some(m => n.includes(m))) return false;
-          if ((b as any).medicalKind === 'specialist' || (b as any).hospitalDept) return false;
+          if (b.medicalKind === 'specialist' || b.hospitalDept) return false;
           return true;
         }
         return true;
       }
       return b.category === categoryId;
     });
-    if (openOnly) r = r.filter(isBusinessOpen);
+    if (openOnly) r = r.filter(b => b.category === 'shops' ? (getLiveShopHours(sundays,b.id)?.open ?? isBusinessOpen(b)) : isBusinessOpen(b));
     
     // Sort by proximity if location available and category supports it
     if (useProximity && userLocation) {
@@ -129,7 +134,7 @@ export default function CategoryBrowse() {
       r.sort((a, b) => getSortKey(a.name).localeCompare(getSortKey(b.name), 'hr'));
     }
     return r;
-  }, [categoryId, openOnly, approvedPlaces, healthPlaces, userLocation, useProximity, healthSub]);
+  }, [categoryId, openOnly, approvedPlaces, healthPlaces, userLocation, useProximity, healthSub, sundays]);
 
   return (
     <div className="city-page">
@@ -175,10 +180,10 @@ export default function CategoryBrowse() {
           </>
         )}
         {useProximity && !userLocation && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-primary/5 border border-primary/10 mt-4 mb-2">
+          <button onClick={nearMe} className="flex items-center gap-2 p-3 rounded-xl bg-primary/5 border border-primary/10 mt-4 mb-2">
             <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
-            <p className="text-xs text-muted-foreground">Uključi lokaciju za sortiranje po udaljenosti</p>
-          </div>
+            <p className="text-xs text-muted-foreground">{unavailable?'Lokacija nije dostupna. Pokušaj ponovo.':'Poredaj po blizini'}</p>
+          </button>
         )}
         <div className="city-quick">
           <span className="text-sm text-muted-foreground">{t('search.results')} · {results.length}</span>

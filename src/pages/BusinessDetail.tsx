@@ -1,3 +1,7 @@
+import { useShopSundaySchedule, getLiveShopHours, getNextSunday } from '@/hooks/useShopSundaySchedule';
+import { Link } from 'react-router-dom';
+import { TipButton } from '@/components/community/TipButton';
+import { ShareAction } from '@/components/ShareAction';
 import { CityHeading } from '@/components/CityShell';
 import { directions, phoneLink } from '@/components/radar/placeDisplay';
 import { useState, useMemo } from 'react';
@@ -23,7 +27,7 @@ const hourKeys = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const;
 
 export default function BusinessDetail() {
   const { id } = useParams();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const from = useLocation().state?.from;
   const back = typeof from === 'string' && /^\/(?:search|radar|category\/[a-zA-Z]+)(?:\?|$)/.test(from)
     ? from : undefined;
@@ -33,6 +37,7 @@ export default function BusinessDetail() {
   const [showClaim, setShowClaim] = useState(false);
   const { data: approvedPlaces, isLoading } = useApprovedPlaces();
 
+  const { data: sundays } = useShopSundaySchedule();
   const healthProfile = Boolean(id?.startsWith('hp-'));
   const { data: health, loading: fetchingHealth } = useHealthPlaces(healthProfile);
   const business = useMemo(() => {
@@ -40,6 +45,7 @@ export default function BusinessDetail() {
       const match = health.find(p => 'hp-' + p.id === id && p.enabled);
       return match ? healthPlaceToBusiness(match) : null;
     }
+    if (id==='sh50' || id==='sh51') return null;
     const fromMock = businesses.find(b => b.id === id);
     if (fromMock) return fromMock;
     return approvedPlaces?.find(b => b.id === id) ?? null;
@@ -47,7 +53,10 @@ export default function BusinessDetail() {
 
   if (!business) return <div className="city-page medium"><CityHeading back={back} section={section} title={(healthProfile ? fetchingHealth : isLoading) ? 'Učitavanje…' : t('search.noResults')} /><Footer /></div>;
 
-  const open = isBusinessOpen(business);
+  const live = business.category === 'shops' ? getLiveShopHours(sundays, business.id) : undefined;
+  const open = live ? live.open : isBusinessOpen(business);
+  const hours = live?.hours ?? getTodayHours(business);
+  const next = business.category === 'shops' ? getNextSunday(sundays || [],business.id) : null;
   const route = directions(business);
   const call = phoneLink(business);
   const hideOpenBadge = business.reportCount >= 5;
@@ -94,8 +103,8 @@ export default function BusinessDetail() {
             </span>
           ) : null}
 
-          <CorrectionPopup entityType="business" entityId={business.id} fieldName="workingHours" currentValue={getTodayHours(business)}>
-            <span className="text-sm text-muted-foreground cursor-pointer hover:text-accent transition-colors">{getTodayHours(business)}</span>
+          <CorrectionPopup entityType="business" entityId={business.id} fieldName="workingHours" currentValue={hours}>
+            <span className="text-sm text-muted-foreground cursor-pointer hover:text-accent transition-colors">{hours}</span>
           </CorrectionPopup>
           <div className="ml-auto">
             <FollowButton businessId={business.id} businessName={business.name} />
@@ -131,9 +140,10 @@ export default function BusinessDetail() {
               className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-accent text-accent-foreground font-medium text-sm hover:bg-accent/90 transition-colors"
             >
               <Navigation className="h-4 w-4" />
-              {t('action.navigate')}
+              {route.includes('/dir/') ? t('action.navigate') : language==='hr'?'Pronađi adresu':'Find address'}
             </a>}
           </div>
+          {healthProfile && <p className="text-sm text-muted-foreground mt-3">{language==='hr'?'Karta prikazuje adresu ustanove. Točan ulaz i odjel provjeri s ustanovom.':'Confirm the right entrance and department with the provider.'}</p>}
           {business.category === 'restaurants' && (
             <a
               href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.name + ', ' + business.address)}`}
@@ -157,12 +167,17 @@ export default function BusinessDetail() {
             {dayKeys.map((dk, i) => (
               <div key={dk} className="flex justify-between text-sm">
                 <span className="text-muted-foreground font-medium">{t(dk)}</span>
-                <span className="text-foreground">{business.workingHours[hourKeys[i]]}</span>
+                <span className="text-foreground">{i === 6 && business.category === 'shops' ? (next ? next.sunday_date.split('-').reverse().join('.') + ' · ' + (next.open_time && next.close_time ? next.open_time.slice(0,5) + '–' + next.close_time.slice(0,5) : 'Satnica nije potvrđena') : 'Provjeri Sunday Radar') : business.workingHours[hourKeys[i]]}</span>
               </div>
             ))}
           </div>
         </div>
 
+        <div className="flex flex-wrap gap-4 items-center city-full">
+          {business.category === 'shops' && <Link className="font-bold underline" to={'/radar?layer=sunday' + (next ? '&date='+next.sunday_date+'&id='+next.business_id : '')}>Sunday Radar</Link>}
+          <ShareAction path={'/business/'+business.id} title={business.name} text={business.name+' · '+business.address} />
+          <TipButton topic="mjesto" label="Javi stanje s mjesta" subject={business.name+' · '+business.address} context={'Poslovnica '+business.id} compact />
+        </div>
         {/* For customers today */}
         {(business.occupancy || business.dailyOffer || business.announcement || business.nextAppointment || business.waitTime) && (
           <div className="p-4 rounded-2xl bg-card border border-accent/20">
@@ -233,15 +248,9 @@ export default function BusinessDetail() {
             <UserCheck className="h-4 w-4" />
             {t('action.claimOwner')}
           </button>
-          {business.verificationStatus === 'owner' && (
-            <button
-              onClick={() => navigate(`/business/${business.id}/panel`)}
-              className="w-full py-3 rounded-xl bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
-            >
-              <Settings className="h-4 w-4" />
-              {t('biz.panel')}
-            </button>
-          )}
+          <button onClick={()=>navigate('/owner/dashboard')} className="w-full py-3 rounded-xl border border-border font-semibold">
+            <Settings className="inline mr-2 h-4 w-4" />{t('biz.panel')}
+          </button>
         </div>
       </main>
       <Footer />

@@ -7,7 +7,7 @@ Gradski informativni asistent za Zadar: otvoreni objekti, radne nedjelje, prijev
 - **Arhitektura, objave, izvori podataka i stanje preuzimanja:** [docs/PROJECT_HANDOVER.md](docs/PROJECT_HANDOVER.md)
 - Kontekst za daljnji razvoj: [AGENTS.md](AGENTS.md)
 
-Lokalno su potrebni `VITE_SUPABASE_URL` i `VITE_SUPABASE_PUBLISHABLE_KEY`. Prije instalacije ili objave pročitaj pregled projekta: postoje neusklađene lock datoteke i Bun prebuild korak. Nemoj koristiti serverske privatne ključeve u frontend varijablama.
+Lokalno su potrebni `VITE_SUPABASE_URL` i `VITE_SUPABASE_PUBLISHABLE_KEY`. Prije instalacije ili objave pročitaj pregled projekta. Tri datoteke s verzijama paketa još nisu usklađene. Vite generira sitemap tijekom izgradnje. Nemoj koristiti serverske privatne ključeve u frontend varijablama.
 
 ## Izvorni Lovable predložak
 

@@ -7,13 +7,18 @@ export default function Privacy() {
       <CityHeading title="Politika privatnosti" back="/" section="ZadarIQ" />
       <main className="city-content reading-copy text-muted-foreground">
         <div>
-          <p className="text-[10px] text-muted-foreground mb-4">Posljednja izmjena: 1. ožujka 2026.</p>
+          <p className="text-[10px] text-muted-foreground mb-4">Ažurirano 18. prosinca 2026.</p>
           <p className="text-foreground leading-relaxed">
             ZadarIQ ozbiljno shvaća zaštitu vaših osobnih podataka. Ova politika opisuje koje podatke prikupljamo, 
             kako ih koristimo i koja su vaša prava.
           </p>
         </div>
 
+        <section>
+          <h2 className="font-bold">Dojave i dijeljenje</h2>
+          <p>Uredništvu se na provjeru šalju odabrana tema, naziv, sadržaj dojave i poveznica ako je uneseš. Sustav sprema i vrijeme zaprimanja te slučajnu oznaku za prepoznavanje ponovljenog slanja. Izostavi svoje i tuđe osobne podatke. Puls grada sprema odabranu zonu, procjenu gužve, vrijeme i slučajnu oznaku. Za glasanje u Pulsu ne treba GPS.</p>
+          <p>Radar na tvoj zahtjev koristi tvoju lokaciju u pregledniku za poredak po blizini. Karta dohvaća podlogu od OpenStreetMapa. Otvaranjem navigacije ili dijeljenjem prelaziš na odabranu vanjsku uslugu. Poveznice za dijeljenje ne sadrže tvoje GPS koordinate.</p>
+        </section>
         {[
           { title: '1. Voditelj obrade', text: 'Voditelj obrade osobnih podataka je ZadarIQ (zadariq.city). Kontakt za pitanja privatnosti: admin@zadariq.city' },
           { title: '2. Koje podatke prikupljamo', text: 'Prikupljamo: email adresu (obvezno za registraciju), ime i prezime, broj telefona (opcionalno), IP adresu pri registraciji i prijavi, GPS koordinate objekta (samo uz vašu izričitu suglasnost), podatke o korištenju platforme (stranice koje posjećujete, akcije koje poduzimate).' },

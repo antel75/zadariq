@@ -31,7 +31,7 @@ export function loadStoredLayers(): string[] {
     if (!raw) return defaultLayerIds();
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed) || parsed.length === 0) return defaultLayerIds();
-    const valid = parsed.filter((id: string) => RADAR_LAYERS.some(l => l.id === id));
+    const valid = parsed.filter((id: string) => id !== 'sunday' && RADAR_LAYERS.some(l => l.id === id));
     return valid.length ? valid : defaultLayerIds();
   } catch {
     return defaultLayerIds();

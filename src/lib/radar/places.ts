@@ -1,3 +1,5 @@
+import { zagrebWallClock } from './calendar';
+import { locateBusiness, publicDirectory } from '@/lib/locations/navigation';
 import { supabase } from '@/integrations/supabase/client';
 import { businesses, isBusinessOpen, getTodayHours, loadHoursOverrides } from '@/data/mockData';
 import { Business } from '@/data/types';
@@ -42,13 +44,13 @@ export async function loadAllPlaces(): Promise<Business[]> {
     };
   });
 
-  _placesCache = [...businesses, ...approved];
+  _placesCache = publicDirectory([...businesses, ...approved.map(locateBusiness)]);
   _placesFetchedAt = Date.now();
   return _placesCache;
 }
 
 function zagrebNowMinutes(): number {
-  const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Zagreb' }));
+  const now = zagrebWallClock();
   return now.getHours() * 60 + now.getMinutes();
 }
 
@@ -79,9 +81,11 @@ export function placeToPin(business: Business, layerId: string, subtitle?: strin
     lat: business.lat ?? null,
     lng: business.lng ?? null,
     status: placeStatus(business),
-    subtitle: subtitle ?? getTodayHours(business),
+    subtitle: business.id==='pk2' ? 'Provjeri zonu i naplatu' : subtitle ?? getTodayHours(business),
+    source: business.category==='parking' ? 'Uvjeti parkiranja' : undefined,
+    sourceUrl: business.category==='parking' ? business.website : undefined,
     phone: business.phone || null,
-    detailPath: `/business/${business.id}`,
+    detailPath: business.id==='pk2' ? '/parking' : `/business/${business.id}`,
     draggableId: business.id.startsWith('ap_') ? business.id.replace(/^ap_/, '') : null,
   };
 }

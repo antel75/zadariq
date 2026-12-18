@@ -1,56 +1,44 @@
-import { useNavigate } from 'react-router-dom';
+import { Clock3, MapPin } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { type ZonePulse } from '@/hooks/useCityPulse';
-import { UtensilsCrossed, Coffee, Footprints } from 'lucide-react';
+import { invite, levels, type ZonePulse } from '@/lib/pulse';
+import { pulseLabels } from '@/lib/pulse/labels';
+import { cityTime } from '@/lib/cityCalendar';
+import { ShareAction } from '@/components/ShareAction';
+import { CityPulseVote } from './CityPulseVote';
 
 interface Props {
   pulse: ZonePulse;
+  now: number;
+  ready: boolean;
+  limited: boolean;
 }
 
-export function CityPulseDetail({ pulse }: Props) {
-  const { t } = useLanguage();
-  const navigate = useNavigate();
-
-  const suggestions = [
-    {
-      icon: UtensilsCrossed,
-      label: t('category.restaurants'),
-      path: '/category/restaurants',
-    },
-    {
-      icon: Coffee,
-      label: t('category.cafes'),
-      path: '/category/cafes',
-    },
-    {
-      icon: Footprints,
-      label: t('pulse.walk'),
-      path: `/category/restaurants`,
-    },
-  ];
-
+export function CityPulseDetail({ pulse, now, ready, limited }: Props) {
+  const { t, language } = useLanguage();
+  const l = pulseLabels(language);
+  const name = t('pulse.zone.' + pulse.id);
+  const latest = new Date(pulse.latest);
   return (
-    <div className="rounded-xl border border-border/50 bg-card/50 p-3 space-y-2">
-      <div className="flex items-center gap-2">
-        <span className="text-lg">{pulse.emoji}</span>
-        <div>
-          <p className="text-sm font-semibold text-foreground">{t(pulse.zone.nameKey)}</p>
-          <p className="text-[11px] text-muted-foreground">{t(pulse.descriptionKey)}</p>
-        </div>
+    <section className="cp-detail" aria-label={name}>
+      <div className="cp-detail-head">
+        <h2><MapPin size={20} aria-hidden />{name}</h2>
+        <ShareAction {...invite(name, l('message'), pulse.id)} label={l('ask')} />
       </div>
-
-      <div className="flex gap-2">
-        {suggestions.map(s => (
-          <button
-            key={s.label}
-            onClick={() => navigate(s.path)}
-            className="flex-1 flex items-center gap-1.5 px-2 py-1.5 rounded-lg bg-secondary/60 hover:bg-accent/10 text-xs font-medium text-foreground transition-colors"
-          >
-            <s.icon className="h-3 w-3 text-muted-foreground" />
-            {s.label}
-          </button>
-        ))}
-      </div>
-    </div>
+      {ready && <div className="cp-outcome">
+        <p>{l('period')} · <b>{pulse.total}{limited && '+'}</b></p>
+        {pulse.total > 0 ? <>
+          <div className="cp-breakdown">
+            {levels.map(level => <span key={level}>
+              <b>{pulse.counts[level]}</b>{t('pulse.vote.' + level)}
+            </span>)}
+          </div>
+          <div className="cp-latest">
+            <Clock3 size={15} aria-hidden />{l('latest')} <time dateTime={latest.toISOString()}>{cityTime(latest).hm}</time>
+            {!limited && <span>· {pulse.agreement ? l('agree') : pulse.total === 1 ? l('single') : l('mixed')}</span>}
+          </div>
+        </> : !limited && <p>{l('first')}</p>}
+      </div>}
+      <CityPulseVote id={pulse.id} now={now} key={pulse.id} />
+    </section>
   );
 }

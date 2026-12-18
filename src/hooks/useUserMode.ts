@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 
@@ -21,7 +21,8 @@ function recordVisit() {
     let visits: number[] = raw ? JSON.parse(raw) : [];
     // Keep only last 7 days
     const weekAgo = now - 7 * 24 * 60 * 60 * 1000;
-    visits = visits.filter(v => v > weekAgo);
+    visits = visits.filter(v => Number.isFinite(v) && v > weekAgo && v <= now);
+    if (visits.length && now - visits[visits.length - 1] < 30 * 60_000) return visits.length;
     visits.push(now);
     localStorage.setItem(VISIT_KEY, JSON.stringify(visits));
     return visits.length;
@@ -60,7 +61,7 @@ export function useUserMode(): UserModeResult {
     setVisitCount(count);
   }, []);
 
-  const setManualMode = (mode: UserMode | null) => {
+  const setManualMode = useCallback((mode: UserMode | null) => {
     setManualModeState(mode);
     try {
       if (mode) {
@@ -68,8 +69,8 @@ export function useUserMode(): UserModeResult {
       } else {
         localStorage.removeItem(STORAGE_KEY);
       }
-    } catch { }
-  };
+    } catch { /* The in-memory preference still applies with storage disabled. */ }
+  }, []);
 
   const result = useMemo((): UserModeResult => {
     // 1) Debug override via query param
@@ -99,7 +100,7 @@ export function useUserMode(): UserModeResult {
 
     // Non-HR language → tourist
     return { mode: 'tourist', reason: `${language.toUpperCase()} language`, confidence: 0.7, setManualMode };
-  }, [searchParams, manualMode, language, visitCount]);
+  }, [searchParams, manualMode, language, visitCount, setManualMode]);
 
   return result;
 }

@@ -1,0 +1,72 @@
+.event-page {scroll-margin-top:var(--city-header,81px)}
+.event-controls {display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.event-inputs {display:grid;gap:12px;grid-template-columns:minmax(240px,1fr) minmax(205px,.42fr) auto;margin-bottom:6px}
+.event-search,.event-month,.event-free {
+  background:var(--outing-panel);border:1px solid var(--outing-border);
+  display:flex;align-items:center;border-radius:28px;height:48px;min-width:0;
+}
+.event-search,.event-month {gap:10px;padding-inline:18px;color:var(--outing-secondary);position:relative}
+.event-search input,.event-month select {width:100%;height:100%;min-width:0;background:transparent;color:hsl(var(--foreground));font-size:16px}
+.event-month select {position:absolute;inset:0;appearance:none;padding-inline:46px 36px;cursor:pointer;font-size:15px;font-weight:720}
+.event-month select option {background:var(--outing-panel)}
+.event-month svg:last-child {margin-left:auto}
+.event-search:focus-within,.event-month:focus-within {outline:3px solid var(--pine);outline-offset:3px}
+.event-controls .event-search input:focus-visible,.event-controls .event-month select:focus-visible {outline:none!important;box-shadow:none}
+.event-controls .outing-filters {flex-wrap:wrap}
+.event-controls .outing-filters button,.event-free {font-size:14px;font-weight:730}
+.event-free {padding-inline:19px;justify-content:center}
+.event-free[aria-pressed=true] {background:var(--outing-mark);color:var(--outing-panel);border-color:transparent}
+.event-controls .outing-filters:last-child [aria-pressed=true] {background:var(--outing-yellow);color:#15221e}
+.event-line,.event-count,.event-choices,.event-alert {display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+.event-count {margin:24px 0 16px;padding-top:12px;border-top:1px solid var(--outing-border);font-weight:750;font-size:16px}
+.event-count span {display:flex;align-items:center;gap:9px}
+.event-count b,.event-when {padding:4px 11px;background:hsl(var(--muted));border-radius:16px;font-weight:800;font-size:13px}
+.event-count .outing-link:last-child {margin-left:auto}
+.event-line {gap:7px 10px;font-size:13px;font-weight:740;color:var(--outing-secondary)}
+.event-when {color:var(--outing-mark)}
+.event-when[data-soon] {background:var(--outing-tint);color:hsl(var(--foreground))}
+.event-line strong {margin-left:auto;color:var(--outing-mark);font-weight:800}
+.event-entry .outing-title a:hover {color:var(--outing-mark)}
+.event-meta {display:grid;gap:7px;font-size:14px;font-weight:670}
+.event-meta :is(a,span) {display:flex;align-items:flex-start;gap:8px}
+.event-meta svg {margin-top:3px}
+.event-meta a {color:var(--outing-mark);width:fit-content}
+.event-meta a:hover {text-decoration:underline;text-underline-offset:3px}
+.event-card-end {margin-top:auto;display:grid;gap:9px;padding-top:4px}
+.event-card-end small {color:var(--outing-secondary);font-size:12px}
+.event-entry .outing-foot {gap:5px 12px}
+.event-entry .outing-foot :is(button,a) {font-size:13px}
+.event-entry .outing-foot .zi-share {margin-left:auto}
+.event-entry p.event-caution {font-weight:750;color:hsl(var(--destructive))}
+.event-focus {margin:auto;max-width:760px}
+.event-selected .outing-body {padding:clamp(20px,4vw,36px);gap:18px}
+.event-selected .outing-title {font-size:clamp(25px,3vw,34px)}
+.event-selected .outing-foot :is(button,a) {font-size:15px}
+.event-selected .event-meta {font-size:16px}
+.event-selected .outing-body p {font-size:17px}
+.event-choices {margin:20px auto}
+.event-more {margin:26px auto 0}
+.event-note {font-size:13px;text-align:center;margin:24px auto 0;color:var(--outing-secondary);max-width:700px}
+.event-alert {font-size:14px;color:var(--outing-secondary);margin:0 0 22px}
+.event-alert button {color:var(--outing-mark);font-weight:750}
+@media(max-width:900px){
+  .event-controls .outing-filters {flex-wrap:nowrap}
+  .event-controls {gap:10px}
+}
+@media(max-width:680px){
+  .event-inputs {grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .event-inputs .event-search {grid-column:span 2}
+  .event-month,.event-free {height:42px}
+  .event-month {padding-inline:12px}
+  .event-month select {font-size:14px;padding-inline:35px 27px}
+  .event-free,.event-controls .outing-filters button {font-size:13px;padding:7px 12px;min-height:38px}
+  .event-count {margin:18px 0 12px;gap:4px 12px}
+  .event-count .outing-link {font-size:13px}
+  .event-count span {font-size:15px}
+}
+@media(max-width:360px){
+  .event-month>svg:first-child {display:none}
+  .event-month select {padding-inline:12px 25px}
+  .event-free {padding-inline:10px}
+  .event-entry .outing-foot :is(button,a) {gap:4px}
+}

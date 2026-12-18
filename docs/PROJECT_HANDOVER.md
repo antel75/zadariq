@@ -1,5 +1,35 @@
 # ZadarIQ — pregled i preuzimanje projekta
 
+## Operativno stanje 18. prosinca 2026.
+
+Ovaj odjeljak ima prednost pred starijim bilješkama ispod. Rad je na lokalnoj grani `codex/otkrica`. Ponovna provjera GitHuba prije izdavanja pokazala je `main` na `c520783`. Na GitHubu zasad nema istoimene radne grane. Zadržati privatne izvještaje u ignoriranoj mapi `.otkrica/`.
+
+### Objave
+
+- Vercelov API i CLI prepoznaju projekt `zadariq`, ID `prj_HElLogQLIhDJWXQBTMH5HT2Mif9j` u timu `antlucin-4679s-projects`. Git repozitorij je `antel75/zadariq`, produkcijska grana `main`, Vite i Node 24. Tri varijable VITE_SUPABASE postoje za sva tri okruženja. Vrijednosti nisu čitane. Preview zahtijeva Vercelovu prijavu. Oba javna naziva potvrđena su u istom projektu.
+- Projekt je ručno pauziran preko REST API-ja 14. listopada 2026. Posljednja produkcijska objava `dpl_GDdjsQfhk9weYYcL4Uec3c8CFSsg` iz `c520783` ima status READY. Provjera www.zadariq.city vratila je stari HTML iz predmemorije s HTTP 200. Probna objava `dpl_6ezgWVHPjnaePcXHgeuQmYq663tq` je BLOCKED zbog pauze. Nije izrađena niti povezana na domenu. Ne pretpostavljati da je stari sadržaj dostupan svima. [Nastavak prometa može uzrokovati trošak](https://vercel.com/docs/errors/deployment_paused).
+- Nakon odluke vlasnika o nastavku prometa izraditi novu probnu objavu iz završnog stanja, provjeriti vezu s bazom bez upisa, `/api/sunday`, `/dhmz/danas.xml`, `/dhmz/sutra.xml`, `/dhmz/more.xml`, naslovnu, dijeljenje i prikaz svih vodiča. Nakon odluke o javnoj objavi provjeriti iste putanje s www te izvršavanje Vercelova rasporeda. Ne promovirati raniji blokirani pokušaj.
+- `npm run build` pokreće provjerenu generaciju sitemapa u Viteu. Ovisnost o `bunx` za taj korak uklonjena je. Lokalno se čuvaju zadnji odobreni ID-jevi iz XML-a. Vercel ponovo čita samo odobrene ID-jeve za poznati projekt. Verzije u tri lock datoteke još nisu usklađene. Tijekom izgradnje Lovable MCP dodatak može sam promijeniti verzije u generiranoj funkciji. Provjeriti stvarne razlike prije commita.
+
+### Lovable Cloud i prijam dojava
+
+- Projekt Zadar Local Guide u Lovableu koristi zajedničku bazu `yxfaovaigwdbziewnppx`. U potvrđenom Lovable SQL editoru primijenjen je samo [sandučić](../scripts/lovable/inbox.sql). Provjereni su pristup, anonimni poziv i transakcijski povrat testnog unosa. Novi podaci za kalendar, vodiče, satnice i lokacije ostali su u grani. Nisu uređivani postojeći poslovi ni slane obavijesti. Stari automatski uvoz nedjelja vraćao je pogreške parsiranja. Pripremljeni SQL novog uvoza ostao je neprimijenjen.
+- RPC `send_guide_tip` zaprima temu, naziv, tekst i opcionalnu HTTPS poveznicu. Urednik u administraciji vidi nove dojave, pregledane i arhivu. Potvrđena dojava ne objavljuje se automatski. Prije šire promocije uključiti nadzor ograničenja prometa, učestalosti, čuvanja podataka i moderatorskog procesa. Dojave se ne koriste za dodjelu vlasničkih ovlasti.
+- Vlasnički zahtjevi idu na pregled. Uređivanje provjerava stvarno vlasništvo po ID-u objekta. Zahtjev za provjeru više ne šalje OIB ni dokumente. Stara probna ploča vodi na vlasničku nadzornu ploču. Registracija koristi službenu potvrdu autentikacije. Potpuna provjera s pravim prijavljenim ulogama, dostava e-pošte i slanje push poruka još nisu provedeni.
+
+### Vodiči i održavanje
+
+- [Radne nedjelje](NEDJELJE.md) koriste 22 izvora, četiri datuma po Zagrebu, pravila zastare, ručnu provjeru i prikaz djelomičnih rezultata. Vercelov cron u `vercel.json` može početi tek nakon produkcijske objave. [Provjera lokacija](PROVJERA_LOKACIJA.md) opisuje 888 zapisa, promjene odredišta i ograničenja.
+- [Događanja i izleti](DOGADANJA.md) obuhvaćaju 204 najave, među njima 97 adventskih termina i 134 ukupno na području grada Zadra. Najkasniji najavljeni početak je 22. listopada 2027. Tri rute za izlet mijenjaju se ponedjeljkom po Zagrebu čak i kad urednički alat nije pokrenut. [Marenda](MARENDA.md) obuhvaća šest lokala. Brojčane cijene automatski nestaju nakon 14 kalendarskih dana. [Ilustracije i upute](VODICI_SLIKE.md).
+- [Prognoza](PROGNOZA.md), [prijevoz i parking](PRIJEVOZ.md), [Puls grada](PULS.md), [zdravstvene adrese](ZDRAVLJE_LOKACIJE.md). Prije komercijalnog korištenja provjeriti uvjete izvora prognoze. Ograničenja glasanja u Pulsu na uređaju nisu zaštita od automatiziranih prijava na poslužitelju.
+- Dva lokalna Codex zadatka na ovom Macu potvrđena su aktivnima. Srijedom, petkom, subotom i nedjeljom u 6.15 pregledavaju se radne nedjelje. Ponedjeljkom u 6.45 provjeravaju se izleti, događanja, marende i prijevoz. Postojeći izbor u 7.30 ostaje. Za izvođenje Mac i aplikacija moraju biti dostupni. Prvo zakazano pokretanje treba pratiti. Urednički zadaci ne objavljuju na javnoj domeni.
+- Osim standardnih provjera pokrenuti `node --test scripts/sunday/*.test.mjs`, `python3 -B -m unittest discover -s scripts/otkrica` i provjere iz vodiča. Prošlo je 129 Vitest testova, 16 Node testova i 28 Python testova, oba TypeScript projekta i build. Ciljani ESLint izmijenjenih datoteka prolazi. Potpuni ESLint i dalje prijavljuje 81 pogrešku i 12 upozorenja na drugim datotekama.
+- Na izgrađenoj verziji ispitana su 63 prikaza na širinama 320 i 1280 px uz izolirane odgovore. Dodatno su otvoreni stvarni javni izvori za 13 prikaza bez slanja i zapisivanja. Povrat s poveznice na poslovnicu, odabir datuma, izbornici, karta, filtriranje po satu i dijeljenje isprobani su lokalno. Teren, rute na telefonu i povratni pozivi produkcijske autentikacije zahtijevaju dodatnu provjeru.
+
+---
+
+## Izvorni pregled u rujnu 2026.
+
 Provjereno 27. rujna 2026. Osnova: `e3436aa1d08b32c1a5316368d7ee24607bed44e1`.
 Ovo je mapa postojećeg sustava i otvorenih provjera, ne potvrda da su sve produkcijske postavke provjerene.
 

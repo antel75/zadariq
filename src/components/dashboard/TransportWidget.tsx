@@ -1,59 +1,40 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Ship, Bus, ArrowRight, Anchor, Loader2 } from 'lucide-react';
-import { useNextFerry, useNextBusDeparture, getTimeRemaining, formatTime } from '@/hooks/useTransportSchedules';
+import { Ship, Bus, ArrowUpRight } from 'lucide-react';
+import { useSmartFerry, getTimeRemaining } from '@/hooks/useTransportSchedules';
+import { cityLabels } from '@/lib/transport/labels';
 
 export function TransportWidget() {
-  const { t } = useLanguage();
-  const navigate = useNavigate();
-  const { nextFerry, isLoading: ferryLoading } = useNextFerry();
-  const { nextBuses, isLoading: busLoading } = useNextBusDeparture();
-
-  const nextBus = nextBuses.length > 0 ? nextBuses[0] : null;
-  const isLoading = ferryLoading || busLoading;
-
+  const { t, language } = useLanguage();
+  const l = cityLabels(language);
+  const { ferry, firstFerry, upcoming, today, tomorrowRows, now } = useSmartFerry();
+  const boat = ferry ?? firstFerry;
+  const bus = upcoming.find(row => row.source === 'city') ?? tomorrowRows.find(row => row.source === 'city');
   return (
-    <button
-      onClick={() => navigate('/transport')}
-      className="w-full p-3 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors text-left"
-    >
-      <div className="flex items-center justify-between mb-2">
-        <h3 className="text-xs font-semibold text-foreground">{t('transport.widget')}</h3>
-        <ArrowRight className="h-3 w-3 text-muted-foreground" />
-      </div>
-
-      {isLoading ? (
-        <div className="flex items-center gap-2 py-1">
-          <Loader2 className="h-3.5 w-3.5 animate-spin text-muted-foreground" />
-          <span className="text-[11px] text-muted-foreground">Učitavanje...</span>
-        </div>
-      ) : (
-        <div className="space-y-1.5">
-          {nextFerry && (
-            <div className="flex items-center gap-2">
-              {nextFerry.type === 'catamaran' ? (
-                <Anchor className="h-3.5 w-3.5 text-accent shrink-0" />
-              ) : (
-                <Ship className="h-3.5 w-3.5 text-accent shrink-0" />
-              )}
-              <span className="text-[11px] text-foreground truncate">
-                {nextFerry.destination || nextFerry.route} · {nextFerry.port_or_station} — <span className="font-semibold text-accent">{formatTime(nextFerry.departure_time)} ({getTimeRemaining(nextFerry.departure_time)})</span>
-              </span>
-            </div>
-          )}
-          {nextBus && (
-            <div className="flex items-center gap-2">
-              <Bus className="h-3.5 w-3.5 text-primary shrink-0" />
-              <span className="text-[11px] text-foreground truncate">
-                {nextBus.line_name} — <span className="font-semibold text-primary">{formatTime(nextBus.departure_time)} ({getTimeRemaining(nextBus.departure_time)})</span>
-              </span>
-            </div>
-          )}
-          {!nextFerry && !nextBus && (
-            <span className="text-[11px] text-muted-foreground">Nema nadolazećih polazaka</span>
-          )}
-        </div>
-      )}
-    </button>
+    <section>
+      <Link to="/transport" className="flex items-center justify-between gap-2 hover:underline">
+        <h2 className="text-xl font-bold">{t('transport.title')}</h2>
+        <ArrowUpRight size={20} aria-hidden />
+      </Link>
+      <p className="text-sm text-muted-foreground mt-1">{l('departures')} · {t('transport.scheduled')}</p>
+      {[boat, bus].map((row, i) => {
+        if (!row) return null;
+        const Icon = i === 0 ? Ship : Bus;
+        const params = new URLSearchParams({ dan: row.day, category: row.type, id: row.line_name });
+        return <Link key={row.id} to={'/transport?' + params}
+          className="flex items-center gap-3 text-sm py-3 last:pb-0 mt-2 border-t border-border hover:underline">
+          <Icon className="text-accent shrink-0" size={19} aria-hidden />
+          <span>{row.line_name} · {row.destination}<small className="block text-muted-foreground">{row.port_or_station}</small></span>
+          <span className="ml-auto shrink-0 text-right">
+            <b className="text-base">{row.departure_time}</b>
+            <small className="block text-muted-foreground">{row.day === today ?
+              getTimeRemaining(row.departure_time, now, row.day) : l('tomorrow')}</small>
+          </span>
+        </Link>;
+      })}
+      <Link className="inline-flex items-center gap-1 mt-3 text-accent text-sm font-bold" to="/transport?category=intercity_bus">
+        {l('outer')} · {t('transport.intercity')}<ArrowUpRight size={15} aria-hidden />
+      </Link>
+    </section>
   );
 }

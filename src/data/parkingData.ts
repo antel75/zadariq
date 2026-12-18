@@ -1,3 +1,5 @@
+import { cityTime, publicHoliday, weekday } from '@/lib/cityCalendar';
+
 // Parking data scraped from oil.hr — Zadar parking zones and pricing
 
 export interface ParkingZone {
@@ -82,68 +84,44 @@ export const parkingZones: ParkingZone[] = [
 export type ParkingRegime = 'winter' | 'summer' | 'peakSummer';
 export type ParkingStatus = 'free' | 'paid';
 
-/**
- * Determine the current parking season/regime
- */
-export function getCurrentRegime(date: Date = new Date()): ParkingRegime {
-  const m = date.getMonth() + 1; // 1-12
-  const d = date.getDate();
-  // Peak summer: 15.6 - 31.8
-  if ((m === 6 && d >= 15) || m === 7 || m === 8) return 'peakSummer';
-  // Summer: 1.5 - 14.6, 1.9 - 30.9
-  if (m === 5 || (m === 6 && d < 15) || m === 9) return 'summer';
-  // Winter: 1.10 - 30.4
-  return 'winter';
+export function parkingRegime(day: string): ParkingRegime {
+  const date = day.slice(5);
+  if (date >= '06-15' && date <= '08-31') return 'peakSummer';
+  return date >= '05-01' && date <= '09-30' ? 'summer' : 'winter';
 }
 
-/**
- * Determine if parking is currently free based on oil.hr rules
- */
-export function getParkingStatus(date: Date = new Date(), isHoliday: boolean = false): ParkingStatus {
-  const regime = getCurrentRegime(date);
-  const day = date.getDay(); // 0=Sun
-  const hour = date.getHours();
-  const minute = date.getMinutes();
-  const timeInMinutes = hour * 60 + minute;
+export function getCurrentRegime(date = new Date()) {
+  return parkingRegime(cityTime(date).day);
+}
 
-  // Public holidays: free parking (oil.hr: "Besplatno parkiranje nedjeljom i praznicima")
-  // Exception: in peak summer (15.6-31.8) holidays remain paid like Sundays
-  if (isHoliday && regime !== 'peakSummer') {
-    return 'free';
-  }
-
-  // Sunday: always free in winter/summer, paid in peak summer (15.6-31.8)
-  if (day === 0) {
-    return regime === 'peakSummer' ? 'paid' : 'free';
-  }
-
-  if (regime === 'winter') {
-    // Mon-Fri: 8:00-16:00, Sat: 8:00-14:00
-    if (day === 6) {
-      return (timeInMinutes >= 480 && timeInMinutes < 840) ? 'paid' : 'free'; // 8:00-14:00
+/** Published charging period. Availability of a space is not known. */
+export function parkingAt(zone: string, day: string, hm: string, extraHoliday = false) {
+  const regime = parkingRegime(day);
+  const dow = weekday(day);
+  const holiday = extraHoliday || !!publicHoliday(day);
+  let from = '08:00';
+  let until = '22:00';
+  if (zone === 'zona-0') {
+    from = '00:00';
+    until = '24:00';
+  } else if (zone !== 'kolodvor' && regime !== 'peakSummer') {
+    if (zone === 'petrcane' || dow === 7 || holiday) {
+      return { paid: false, hours: null, from: null, until: null };
     }
-    return (timeInMinutes >= 480 && timeInMinutes < 960) ? 'paid' : 'free'; // 8:00-16:00
+    if (regime === 'winter') until = dow === 6 ? '14:00' : '16:00';
   }
-
-  // Summer & peak summer: Mon-Sat 8:00-22:00
-  return (timeInMinutes >= 480 && timeInMinutes < 1320) ? 'paid' : 'free'; // 8:00-22:00
+  return { paid: hm >= from && hm < until, hours: from + '–' + until, from, until };
 }
 
-/**
- * Get a descriptive string for the current parking hours
- */
-export function getParkingHoursLabel(date: Date = new Date(), isHoliday: boolean = false): string {
-  const regime = getCurrentRegime(date);
-  if (isHoliday && regime !== 'peakSummer') return 'Besplatno (praznik)';
-  if (regime === 'winter') {
-    const day = date.getDay();
-    if (day === 0) return 'Besplatno nedjeljom';
-    if (day === 6) return '08:00 – 14:00';
-    return '08:00 – 16:00';
-  }
-  const day = date.getDay();
-  if (day === 0 && regime !== 'peakSummer') return 'Besplatno nedjeljom';
-  return '08:00 – 22:00';
+export function getParkingStatus(date = new Date(), isHoliday = false): ParkingStatus {
+  const { day, hm } = cityTime(date);
+  return parkingAt('zona-1', day, hm, isHoliday).paid ? 'paid' : 'free';
+}
+
+export function getParkingHoursLabel(date = new Date(), isHoliday = false) {
+  const { day, hm } = cityTime(date);
+  return parkingAt('zona-1', day, hm, isHoliday).hours ||
+    (isHoliday || publicHoliday(day) ? 'Besplatno (blagdan)' : 'Besplatno nedjeljom');
 }
 
 export function getRegimeLabel(regime: ParkingRegime): Record<string, string> {

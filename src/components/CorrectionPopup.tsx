@@ -3,7 +3,8 @@ import { useLanguage } from '@/contexts/LanguageContext';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Input } from '@/components/ui/input';
 import { CheckCircle, Edit3, XCircle, Loader2 } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
+import { submitTip } from './community/tips';
+import { toast } from 'sonner';
 
 interface CorrectionPopupProps {
   entityType: string;
@@ -11,27 +12,6 @@ interface CorrectionPopupProps {
   fieldName: string;
   currentValue: string;
   children: React.ReactNode;
-}
-
-function getFingerprint(): string {
-  const nav = navigator;
-  const raw = [
-    nav.userAgent,
-    nav.language,
-    screen.width,
-    screen.height,
-    screen.colorDepth,
-    new Date().getTimezoneOffset(),
-    nav.hardwareConcurrency ?? '',
-  ].join('|');
-  // Simple hash
-  let hash = 0;
-  for (let i = 0; i < raw.length; i++) {
-    const char = raw.charCodeAt(i);
-    hash = ((hash << 5) - hash) + char;
-    hash |= 0;
-  }
-  return 'fp_' + Math.abs(hash).toString(36) + '_' + raw.length;
 }
 
 export function CorrectionPopup({ entityType, entityId, fieldName, currentValue, children }: CorrectionPopupProps) {
@@ -44,20 +24,13 @@ export function CorrectionPopup({ entityType, entityId, fieldName, currentValue,
   const submit = async (action: 'confirm' | 'correct' | 'delete') => {
     setSubmitting(true);
     try {
-      const fingerprint = getFingerprint();
-      await supabase.functions.invoke('submit-correction', {
-        body: {
-          entity_type: entityType,
-          entity_id: entityId,
-          field_name: fieldName,
-          old_value: currentValue,
-          proposed_value: action === 'correct' ? newValue : action === 'delete' ? '__DELETED__' : currentValue,
-          fingerprint,
-          action,
-        }
-      });
+      const message = [entityType, entityId, fieldName, currentValue, action, action==='correct'?newValue.trim():''].join(' · ');
+      const sent = await submitTip({id:crypto.randomUUID(), topic:'mjesto', name:(currentValue || fieldName).slice(0,140),message:message.slice(0,900),url:''});
+      if(!sent) throw new Error();
     } catch {
-      // Silent
+      setSubmitting(false);
+      toast.error('Slanje nije potvrđeno. Pokušaj ponovo.');
+      return;
     }
     setStep('done');
     setSubmitting(false);

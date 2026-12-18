@@ -1,0 +1,64 @@
+.ev-search, .ev-choices, .ev-count, .ev-tools, .ev-top, .ev-actions, .ev-inline, .ev-power, .ev-report {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.ev-search label {
+  display:flex;
+  flex:1 1 270px;
+  min-width:0;
+  align-items:center;
+  gap:10px;
+  padding:0 16px;
+  height:48px;
+  color:var(--faint);
+  background:hsl(var(--card));
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.ev-search input {min-width:0;width:100%;font-size:16px;background:transparent;color:var(--ink)}
+.ev-choices {gap:6px;margin:14px 0}
+.ev-search .ev-go {min-height:48px}
+.ev-go, .ev-map, .ev-count button, .ev-tools a, .ev-tools button, .ev-choices button, .ev-report button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  color:var(--pine);
+  min-height:40px;
+  font-weight:750;
+  font-size:14px;
+  border-radius:30px;
+}
+.ev-map, .ev-go, .ev-report button, .ev-choices button {border:1px solid var(--line);padding:7px 14px}
+.ev-report button, .ev-choices button {font-size:13px}
+.ev-go, .ev-choices [aria-pressed=true] {background:var(--pine);color:var(--paper);border-color:transparent}
+.ev-map:hover, .ev-report button:hover, .ev-choices [aria-pressed=false]:hover {background:hsl(var(--muted))}
+.ev-go:hover {opacity:.85}
+.ev-count {font-size:14px;margin-top:18px;justify-content:space-between;color:var(--faint);gap:2px 14px}
+.ev-count b {font-weight:800;color:var(--ink)}
+.city-ev .ev-grid {margin-top:14px;align-items:stretch}
+.ev-card {padding:clamp(16px,1.8vw,22px);display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--city-radius);background:hsl(var(--card))}
+.ev-top {justify-content:space-between;margin-bottom:12px}
+.ev-power {font-size:14px;font-weight:800;gap:6px;color:var(--pine)}
+.ev-power svg {fill:currentColor}
+.ev-inline, .ev-message, .ev-filter p {font-size:14px;color:var(--faint);margin-top:8px;gap:6px}
+.ev-message {margin-block:28px}
+.ev-message a, .ev-message button, .ev-tools :is(button,a):hover, .ev-count button:hover {text-decoration:underline;text-underline-offset:3px}
+.ev-status {font-size:13px;color:var(--faint);margin-top:auto;padding-top:18px}
+.ev-status[data-status=available] b {color:var(--pine)}
+.ev-status[data-status=broken] b {color:hsl(var(--destructive))}
+.ev-actions {margin-block:12px;gap:7px}
+.ev-tools {border-top:1px solid var(--line);padding-top:8px;gap:0 12px}
+.ev-tools :is(button,a) {font-size:13px}
+.ev-tools a {margin-left:auto;color:var(--faint);gap:2px;font-weight:600}
+.ev-report {gap:5px;margin-top:8px;font-size:14px}
+.ev-report legend {margin-bottom:6px;font-weight:700}
+.ev-report button {padding:6px 10px}
+.ev-report:disabled {opacity:.55}
+@media (max-width:520px) {
+  .ev-search .ev-go {width:100%;min-height:42px}
+  .ev-choices button {padding:6px 11px}
+  .ev-actions :is(.ev-go,.ev-map) {font-size:13px;padding:7px 11px;gap:5px}
+}

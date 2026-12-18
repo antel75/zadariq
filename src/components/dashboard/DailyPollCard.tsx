@@ -15,7 +15,7 @@ const contextEmoji: Record<string, string> = {
 
 export function DailyPollCard() {
   const { t } = useLanguage();
-  const { poll, loading, voted, votedOptionId, submitting, vote } = useDailyPoll();
+  const { poll, loading, voted, votedOptionId, submitting, vote, voteFailed } = useDailyPoll();
 
   if (loading) {
     return (
@@ -109,6 +109,7 @@ export function DailyPollCard() {
         </AnimatePresence>
       </div>
 
+      {voteFailed && <p role="alert" className="text-sm text-destructive">Glas nije potvrđen. Pokušaj ponovo.</p>}
       {/* Footer */}
       <div className="flex items-center justify-between pt-1">
         <div className="flex items-center gap-1.5 text-[10px] text-muted-foreground">

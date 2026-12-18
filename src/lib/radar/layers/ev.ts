@@ -1,38 +1,41 @@
-import { supabase } from '@/integrations/supabase/client';
-import { PinStatus, RadarLayer, RadarPin } from '../types';
+import { fetchEvChargers, getChargerStatusLabel, type EvCharger } from '@/hooks/useEvChargers';
+import { chargerPath } from '@/components/ev/chargers';
+import { pointFor } from '@/lib/locations/navigation';
+import type { PinStatus, RadarLayer, RadarPin } from '../types';
 
-function evStatus(status: string): PinStatus {
-  if (status === 'working' || status === 'available') return 'open';
-  if (status === 'busy' || status === 'occupied') return 'closing-soon';
-  if (status === 'broken' || status === 'offline') return 'closed';
-  return 'unknown';
+const states: Record<EvCharger['status'], PinStatus> = {
+  available: 'open', busy: 'closing-soon', broken: 'closed', unknown: 'unknown',
+};
+
+export function chargerPin(c: EvCharger): RadarPin {
+  const point = pointFor(c);
+  const report = c.last_reported_at && c.status !== 'unknown'
+    ? getChargerStatusLabel(c.status) + ' · ' + new Date(c.last_reported_at).toLocaleTimeString('hr-HR', {
+      hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Zagreb',
+    }) : '';
+  return {
+    id: 'ev:' + c.id,
+    layerId: 'ev',
+    sourceId: c.id,
+    name: c.name,
+    address: c.address || '',
+    lat: point?.lat ?? null,
+    lng: point?.lng ?? null,
+    status: states[c.status],
+    source: c.source,
+    sourceUrl: c.sourceUrl,
+    subtitle: [c.power_kw && c.power_kw + ' kW', ...c.plug_types, report && 'Dojava · ' + report].filter(Boolean).join(' · '),
+    detailPath: chargerPath(c.id),
+  };
 }
 
 export const evLayer: RadarLayer = {
   id: 'ev',
-  label: { hr: 'EV punjači', en: 'EV chargers' },
+  label: {hr: 'EV punjači', en: 'EV chargers'},
   icon: '🔌',
   color: '#10b981',
   defaultOn: false,
   async load() {
-    const { data, error } = await supabase
-      .from('ev_chargers')
-      .select('id, name, address, lat, lng, power_kw, plug_count, status, operator');
-
-    if (error) throw error;
-    return (data || []).map((c: any): RadarPin => ({
-      id: `ev:${c.id}`,
-      layerId: 'ev',
-      sourceId: c.id,
-      name: c.name || c.operator || 'EV punjač',
-      address: c.address || '',
-      lat: c.lat,
-      lng: c.lng,
-      status: evStatus(c.status),
-      subtitle: [c.power_kw ? `${c.power_kw} kW` : null, c.plug_count ? `${c.plug_count}×` : null]
-        .filter(Boolean)
-        .join(' · '),
-      detailPath: '/ev-chargers',
-    }));
+    return (await fetchEvChargers()).map(chargerPin);
   },
 };

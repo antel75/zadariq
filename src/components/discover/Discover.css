@@ -160,7 +160,7 @@
 
 /* Interakcije */
 div.iq-panel {width:min(calc(100% - 28px),510px);max-height:90dvh;overflow:auto;gap:18px;padding:27px;background:white;border:0;border-radius:24px}
-.iq-panel>button:last-child:not(.iq-exit) {display:none}
+.iq-panel:not(.zi-share-panel)>button:last-child:not(.iq-exit) {display:none}
 .iq-exit {position:absolute;right:14px;top:14px}
 .iq-panel .iq-panel-title {font-size:25px;font-weight:800;letter-spacing:-.035em;margin-right:30px}
 .iq-panel .iq-caption {font-weight:670;font-size:17px}

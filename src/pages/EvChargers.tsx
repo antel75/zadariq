@@ -1,114 +1,106 @@
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { Crosshair, LoaderCircle, Search, X } from 'lucide-react';
 import { CityHeading } from '@/components/CityShell';
 import { Footer } from '@/components/Footer';
-import { useState, useMemo, useEffect } from 'react';
-import { Zap, MapPin } from 'lucide-react';
 import { useEvChargers, distanceKm } from '@/hooks/useEvChargers';
 import { EvChargerCard } from '@/components/ev/EvChargerCard';
 import { EvChargersMap } from '@/components/ev/EvChargersMap';
-import { supabase } from '@/integrations/supabase/client';
+import { currentChargerId } from '@/components/ev/chargers';
+import { normalized, pointFor } from '@/lib/locations/navigation';
 import { PageSEO } from '@/components/PageSEO';
+import { TipButton } from '@/components/community/TipButton';
+import '@/components/ev/ev.css';
 
+type Coordinates = {lat:number; lng:number};
+const options = ['Svi', 'CCS', 'Type 2', 'CHAdeMO', 'Tesla Supercharger'];
 export default function EvChargers() {
-  const { data: chargers, isLoading } = useEvChargers();
-  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
-  const [reportCounts, setReportCounts] = useState<Record<string, number>>({});
-
-  // Get user location
-  useEffect(() => {
-    navigator.geolocation?.getCurrentPosition(
-      (pos) => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-      () => {} // Silently fail
-    );
-  }, []);
-
-  // Load report counts
-  useEffect(() => {
-    async function loadCounts() {
-      if (!chargers?.length) return;
-      const oneDay = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
-      const { data } = await supabase
-        .from('ev_charger_reports')
-        .select('charger_id')
-        .gte('created_at', oneDay);
-      if (data) {
-        const counts: Record<string, number> = {};
-        for (const r of data as any[]) {
-          counts[r.charger_id] = (counts[r.charger_id] || 0) + 1;
-        }
-        setReportCounts(counts);
-      }
+  const { data: chargers = [], isLoading, isError, refetch } = useEvChargers();
+  const [user, setUser] = useState<Coordinates | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [error, setError] = useState(false);
+  const [query, setQuery] = useState('');
+  const [fast, setFast] = useState(false);
+  const [plug, setPlug] = useState(options[0]);
+  const [params] = useSearchParams();
+  const chosen = currentChargerId(params.get('id') || '');
+  const searching = query || fast || plug !== options[0];
+  const terms = normalized(query).split(' ').filter(Boolean);
+  function reset() {
+    setQuery('');
+    setFast(false);
+    setPlug(options[0]);
+  }
+  function locate() {
+    if (user) {
+      setUser(null);
+      return;
     }
-    loadCounts();
-  }, [chargers]);
+    const fail = () => { setLocating(false); setError(true); };
+    if (!navigator.geolocation) return fail();
+    setError(false);
+    setLocating(true);
+    navigator.geolocation.getCurrentPosition(pos => {
+      setUser({lat:pos.coords.latitude, lng:pos.coords.longitude});
+      setLocating(false);
+    }, fail, {maximumAge:60_000,timeout:8500});
+  }
 
-  // Sort: available first, then by distance
-  const sorted = useMemo(() => {
-    if (!chargers) return [];
-    return [...chargers].sort((a, b) => {
-      // Status priority: available > unknown > busy > broken
-      const statusOrder: Record<string, number> = { available: 0, unknown: 1, busy: 2, broken: 3 };
-      const sa = statusOrder[a.status] ?? 1;
-      const sb = statusOrder[b.status] ?? 1;
-      if (sa !== sb) return sa - sb;
+  const rows = chargers.filter(c => {
+    if (chosen) return c.id === chosen;
+    const words = normalized([c.name,c.operator,c.address,...c.plug_types].join(' '));
+    return terms.every(t => words.includes(t)) && (plug === options[0] || c.plug_types.includes(plug))
+      && (!fast || (c.power_kw ?? 0) >= 50);
+  }).map(c => {
+    const point = pointFor(c);
+    return {station:c,distance:point && user ? distanceKm(user.lat,user.lng,point.lat,point.lng) : null};
+  }).sort((a,b) => {
+    if (user && a.distance !== b.distance) return (a.distance ?? Infinity) - (b.distance ?? Infinity);
+    return (b.station.power_kw || 0) - (a.station.power_kw || 0) || a.station.name.localeCompare(b.station.name,'hr');
+  });
 
-      // Then by distance if we have location
-      if (userLocation) {
-        const da = distanceKm(userLocation.lat, userLocation.lng, a.lat, a.lng);
-        const db = distanceKm(userLocation.lat, userLocation.lng, b.lat, b.lng);
-        return da - db;
-      }
-      return 0;
-    });
-  }, [chargers, userLocation]);
-
-  return (
-    <div className="city-page">
-      <PageSEO
-        title="EV punionice u Zadru | ZadarIQ"
-        description="Pregled javnih punionica za električne automobile u Zadru i okolici. Status, lokacija, snaga i operator."
-        path="/ev-chargers"
-      />
-      <CityHeading title="Punjenje auta" />
-
-      <main className="city-content city-ev">
-        {!userLocation && (
-          <div className="flex items-center gap-2 p-3 rounded-xl bg-primary/5 border border-primary/10 mb-4">
-            <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
-            <p className="text-xs text-muted-foreground">
-              Uključi lokaciju za sortiranje po udaljenosti
-            </p>
+  return <div className="city-page">
+    <PageSEO title="EV punionice u Zadru i okolici | ZadarIQ"
+      description="Pronađi punionicu prema priključku i snazi. Otvori kartu, provjeri dojave vozača ili javi stanje na lokaciji."
+      path="/ev-chargers" />
+    <CityHeading title="EV punionice" actions={<EvChargersMap />}
+      subtitle="Zadar i okolica. Dostupnost procjenjujemo prema dojavama vozača u zadnjih 30 minuta. Prije polaska provjeri stanje kod operatera." />
+    <main className="city-content city-ev">
+      {chosen ? <Link to="/ev-chargers" onClick={reset} className="ev-map">Sve punionice</Link> :
+        <section className="ev-filter" aria-label="Pronađi punionicu">
+          <div className="ev-search">
+            <label><Search size={18} aria-hidden />
+              <input aria-label="Traži punionicu" type="search" value={query} onChange={event => setQuery(event.target.value)}
+                maxLength={100} placeholder="Mjesto, adresa ili operater" />
+            </label>
+            <button type="button" className="ev-go" disabled={locating} onClick={locate} aria-pressed={!!user}>
+              {locating ? <LoaderCircle size={17} className="animate-spin" /> : <Crosshair size={17} />}
+              {user ? 'Isključi udaljenost' : locating ? 'Tražim lokaciju…' : 'Najbliže meni'}
+            </button>
           </div>
-        )}
-
-        {!isLoading && sorted.length > 0 && (
-          <EvChargersMap chargers={sorted} />
-        )}
-
-        {isLoading ? (
-          <p className="text-sm text-muted-foreground text-center py-8">Učitavanje punjača...</p>
-        ) : sorted.length === 0 ? (
-          <div className="text-center py-12">
-            <Zap className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
-            <p className="text-sm text-muted-foreground">
-              Trenutačno nema podataka o punionicama.
-            </p>
+          {error && <p role="status">Lokacija nije dostupna. Upiši mjesto za pretragu.</p>}
+          <div className="ev-choices">
+            {options.map(p => <button key={p} type="button" aria-pressed={plug === p} onClick={() => setPlug(p)}>{p}</button>)}
+            <button type="button" aria-pressed={fast} onClick={() => setFast(!fast)}>50 kW i više</button>
           </div>
-        ) : (
-          <div className="city-grid">
-            <p className="city-full text-sm text-muted-foreground">{sorted.length} punjača</p>
-            {sorted.map((charger) => (
-              <EvChargerCard
-                key={charger.id}
-                charger={charger}
-                userLat={userLocation?.lat}
-                userLng={userLocation?.lng}
-                reportCount={reportCounts[charger.id] || 0}
-              />
-            ))}
-          </div>
-        )}
-      </main>
-      <Footer />
-    </div>
-  );
+        </section>}
+      {isError ? <p role="alert" className="ev-message">
+        Dohvat punionica nije uspio. <button onClick={() => refetch()}>Pokušaj ponovno</button>
+      </p> : isLoading ? <p role="status" className="ev-message">Učitavam punionice…</p> : <>
+        <div className="ev-count">
+          <span role="status">{!rows.length ? (chosen ? 'Punionica nije dostupna.' : 'Nema rezultata za ovaj odabir.')
+            : !chosen && <>Broj lokacija <b>{rows.length}</b> · {user ? 'najbliže prvo' : 'najveća snaga prvo'}</>}</span>
+          {searching && !chosen && <button onClick={reset}><X size={15} />Ukloni filtre</button>}
+          <TipButton topic="radar" label="Predloži punionicu" context="Nova EV punionica" compact />
+        </div>
+        <div className="city-grid ev-grid">
+          {rows.map(({station,distance}) => <EvChargerCard key={station.id} charger={station} distance={distance} />)}
+        </div>
+        <p className="ev-message">Neke lokacije dostupne su samo kupcima ili gostima.
+          {' '}Položaji dijelom prema <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+            © OpenStreetMap suradnicima</a>.</p>
+      </>}
+    </main>
+    <Footer />
+  </div>;
 }

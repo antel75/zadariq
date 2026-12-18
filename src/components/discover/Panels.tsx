@@ -1,3 +1,5 @@
+import { ShareOptions } from '@/components/ShareAction';
+import { publicShareUrl } from '@/lib/share';
 import { useState } from 'react';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { useTheme } from '@/contexts/ThemeContext';
@@ -9,9 +11,7 @@ import {
   Moon,
   Sun,
   CalendarDays,
-  Check,
   ChevronRight,
-  Copy,
   ExternalLink,
   Mail,
   MessageCircle,
@@ -19,7 +19,6 @@ import {
   Radar,
   Search,
   Send,
-  Smartphone,
   X,
 } from 'lucide-react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -37,7 +36,11 @@ type Props = {
 const cities = [
   ['/grad', 'Gradski vodič'],
   ['/danas', 'Zadar danas'],
+  ['/prognoza', 'Prognoza po satima'],
   ['/events', 'Događanja'],
+  ['/izleti', 'Gdje na izlet'],
+  ['/marenda', 'Gdje na marendu'],
+  ['/puls', 'Puls grada'],
   ['/transport', 'Prijevoz'],
   ['/parking', 'Parking'],
   ['/ev-chargers', 'Punjači'],
@@ -52,65 +55,16 @@ function Share({ item }: { item: Story }) {
     item,
     fromSaved ? new URL(storyPath(item) + savedTripQuery(), origin.origin) : new URL(origin.href),
   );
-  const local = ['127.0.0.1', 'localhost', '[::1]'].includes(window.location.hostname);
-  const url = local ? data.route || item.sources[0][1] : data.url;
-  const message = data.text + '\n' + url;
-  const [copied, setCopied] = useState(false);
-  const [manual, setManual] = useState(false);
-  const [error, setError] = useState('');
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-    } catch {
-      setManual(true);
-    }
-  }
-  async function share() {
-    try {
-      await navigator.share({ title: data.title, text: data.text, url });
-    } catch (e) {
-      if (!(e instanceof Error && e.name === 'AbortError'))
-        setError('Dijeljenje nije uspjelo. Kopiraj poveznicu.');
-    }
-  }
+  const path = new URL(data.url);
+  const local = !['www.zadariq.city', 'zadariq.city'].includes(origin.hostname);
   return (
     <>
-      <p className="iq-caption">{item.title}</p>
-      {local && (
-        <p className="iq-fine">
-          Dok je ZadarIQ u lokalnom pregledu, šalješ{' '}
-          {data.route ? 'odabranu rutu u Google kartama' : 'poveznicu na izvor'}. Nakon objave dijelit ćeš
-          cijelu priču.
-        </p>
-      )}
-      <a
-        className="iq-row-link"
-        href={'https://wa.me/?text=' + encodeURIComponent(message)}
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <MessageCircle /> WhatsApp <ExternalLink size={16} />
-      </a>
-      {typeof navigator.share === 'function' && (
-        <button className="iq-row-link" onClick={share}>
-          <Smartphone /> Ostale aplikacije <ChevronRight />
-        </button>
-      )}
-      <button className="iq-row-link" onClick={copy}>
-        {copied ? <Check /> : <Copy />} {copied ? 'Poveznica je kopirana' : 'Kopiraj poveznicu'}{' '}
-        <ChevronRight />
-      </button>
-      {manual && (
-        <input
-          aria-label="Poveznica za kopiranje"
-          className="iq-input"
-          readOnly
-          value={url}
-          onFocus={(e) => e.currentTarget.select()}
-        />
-      )}
-      {error && <p role="alert">{error}</p>}
+      {local && <p className="iq-fine">Nova priča bit će dostupna na javnoj adresi nakon objave.</p>}
+      <ShareOptions title={data.title} text={data.text} url={publicShareUrl(path.pathname + path.search)} />
+      {data.route && <a className="iq-row-link" target="_blank" rel="noopener noreferrer"
+        href={'https://wa.me/?text=' + encodeURIComponent(data.text + '\n' + data.route)}>
+        <MessageCircle /> Pošalji samo rutu u kartama <ExternalLink size={16} />
+      </a>}
     </>
   );
 }
@@ -120,6 +74,8 @@ function Tip() {
   const [where, setWhere] = useState('');
   const [details, setDetails] = useState('');
   const [draft, setDraft] = useState(false);
+  const [status,setStatus] = useState<'idle'|'busy'|'failed'|'sent'>('idle');
+  if (status==='sent') return <p role="status">Hvala, dojava je stigla uredništvu na provjeru.</p>;
   const body = [title.trim(), where.trim(), details.trim()].join('\n\n');
   const href =
     'mailto:kontakt@zadariq.city?subject=' +
@@ -172,7 +128,7 @@ function Tip() {
         />
       </label>
       <p className="iq-fine">
-        Poruku šalješ iz svoje aplikacije za e-poštu na kontakt@zadariq.city. Tamo možeš priložiti fotografiju
+        Nakon pregleda možeš poslati dojavu uredništvu ovdje ili e-poštom. U e-poštu možeš dodati fotografiju
         bez osobnih podataka.
       </p>
       {!(draft && title.trim() && where.trim() && details.trim()) && (
@@ -185,11 +141,21 @@ function Tip() {
         </button>
       )}
       {draft && title.trim() && where.trim() && details.trim() && (
-        <a className="iq-btn iq-yellow" href={href}>
+        <>
+        <button type="button" className="iq-btn iq-yellow" disabled={status==='busy'} onClick={async ()=>{
+          setStatus('busy');
+          try {
+            const {submitTip}=await import('@/components/community/tips');
+            const ok=await submitTip({id:crypto.randomUUID(), topic:'otkrice',name:title.trim().length>1 ? title.trim() : "Otkriće · "+title.trim(),message:body,url:''});
+            setStatus(ok?'sent':'failed');
+          } catch {setStatus('failed');}
+        }}><Send size={18}/>{status==='busy'?'Slanje…':'Pošalji uredništvu'}</button>
+        {status==='failed' && <p role="alert">Slanje nije potvrđeno. Pokušaj e-poštom.</p>}
+        <a className="iq-btn" href={href}>
           <Send size={18} />
           Otvori e-poštu
           <ExternalLink />
-        </a>
+        </a></>
       )}
     </form>
   );

@@ -40,6 +40,8 @@ export interface Business {
   lastAutoChecked?: string;
   trustScore: number; // 0-100
   // Business-side fields
+  hospitalDept?: boolean;
+  medicalKind?: 'specialist' | 'general';
   occupancy?: OccupancyLevel;
   waitTime?: string;
   dailyOffer?: string;

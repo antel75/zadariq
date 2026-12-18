@@ -85,6 +85,12 @@ export default function DataSources() {
     <div className="city-page medium">
       <CityHeading title={lang === 'hr' ? 'Izvori podataka' : 'Data sources'} back="/" section="ZadarIQ" />
       <main className="city-content city-grid">
+        <section className="bg-card border border-border rounded-2xl p-4 text-sm">
+          <h2 className="font-bold mb-2">{lang === 'hr'?'Karta i adrese':'Map and addresses'}</h2>
+          <a className="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap contributors · ODbL</a>
+          <p><a className="underline" href="https://geoportal.dgu.hr/cms/podaci-i-servisi/" target="_blank" rel="noopener noreferrer">Državna geodetska uprava · INSPIRE Adrese</a></p>
+          <p className="mt-2">{lang==='hr'?'Točka adrese može označavati zgradu ili centar. Ulaz pojedine trgovine može biti na drugoj strani. Ako nema pouzdane točke, otvaramo pretragu po nazivu i adresi.':'Address points may refer to a building. If a location is uncertain, the link opens an address search.'}</p>
+        </section>
         {data.map((section) => {
           const Icon = section.icon;
           return (

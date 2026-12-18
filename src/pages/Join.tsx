@@ -3,21 +3,18 @@ import { Footer } from '@/components/Footer';
 import { ArrowRight, BadgeCheck, Store, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { ArrowLeft, Building2, Mail, Lock, User, Phone, Shield } from 'lucide-react';
+import { ArrowLeft, Building2, Mail, Lock, User, Phone } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 
-type Step = 'landing' | 'register' | 'otp' | 'success';
+type Step = 'landing' | 'register' | 'success';
 
 export default function Join() {
   const navigate = useNavigate();
-  const { language } = useLanguage();
   const [step, setStep] = useState<Step>('landing');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [tosAccepted, setTosAccepted] = useState(false);
-  const [otp, setOtp] = useState('');
   const [form, setForm] = useState({
     email: '',
     password: '',
@@ -31,7 +28,7 @@ export default function Join() {
     setLoading(true);
     setError('');
     try {
-      const { error } = await supabase.auth.signUp({
+      const { data, error } = await supabase.auth.signUp({
         email: form.email,
         password: form.password,
         options: {
@@ -40,47 +37,16 @@ export default function Join() {
             phone: form.phone,
             tos_accepted_at: new Date().toISOString(),
           },
-          emailRedirectTo: 'https://zadariq.city/email-confirmed'
+          emailRedirectTo: 'https://www.zadariq.city/email-confirmed'
         }
       });
       if (error) throw error;
 
-      await supabase.functions.invoke('send-email', {
-        body: {
-          to: form.email,
-          subject: 'ZadarIQ — Potvrdite vašu email adresu',
-          html: `
-            <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:32px;background:#0f0f1a;color:#ffffff">
-              <div style="text-align:center;margin-bottom:32px">
-                <h1 style="color:#ffffff;font-size:24px;margin:0">ZadarIQ</h1>
-                <p style="color:#888;font-size:14px;margin:4px 0">Pametni gradski asistent</p>
-              </div>
-              <div style="background:#1a1a2e;border-radius:16px;padding:32px;margin-bottom:24px">
-                <h2 style="color:#ffffff;font-size:20px;margin:0 0 16px">Dobrodošli, ${form.full_name}! 👋</h2>
-                <p style="color:#aaa;line-height:1.6">Hvala što ste se pridružili ZadarIQ zajednici. Da biste aktivirali profil, molimo potvrdite vašu email adresu klikom na link u emailu koji ste primili od nas.</p>
-              </div>
-              <div style="background:#1a2a1a;border-radius:12px;padding:20px;margin-bottom:24px;border:1px solid #2a4a2a">
-                <p style="color:#4ade80;font-size:13px;margin:0">✓ Registracija uspješna</p>
-                <p style="color:#4ade80;font-size:13px;margin:4px 0">✓ Uvjeti korištenja prihvaćeni</p>
-                <p style="color:#888;font-size:13px;margin:4px 0">⏳ Email potvrda — na čekanju</p>
-              </div>
-              <p style="color:#555;font-size:12px;text-align:center">ZadarIQ · zadariq.city · noreply@zadariq.city</p>
-            </div>
-          `
-        }
-      });
-
-      // Save to owner_profiles
-      const { data: { user } } = await supabase.auth.getUser();
-      if (user) {
-        await supabase.from('owner_profiles').upsert({
-          user_id: user.id,
-          email: form.email,
-          full_name: form.full_name,
-          phone: form.phone,
-        });
+      // Auth owns the confirmation link. A second email cannot verify a session.
+      if (data.session && data.user?.email_confirmed_at) {
+        navigate('/owner/dashboard', {replace:true});
+        return;
       }
-
       setStep('success');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Greška pri registraciji');
@@ -231,7 +197,7 @@ export default function Join() {
       <div className="max-w-sm w-full text-center">
         <div className="text-6xl mb-6">📧</div>
         <h2 className="text-xl font-bold text-foreground mb-3">Provjerite email!</h2>
-        <p className="text-muted-foreground mb-2">Poslali smo potvrdu na:</p>
+        <p className="text-muted-foreground mb-2">Potražite poveznicu za potvrdu na adresi</p>
         <p className="font-semibold text-primary mb-6">{form.email}</p>
         <div className="p-4 rounded-2xl bg-card border border-border mb-6 text-left space-y-2">
           <p className="text-xs text-muted-foreground">✓ Kliknite link u emailu da potvrdite račun</p>

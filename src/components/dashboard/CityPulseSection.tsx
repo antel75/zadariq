@@ -1,98 +1,54 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { Activity, ArrowUpRight, RefreshCw } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useCityPulse, type ZonePulse, type ZoneId } from '@/hooks/useCityPulse';
+import { useCityPulse } from '@/hooks/useCityPulse';
+import { pulseLabels } from '@/lib/pulse/labels';
+import type { ZoneId } from '@/lib/pulse';
 import { CityPulseCard } from './CityPulseCard';
 import { CityPulseDetail } from './CityPulseDetail';
-import { CityPulseVote } from './CityPulseVote';
-import { OutdoorAdviceBanner } from './OutdoorAdviceBanner';
-import { Activity, Info } from 'lucide-react';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
+import './CityPulse.css';
 
-export function CityPulseSection() {
-  const { t } = useLanguage();
-  const { zones, loading } = useCityPulse();
-  const [selectedZone, setSelectedZone] = useState<ZoneId | null>(null);
+type Props = {
+  zone?: ZoneId;
+  choose?: (next: ZoneId) => void;
+};
 
-  if (loading) {
-    return (
-      <div className="space-y-3">
-        <div className="h-5 w-32 bg-muted/50 rounded animate-pulse" />
-        <div className="grid grid-cols-2 gap-2">
-          {[1, 2, 3, 4].map(i => (
-            <div key={i} className="h-20 bg-muted/30 rounded-xl animate-pulse" />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  const selected = zones.find(z => z.zone.id === selectedZone);
-
+export function CityPulseSection({ zone, choose }: Props) {
+  const { language } = useLanguage();
+  const l = pulseLabels(language);
+  const [picked, setPicked] = useState<ZoneId>('poluotok');
+  const { reports, now, unavailable, loading, refreshing, limited, refresh } = useCityPulse();
+  const selected = reports.find(row => row.id === (zone ?? picked)) ?? reports[0];
+  const ready = !loading && !unavailable;
+  const path = '/puls?zona=' + selected.id;
   return (
-    <div className="space-y-3">
-      {/* Header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <Activity className="h-4 w-4 text-accent" />
-          <h2 className="text-sm font-semibold text-foreground">{t('pulse.title')}</h2>
+    <section className={'cp' + (choose ? ' cp-page' : ' cp-summary')} aria-label={l('title')}>
+      <div className="cp-header">
+        {choose ? <strong><Activity size={21} aria-hidden />{l('period')}</strong>
+          : <h2><Link to={path}><Activity size={20} aria-hidden />{l('title')}<ArrowUpRight size={17} aria-hidden /></Link></h2>}
+        <button type="button" className="cp-refresh" onClick={() => refresh()}
+          aria-label={l('refresh')} disabled={refreshing}>
+          <RefreshCw size={17} className={refreshing ? 'animate-spin' : ''} aria-hidden />
+        </button>
+      </div>
+      {!choose && <p>{l('period')}</p>}
+      {loading && <p role="status">{l('status')}</p>}
+      {unavailable && <p className="cp-warning" role="status">{l('failed')}
+        <button type="button" disabled={refreshing} onClick={() => refresh()}>{l('retry')}</button>
+      </p>}
+      {limited && ready && <p role="status">{l('limited')}</p>}
+      <div className="cp-layout">
+        <div className="cp-areas" role="group" aria-label={l('pick')}>
+          {reports.map(pulse => <CityPulseCard pulse={pulse} key={pulse.id} selected={selected.id === pulse.id}
+            onClick={() => choose ? choose(pulse.id) : setPicked(pulse.id)} ready={ready} limited={limited} />)}
         </div>
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <button className="p-1 rounded-lg hover:bg-muted/50 transition-colors">
-              <Info className="h-3.5 w-3.5 text-muted-foreground" />
-            </button>
-          </TooltipTrigger>
-          <TooltipContent side="left" className="max-w-[260px] text-xs">
-            {t('pulse.privacy')}
-          </TooltipContent>
-        </Tooltip>
+        <CityPulseDetail pulse={selected} now={now} ready={ready} limited={limited} />
       </div>
-
-      <p className="text-[11px] text-muted-foreground -mt-1">{t('pulse.subtitle')}</p>
-
-      {/* Outdoor Advice Banner (replaces old recommendation) */}
-      <OutdoorAdviceBanner />
-
-      {/* Zone grid */}
-      <div className="grid grid-cols-2 gap-2">
-        {zones.slice(0, 4).map(zp => (
-          <CityPulseCard
-            key={zp.zone.id}
-            pulse={zp}
-            isSelected={selectedZone === zp.zone.id}
-            onClick={() => setSelectedZone(selectedZone === zp.zone.id ? null : zp.zone.id)}
-          />
-        ))}
-      </div>
-      {/* 5th zone full width */}
-      {zones[4] && (
-        <CityPulseCard
-          pulse={zones[4]}
-          isSelected={selectedZone === zones[4].zone.id}
-          onClick={() => setSelectedZone(selectedZone === zones[4].zone.id ? null : zones[4].zone.id)}
-          fullWidth
-        />
-      )}
-
-      {/* Detail panel */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.2 }}
-          >
-            <CityPulseDetail pulse={selected} />
-            <CityPulseVote zoneId={selected.zone.id} />
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
+      <details>
+        <summary>{l('info')}</summary>
+        <p>{l('method')}</p><p>{l('privacy')}</p>
+      </details>
+    </section>
   );
 }

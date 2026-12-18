@@ -1,152 +1,85 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { ArrowLeft, Upload, CheckCircle, Clock } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { submitTip } from '@/components/community/tips';
+import { businesses } from '@/data/mockData';
 
 export default function OwnerVerify() {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
-  const [sent, setSent] = useState(null);
-  const [oib, setOib] = useState('');
-  const [error, setError] = useState('');
+  const [sites,setSites] = useState<string[]>([]);
+  const [id,setId] = useState('');
+  const [loading,setLoading] = useState(true);
+  const [busy,setBusy] = useState(false);
+  const [sent,setSent] = useState('');
+  const [error,setError] = useState('');
 
-  const handleOIB = async () => {
-    if (oib.length !== 11) { setError('OIB mora imati točno 11 znamenki'); return; }
-    setLoading(true);
+  useEffect(() => {
+    let alive=true;
+    async function read() {
+      const {data:{user}} = await supabase.auth.getUser();
+      if (!alive) return;
+      if (!user) {navigate('/owner/login',{replace:true});return;}
+      const {data,error} = await supabase.from('business_ownership').select('business_id').eq('owner_user_id',user.id);
+      if (error) throw error;
+      if (!alive) return;
+      setSites(data.map(s=>s.business_id));
+      if (data.length === 1) setId(data[0].business_id);
+    }
+    read().catch(()=>{if(alive)setError('Popis objekata nije dostupan. Pokušajte ponovno.');})
+      .finally(()=>{if(alive)setLoading(false);});
+    return ()=>{alive=false;};
+  },[navigate]);
+
+  async function request(kind:string) {
+    if (!sites.includes(id) || busy || sent) return;
+    setBusy(true);
     setError('');
     try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { navigate('/owner/login'); return; }
-      await supabase.functions.invoke('send-email', {
-        body: {
-          to: 'admin@zadariq.city',
-          subject: '[ZadarIQ] Zahtjev za OIB verifikaciju',
-          html: `<div style="font-family:sans-serif;padding:24px"><h2>OIB verifikacija</h2><p><b>Korisnik:</b> ${user.email}</p><p><b>OIB:</b> ${oib}</p></div>`
-        }
-      });
-      // OIB stored via admin review, not directly on profile
-      setSent('oib');
-    } catch (err) {
-      setError(err.message || 'Greška');
-    }
-    setLoading(false);
-  };
+      const {data:{user}} = await supabase.auth.getUser();
+      if (!user) {navigate('/owner/login',{replace:true});return;}
+      const {data,error} = await supabase.from('business_ownership').select('id')
+        .eq('business_id',id).eq('owner_user_id',user.id).maybeSingle();
+      if (error || !data) throw Error();
+      const received=await submitTip({id:crypto.randomUUID(),topic:'mjesto',name:'Provjera profila · ' + kind,
+        message:'Zahtjev za upute · objekt ' + id + ' · zapis o vlasništvu ' + data.id, url:''});
+      if (received) setSent(kind);
+      else setError('Zahtjev je već zaprimljen ili je trenutačno previše dojava.');
+    } catch {setError('Nema potvrde primitka. Provjerite prijavu i pokušajte ponovno.');}
+    finally {setBusy(false);}
+  }
 
-  const handleDoc = async () => {
-    setLoading(true);
-    try {
-      const { data: { user } } = await supabase.auth.getUser();
-      if (!user) { navigate('/owner/login'); return; }
-      await supabase.functions.invoke('send-email', {
-        body: {
-          to: 'admin@zadariq.city',
-          subject: '[ZadarIQ] Zahtjev za dokument verifikaciju',
-          html: `<div style="font-family:sans-serif;padding:24px"><h2>Verifikacija dokumentima</h2><p><b>Korisnik:</b> ${user.email}</p></div>`
-        }
-      });
-      setSent('doc');
-    } catch (err) {
-      setError(err.message || 'Greška');
-    }
-    setLoading(false);
-  };
-
-  return (
-    <div className="city-workspace">
-      <header className="workspace-header">
-        <div className="workspace-toolbar">
-          <button onClick={() => navigate('/owner/dashboard')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <div className="text-center">
-            <h1 className="font-bold text-sm">Povećaj verifikaciju</h1>
-            <p className="text-[10px] text-muted-foreground">Izgradite povjerenje korisnika</p>
-          </div>
-          <LanguageSelector />
-        </div>
-      </header>
-      <div className="workspace-body space-y-4">
-        <div className="p-5 rounded-2xl bg-card border border-primary/30">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-xl">⭐⭐</span>
-            <div>
-              <p className="font-bold text-foreground text-sm">Verificirani</p>
-              <p className="text-[10px] text-muted-foreground">OIB provjera u javnom registru</p>
-            </div>
-            <span className="ml-auto text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full">Preporučeno</span>
-          </div>
-          <div className="space-y-1.5 text-xs text-muted-foreground mb-4">
-            <p>✓ Zelena kvačica uz naziv objekta</p>
-            <p>✓ Viši rang u pretrazi</p>
-            <p>✓ Tjedna ponuda na homepageu</p>
-          </div>
-          {sent === 'oib' ? (
-            <div className="flex items-center gap-2 text-green-400 text-sm">
-              <CheckCircle className="h-4 w-4" />
-              Zahtjev poslan — admin će provjeriti OIB i obavijestiti vas
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <div>
-                <label className="text-xs text-muted-foreground mb-1 block">OIB obrta ili firme (11 znamenki)</label>
-                <input type="text" value={oib}
-                  onChange={e => setOib(e.target.value.replace(/\D/g, '').slice(0, 11))}
-                  placeholder="12345678901" maxLength={11}
-                  className="w-full px-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary font-mono tracking-wider" />
-              </div>
-              {error && <p className="text-xs text-red-400">{error}</p>}
-              <button onClick={handleOIB} disabled={loading || oib.length !== 11}
-                className="w-full py-3 rounded-xl bg-primary text-white font-medium text-sm hover:bg-primary/90 disabled:opacity-40">
-                {loading ? 'Slanje...' : 'Zatraži ⭐⭐ verifikaciju'}
-              </button>
-            </div>
-          )}
-        </div>
-        <div className="p-5 rounded-2xl bg-card border border-yellow-500/30">
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-xl">⭐⭐⭐</span>
-            <div>
-              <p className="font-bold text-foreground text-sm">Pouzdani partner</p>
-              <p className="text-[10px] text-muted-foreground">Dokumenti + ručna admin provjera</p>
-            </div>
-            <span className="ml-auto text-[10px] bg-yellow-500/10 text-yellow-500 px-2 py-0.5 rounded-full">Elite</span>
-          </div>
-          <div className="space-y-1.5 text-xs text-muted-foreground mb-4">
-            <p>✓ Sve od ⭐⭐</p>
-            <p>✓ Zlatna značka na profilu</p>
-            <p>✓ Featured pozicija na homepageu</p>
-            <p>✓ Statistike pregleda profila</p>
-            <p>✓ Priority podrška</p>
-          </div>
-          {sent === 'doc' ? (
-            <div className="space-y-2">
-              <div className="flex items-center gap-2 text-green-400 text-sm">
-                <CheckCircle className="h-4 w-4" />
-                Zahtjev poslan!
-              </div>
-              <p className="text-xs text-muted-foreground">
-                Pošaljite dokumentaciju na <span className="text-primary">admin@zadariq.city</span> s naslovom "Verifikacija — naziv objekta"
-              </p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <div className="p-3 rounded-xl bg-secondary text-xs text-muted-foreground">
-                <p>⏱ Obrada: 2-5 radnih dana</p>
-                <p className="mt-1">Potrebno: obrtni list ili izvod iz sudskog/obrtnog registra</p>
-              </div>
-              <button onClick={handleDoc} disabled={loading}
-                className="w-full py-3 rounded-xl bg-yellow-500/10 text-yellow-400 border border-yellow-500/30 font-medium text-sm hover:bg-yellow-500/20 disabled:opacity-40 flex items-center justify-center gap-2">
-                <Upload className="h-4 w-4" />
-                Zatraži ⭐⭐⭐ verifikaciju
-              </button>
-            </div>
-          )}
-        </div>
-        <p className="text-xs text-muted-foreground text-center px-4 leading-relaxed">
-          ZadarIQ zadržava pravo odbiti ili ukinuti verifikaciju u slučaju netočnih podataka, u skladu s uvjetima korištenja.
-        </p>
+  return <div className="city-workspace">
+    <header className="workspace-header">
+      <div className="workspace-toolbar">
+        <button onClick={() => navigate('/owner/dashboard')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
+          <ArrowLeft className="h-5 w-5" />
+        </button>
+        <h1 className="font-bold text-sm">Provjera profila</h1>
+        <LanguageSelector />
       </div>
+    </header>
+    <div className="workspace-body space-y-4">
+      {loading ? <p role="status">Učitavanje…</p> : sites.length ? <>
+        <label className="block text-sm">Objekt
+          <select className="w-full mt-1 p-3 rounded-xl bg-secondary" value={id}
+            disabled={busy} onChange={e=>{setId(e.target.value);setError('');setSent('');}}>
+            <option value="">Odaberite objekt</option>
+            {sites.map(key=><option key={key} value={key}>{businesses.find(b=>b.id===key)?.name || key}</option>)}
+          </select>
+        </label>
+        <p className="text-sm text-muted-foreground">Uredništvu šaljemo zahtjev za upute. Ovdje ne upisujte OIB niti šaljite dokumente.</p>
+        {['OIB obrta ili tvrtke','Dokumentacija'].map(kind=><div key={kind} className="p-5 rounded-2xl bg-card border border-border">
+          <h2 className="font-semibold text-sm">{kind}</h2>
+          <button onClick={()=>request(kind)} disabled={!id || busy || !!sent}
+            className="w-full mt-3 py-3 rounded-xl bg-primary text-primary-foreground font-medium text-sm disabled:opacity-50">
+            Zatraži upute za provjeru
+          </button>
+        </div>)}
+        {sent && <p role="status">Zahtjev je zaprimljen. Provjera profila još nije dovršena.</p>}
+      </> : !error && <button className="text-primary underline" onClick={()=>navigate('/owner/claim')}>Pošalji zahtjev za preuzimanje objekta</button>}
+      {error && <p role="alert" className="text-destructive text-sm">{error}</p>}
     </div>
-  );
+  </div>;
 }

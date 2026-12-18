@@ -1,0 +1,101 @@
+.trip-page {scroll-margin-top:var(--city-header,81px)}
+.trip-tools,.trip-week,.trip-week nav,.trip-town,.trip-meta,.trip-extra,.trip-tip,.trip-invite,
+.trip-banner div>span,.trip-sources>div,.trip-catalog summary,.trip-catalog a {display:flex;align-items:center;gap:8px}
+.trip-tools,.trip-week,.trip-meta,.trip-catalog summary,.trip-catalog a,.trip-invite {justify-content:space-between}
+.trip-tools,.trip-week,.trip-week nav,.trip-sources>div,.trip-meta,.trip-invite {flex-wrap:wrap}
+.trip-tools {margin-bottom:13px;gap:0 12px}
+.trip-banner {
+  isolation:isolate;position:relative;display:grid;align-items:center;overflow:hidden;border-radius:26px;
+  min-height:clamp(240px,23vw,300px);padding:clamp(26px,4vw,55px);color:white;background:#14362f;
+}
+.trip-banner-small {min-height:180px;padding-block:30px}
+.trip-banner img,.trip-banner::before {position:absolute;inset:0;height:100%;width:100%;z-index:-1;object-fit:cover}
+.trip-banner::before {content:"";z-index:0;background:linear-gradient(90deg,#0d241fbf,transparent 71%)}
+.trip-banner div {position:relative}
+.trip-banner h1 {font-size:clamp(38px,5vw,68px);font-weight:800;letter-spacing:-.055em;line-height:1.13}
+.trip-banner h1 span,.trip-banner div>span {color:var(--sun)}
+.trip-banner div>span {font-size:13px;font-weight:800;letter-spacing:.065em;text-transform:uppercase;margin-bottom:12px}
+.trip-banner p {font-size:clamp(15px,1.44vw,19px);font-weight:650;margin-top:8px}
+.trip-banner .zi-tip {margin-top:19px}
+.trip-banner small {position:absolute;bottom:10px;right:13px;font-weight:650;font-size:10px;background:#102d27c2;padding:3px 8px;border-radius:20px}
+.trip-week {margin:25px 0 18px;gap:12px}
+.trip-week nav {gap:5px 16px}
+.trip-week h2 {font-size:clamp(23px,2.1vw,30px);letter-spacing:-.04em;line-height:1.18;font-weight:800}
+.trip-grid,.trip-catalog>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.trip-card .outing-body {gap:15px}
+.trip-card .outing-foot {border-top:1px solid var(--line);margin-bottom:0;padding-top:14px;gap:4px 10px}
+.trip-card .outing-title {text-wrap:balance;font-size:clamp(23px,2vw,29px);line-height:1.17}
+.trip-town {border-radius:30px;color:var(--pine);font-weight:800;font-size:13px;background:hsl(var(--muted));padding:6px 12px;gap:6px}
+.trip-card .outing-details {font-size:13px;gap:8px 12px}
+.trip-meta {align-items:center;gap:11px 8px}
+.trip-meta .outing-details {flex-wrap:nowrap}
+.trip-tip,.trip-extra,.trip-card .trip-offer {border-radius:14px;font-size:14px;padding:13px 15px;line-height:1.53}
+.trip-card .trip-offer {background:var(--outing-tint);color:inherit;font-weight:650}
+.trip-tip,.trip-extra {align-items:flex-start;color:var(--pine);background:hsl(var(--muted));gap:10px}
+.trip-extra {font-weight:800}
+.trip-extra svg,.trip-tip svg {margin-top:2px}
+.trip-extra svg:last-child {margin-left:auto;align-self:center}
+.trip-extra small {font-size:13px;font-weight:610;display:block;margin-top:2px}
+.trip-extra:hover,.trip-catalog a:hover {box-shadow:inset 0 0 0 1px var(--pine)}
+.trip-detail {max-width:760px;margin:24px auto}
+.trip-selected .outing-body {padding:clamp(19px,4vw,36px);gap:18px}
+.trip-selected .outing-title {font-size:clamp(28px,3vw,38px)}
+.trip-selected .outing-body>p,.trip-selected .trip-extra {font-size:16px}
+.trip-selected .trip-extra small {font-size:15px}
+.trip-stops {counter-reset:stop}
+.trip-stops li {counter-increment:stop;position:relative;padding-left:44px;margin:8px 0 15px}
+.trip-stops li:last-child {margin-bottom:0}
+.trip-stops li::before {
+  content:counter(stop);position:absolute;left:0;top:-2px;display:grid;place-items:center;
+  width:31px;height:31px;background:var(--sun);color:#15221e;border-radius:50%;font-weight:800;font-size:15px;
+}
+.trip-stops li:not(:last-child)::after {content:"";position:absolute;left:15px;top:36px;bottom:-6px;border-left:1.5px dashed var(--line)}
+.trip-stops h3 {font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.024em}
+.trip-stops p {font-size:16px;margin-top:5px}
+.trip-sources>div {gap:0 15px}
+.trip-sources small {color:var(--faint);font-size:13px}
+.trip-catalog {border-block:1px solid var(--line);padding-block:12px}
+.trip-catalog summary {font-weight:800;font-size:18px;cursor:pointer;min-height:42px}
+.trip-catalog summary::-webkit-details-marker {display:none}
+.trip-catalog[open] summary svg {transform:rotate(180deg)}
+.trip-catalog>div {gap:10px;margin:10px 0}
+.trip-catalog a {padding:13px 16px;border:1px solid var(--line);border-radius:15px;font-size:15px;background:var(--outing-panel);font-weight:800}
+.trip-catalog small {display:block;font-size:13px;color:var(--faint);font-weight:620}
+.trip-catalog [aria-current] {background:var(--outing-tint)}
+.trip-disclaimer,.trip-archive {margin:18px 0 24px;color:var(--faint);font-size:13px}
+.trip-invite {gap:14px;margin-top:28px;padding:clamp(20px,3vw,32px);border-radius:20px;background:var(--outing-tint)}
+.trip-invite p {font-size:15px;margin-top:5px}
+@media(min-width:931px){
+  .trip-grid .trip-meta {align-items:start;flex-direction:column}
+}
+@media(max-width:930px){
+  .trip-grid {grid-template-columns:1fr}
+  .trip-catalog>div {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .trip-banner {min-height:195px}
+}
+@media(max-width:620px){
+  .trip-tools {margin-bottom:5px}
+  .trip-banner {padding:27px 22px;min-height:215px;border-radius:20px}
+  .trip-banner-small {min-height:158px}
+  .trip-banner::before {background:linear-gradient(90deg,#061915de,#10231d42)}
+  .trip-banner h1 {font-size:clamp(30px,8.35vw,41px)}
+  .trip-banner div>span {font-size:11px;margin-bottom:8px}
+  .trip-banner p {font-size:14px;max-width:225px}
+  .trip-week {margin-block:20px 14px;gap:10px}
+  .trip-week h2 {font-size:22px}
+  .trip-week nav {justify-content:space-between;gap:7px;width:100%}
+  .trip-week nav :is(a,button),.trip-tools a,.trip-card .outing-foot :is(button,a) {font-size:13px}
+  .trip-banner .zi-tip {min-height:40px;padding-inline:14px;font-size:13px}
+  .trip-card .outing-body {gap:13px}
+  .trip-catalog>div {grid-template-columns:1fr}
+  .trip-card .outing-title {text-wrap:pretty}
+  .trip-stops li {padding-left:39px}
+  .trip-stops h3 {font-size:17px}
+  .trip-stops p {font-size:15px}
+}
+@media(max-width:372px){
+  .trip-tools a,.trip-week nav :is(a,button) {font-size:12px;gap:4px}
+  .trip-tools {gap:6px}
+  .trip-card .outing-body {padding:17px}
+  .trip-week .zi-share {padding-inline:10px}
+}

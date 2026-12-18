@@ -23,19 +23,19 @@ export function usePushNotifications() {
 
     navigator.serviceWorker.register('/sw.js').then(reg => {
       setRegistration(reg);
-      reg.pushManager.getSubscription().then(sub => {
+      return reg.pushManager.getSubscription().then(sub => {
         setIsSubscribed(!!sub);
       });
-    });
+    }).catch(()=>setRegistration(null));
   }, []);
 
   const subscribe = useCallback(async () => {
-    if (!registration) return;
+    if (!registration || typeof Notification==='undefined') return false;
 
     // Request permission
     const perm = await Notification.requestPermission();
     setPermission(perm);
-    if (perm !== 'granted') return;
+    if (perm !== 'granted') return false;
 
     // Create push subscription
     const applicationServerKey = urlBase64ToUint8Array(VAPID_PUBLIC_KEY);
@@ -53,17 +53,21 @@ export function usePushNotifications() {
     const { data: { user } } = await supabase.auth.getUser();
 
     // Save to database
-    await supabase.from('push_subscriptions').upsert(
+    const { error } = await supabase.from('push_subscriptions').insert(
       {
         endpoint,
         p256dh,
         auth,
         user_id: user?.id ?? null,
-      },
-      { onConflict: 'endpoint' }
+      }
     );
-
+    // Anonymous clients can only insert. Roll back the browser subscription on failure.
+    if (error && error.code !== '23505') {
+      await sub.unsubscribe();
+      return false;
+    }
     setIsSubscribed(true);
+    return true;
   }, [registration]);
 
   const unsubscribe = useCallback(async () => {
@@ -72,8 +76,7 @@ export function usePushNotifications() {
     const sub = await registration.pushManager.getSubscription();
     if (!sub) return;
 
-    const endpoint = sub.endpoint;
-    await sub.unsubscribe();
+    if (!await sub.unsubscribe()) return;
 
     // Remove from database via edge function or just leave it
     // For now we can't delete with anon key due to RLS, so just unsubscribe locally

@@ -1,0 +1,50 @@
+[
+  {
+    "slug": "dodo",
+    "address": "Ulica 4. gardijske brigade 35, Zadar",
+    "lat": 44.1099884,
+    "lng": 15.2592531,
+    "source": "https://www.taxipizzadodo.com.hr/",
+    "kind": "venue"
+  },
+  {
+    "slug": "stil",
+    "address": "Ivana Mažuranića 7, Zadar",
+    "lat": 44.119471,
+    "lng": 15.231475,
+    "source": "https://bistrostil.com/hr/kontakt",
+    "kind": "venue"
+  },
+  {
+    "slug": "dalmacija",
+    "address": "Ulica Ivana T. Zanottija 4, Zadar",
+    "lat": 44.1164207,
+    "lng": 15.2231384,
+    "source": "https://konobadalmacija-zadar.eatbu.com/?lang=hr",
+    "kind": "venue"
+  },
+  {
+    "slug": "lesnina",
+    "address": "Murvica jug 16, Murvica, Zadar",
+    "lat": 44.1355156,
+    "lng": 15.3077961,
+    "source": "https://www.openstreetmap.org/way/671365798",
+    "kind": "building"
+  },
+  {
+    "slug": "capo",
+    "address": "Put Matije Gupca 9, Zadar",
+    "lat": 44.136439,
+    "lng": 15.219338,
+    "source": "https://geoportal.dgu.hr/cms/podaci-i-servisi/",
+    "kind": "address"
+  },
+  {
+    "slug": "batak",
+    "address": "Ulica 4. gardijske brigade 1, Zadar",
+    "lat": 44.1129,
+    "lng": 15.2557,
+    "source": "https://batak.hr/batak-zadar/",
+    "kind": "venue"
+  }
+]

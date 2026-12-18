@@ -1,11 +1,10 @@
 import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useQuery } from '@tanstack/react-query';
-import { ArrowRight, Drama, MoonStar, Tent, PartyPopper, Bike, Mic2, Utensils, Palette } from 'lucide-react';
-import { supabase } from '@/integrations/supabase/client';
-import { zagrebDate } from '@/lib/radar/calendar';
+import { useCityEvents } from '@/lib/events';
+import { ArrowRight, Drama, Baby, MoonStar, Tent, PartyPopper, Bike, Mic2, Utensils, Palette } from 'lucide-react';
 
 const categories = [
+  { key: 'obitelj', Icon: Baby, hr: 'Za djecu', en: 'For kids', de: 'Für Kinder', it: 'Bambini' },
   { key: 'kultura', Icon: Drama, hr: 'Kultura', en: 'Culture', de: 'Kultur', it: 'Cultura' },
   { key: 'nocni-zivot', Icon: MoonStar, hr: 'Noćni život', en: 'Nightlife', de: 'Nachtleben', it: 'Vita notturna' },
   { key: 'festival', Icon: Tent, hr: 'Festivali', en: 'Festivals', de: 'Festivals', it: 'Festival' },
@@ -18,20 +17,10 @@ const categories = [
 
 export function EventsWidget() {
   const { language, t } = useLanguage();
-  const today = zagrebDate();
-  const { data: counts } = useQuery({
-    queryKey: ['events-category-counts', today],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('city_events').select('category').gte('event_date_to', today);
-      if (error) throw error;
-      const map: Record<string, number> = {};
-      for (const row of data || []) {
-        if (row.category) map[row.category] = (map[row.category] || 0) + 1;
-      }
-      return map;
-    },
-    staleTime: 10 * 60 * 1000,
-  });
+  const { data } = useCityEvents();
+  const counts: Record<string, number> = {};
+  for (const event of data) counts[event.category] = (counts[event.category] || 0) + 1;
+  const visible = categories.filter(({ key }) => !data.length || counts[key]);
 
   return (
     <div className="city-events">
@@ -40,11 +29,11 @@ export function EventsWidget() {
         <Link to="/events">{{ hr: 'Pogledaj sve', en: 'See all', de: 'Alle anzeigen', it: 'Vedi tutti' }[language]} <ArrowRight size={16} /></Link>
       </div>
       <div>
-        {categories.map(({ key, Icon, ...label }) => (
+        {visible.map(({ key, Icon, ...label }) => (
           <Link key={key} to={'/events?category=' + key}>
             <Icon size={19} aria-hidden="true" />
             <span>{label[language]}</span>
-            {counts?.[key] && <small>{counts[key]}</small>}
+            {counts[key] && <small>{counts[key]}</small>}
           </Link>
         ))}
       </div>

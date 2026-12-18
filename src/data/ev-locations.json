@@ -1,0 +1,57 @@
+[
+  {
+    "id": "a081744d-3eaa-467f-9b22-12154f79c26a",
+    "address": "Ul. Akcije Maslenice 1",
+    "displayAddress": "Ulica Akcije Maslenica 1, Zadar",
+    "lat": 44.1155561,
+    "lng": 15.2713444,
+    "operator": "Eleport",
+    "power": 400,
+    "connectors": ["CCS"],
+    "source": "https://www.plugshare.com/location/873970"
+  },
+  {
+    "id": "a7ed15fc-db53-4f56-9586-4f1db225b943",
+    "address": "Ul. Zadarskih bratovština 4C",
+    "displayAddress": "Put Bokanjca 37, Zadar",
+    "lat": 44.129154,
+    "lng": 15.236278,
+    "operator": "Hrvatski Telekom",
+    "power": 50,
+    "connectors": ["CCS", "CHAdeMO", "Type 2"],
+    "source": "https://app.pumpapp.co/en/charging-station-hrvatski-telekom-put-bokanjca-37-zadar/0e7834d0-ead3-11eb-bb30-171ff4241daf"
+  },
+  {
+    "id": "c7a59701-6ab2-4e14-8692-77c1722387a4",
+    "address": "Ul. Bleiburških žrtava 17",
+    "displayAddress": "Ulica Bleiburških žrtava 17, Zadar",
+    "lat": 44.115513,
+    "lng": 15.255074,
+    "operator": "Hrvatski Telekom",
+    "power": 50,
+    "connectors": ["CCS", "CHAdeMO", "Type 2"],
+    "source": "https://app.pumpapp.co/en/charging-station-hrvatski-telekom-ulica-bleiburskih-zrtava-17-zadar/08ec1220-ead3-11eb-bb30-171ff4241daf"
+  },
+  {
+    "id": "5e4cfdbb-c0f9-4bab-8e13-1d5a08b31394",
+    "address": "Jadranska Magistrala 81C",
+    "displayAddress": "Ulica 4. gardijske brigade 16, Zadar",
+    "lat": 44.106618,
+    "lng": 15.261299,
+    "operator": "Porsche Croatia",
+    "power": 150,
+    "connectors": ["CCS"],
+    "source": "https://app.pumpapp.co/en/charging-station-porsche-croatia-doo-ulica-4gardijske-brigade-16-zadar/c0886ea7-e225-11f1-8345-27055b32f90c"
+  },
+  {
+    "id": "227b4680-17c1-45ca-b1d9-2a0720329483",
+    "address": "Put Nina 252",
+    "displayAddress": "Ulica Matije Gupca 59, Zadar",
+    "lat": 44.140195,
+    "lng": 15.227736,
+    "operator": "Qelo",
+    "power": 300,
+    "connectors": ["CCS"],
+    "source": "https://app.pumpapp.co/en/charging-station-qelo-ulica-matije-gupca-59-zadar/6a2a0290-80b5-11f1-a530-eff5e04d1d2e"
+  }
+]

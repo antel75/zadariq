@@ -1,5 +1,6 @@
+import { useShopSundaySchedule, getLiveShopHours } from '@/hooks/useShopSundaySchedule';
 import { CityHeading } from '@/components/CityShell';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SearchBar } from '@/components/SearchBar';
@@ -22,13 +23,15 @@ export default function SearchResults() {
   const [reportTarget, setReportTarget] = useState<Business | null>(null);
   const { data: approvedPlaces } = useApprovedPlaces();
 
+  const {data: sundays} = useShopSundaySchedule();
+  const isOpen = useCallback((b: Business) => b.category==='shops' ? (getLiveShopHours(sundays,b.id)?.open ?? isBusinessOpen(b)) : isBusinessOpen(b),[sundays]);
   const results = useMemo(() => {
     let r = searchBusinesses(query, selectedCategory ?? undefined, approvedPlaces);
-    if (openOnly) r = r.filter(isBusinessOpen);
+    if (openOnly) r = r.filter(isOpen);
     return r;
-  }, [query, openOnly, selectedCategory, approvedPlaces]);
+  }, [query, openOnly, selectedCategory, approvedPlaces,isOpen]);
 
-  const openCount = useMemo(() => results.filter(isBusinessOpen).length, [results]);
+  const openCount = useMemo(() => results.filter(isOpen).length, [results,isOpen]);
 
   return (
     <div className="city-page">

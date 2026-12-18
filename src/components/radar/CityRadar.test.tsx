@@ -77,6 +77,21 @@ describe('Radar', () => {
     expect(screen.getByText('Trgovina')).toBeVisible();
   });
 
+  it('shares a date, an arrival time and a single location, and clears an expired link visibly', async () => {
+    openRadar('/radar?layer=sunday&id=shop&date=2026-12-27&sat=09%3A30&preview=2026-12-27');
+    expect(await screen.findByText('Trgovina')).toBeVisible();
+    expect(screen.getByText(/Datum iz poveznice/)).toBeVisible();
+    expect(screen.getByLabelText('Datum nedjelje')).toHaveValue('2027-01-03');
+    expect(screen.getByLabelText('Vrijeme dolaska')).toHaveValue('09:30');
+    expect(screen.getByText('Pronađi adresu').closest('a')?.href).toContain('/maps/search/');
+    fireEvent.change(screen.getByLabelText('Vrijeme dolaska'),{target:{value:'13:00'}});
+    expect(await screen.findByText('Nema rezultata za odabrane filtre')).toBeVisible();
+    fireEvent.click(screen.getByText('Očisti filtre'));
+    expect(await screen.findByText('Trgovina')).toBeVisible();
+    fireEvent.click(screen.getByText('Samo službeno'));
+    expect(screen.queryByText('Trgovina')).toBeNull();
+  });
+
   it('distinguishes a failure from no matching places', async () => {
     openRadar('/radar?layer=gas');
     expect(await screen.findByRole('alert')).toHaveTextContent('Gorivo');

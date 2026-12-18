@@ -1,3 +1,4 @@
+import { locateBusiness } from '@/lib/locations/navigation';
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import type { Business } from '@/data/types';
@@ -39,7 +40,7 @@ export function healthPlaceToBusiness(p: HealthPlace): Business {
   const monFri = h.mon_fri || '—';
   const sat = h.sat || '—';
   const sun = h.sun || '—';
-  return {
+  return locateBusiness({
     id: `hp-${p.id}`,
     name: p.name,
     category: subToCategory[p.subcategory],
@@ -57,7 +58,9 @@ export function healthPlaceToBusiness(p: HealthPlace): Business {
     lng: p.lng ?? undefined,
     verificationStatus: p.verified ? 'community' : 'unverified',
     trustScore: p.verified ? 70 : 40,
-  };
+    hospitalDept: p.subcategory === 'bolnica',
+    medicalKind: p.subcategory === 'specijalisticka' ? 'specialist' : p.subcategory === 'opca' ? 'general' : undefined,
+  });
 }
 
 export function useHealthPlaces(enabled = true) {
@@ -67,7 +70,7 @@ export function useHealthPlaces(enabled = true) {
   const refetch = useCallback(async () => {
     setLoading(true);
     const { data: rows, error } = await supabase
-      .from('health_places' as any)
+      .from('health_places')
       .select('*')
       .order('subcategory')
       .order('display_order');
@@ -82,15 +85,16 @@ export function useHealthPlaces(enabled = true) {
 
 export async function saveHealthPlace(p: Partial<HealthPlace> & { id?: string }) {
   if (p.id) {
-    const { id, created_at, updated_at, ...patch } = p as any;
-    const { error } = await supabase.from('health_places' as any).update(patch).eq('id', id);
+    const { id, created_at, updated_at, ...patch } = p;
+    const { error } = await supabase.from('health_places').update(patch).eq('id', id);
     return !error;
   }
-  const { error } = await supabase.from('health_places' as any).insert(p as any);
+  if (!p.name || !p.subcategory) return false;
+  const { error } = await supabase.from('health_places').insert({...p,name:p.name,subcategory:p.subcategory});
   return !error;
 }
 
 export async function deleteHealthPlace(id: string) {
-  const { error } = await supabase.from('health_places' as any).delete().eq('id', id);
+  const { error } = await supabase.from('health_places').delete().eq('id', id);
   return !error;
 }

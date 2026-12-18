@@ -3,11 +3,13 @@ import { zagrebDate } from '@/lib/radar/calendar';
 import { type AppMode } from '@/hooks/useAppMode';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Pill, Ship, Car, CloudRain, Zap, Droplets, AlertTriangle, Sunset, Sunrise, Phone, Fuel, ShieldAlert, Coffee, UtensilsCrossed, Film, ShoppingBag, Landmark, Trophy, WifiOff } from 'lucide-react';
+import { Pill, Ship, Car, Zap, Droplets, AlertTriangle, Phone, Fuel, ShieldAlert, Coffee, UtensilsCrossed, Film, ShoppingBag, Landmark, Trophy, WifiOff } from 'lucide-react';
 import { useSmartFerry, formatTime, getTimeRemaining } from '@/hooks/useTransportSchedules';
 import { getParkingStatus } from '@/data/parkingData';
 import { useIsHoliday } from '@/hooks/useIsHoliday';
-import { useWeather, getWindType } from '@/hooks/useWeather';
+import { cityLabels } from '@/lib/transport/labels';
+import { useLocalWarnings } from '@/hooks/useWeather';
+import { clockAt, dateAt } from '@/lib/weather/forecast';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { type SituationalMode, getZadarHour } from '@/hooks/useSituationalMode';
@@ -26,20 +28,6 @@ interface NowCard {
 }
 
 // ── Helpers ──
-
-function getWeatherAdvice(
-  weatherCode: number, tempC: number, windKmh: number, t: (k: string) => string
-): string {
-  const windType = getWindType(windKmh);
-  if (weatherCode >= 80) return t('advice.stormStayIn');
-  if (weatherCode >= 51) return t('advice.rainUmbrella');
-  if (weatherCode >= 40 && weatherCode <= 48) return t('advice.fogCareful');
-  if (windType === 'bura') return t('advice.buraWind');
-  if (tempC >= 32) return t('advice.hotSunscreen');
-  if (tempC <= 5) return t('advice.coldJacket');
-  if (tempC >= 18 && weatherCode <= 3) return t('advice.niceDay');
-  return t('advice.warmNoJacket');
-}
 
 const isEveningOrNight = (h: number) => h >= 20 || h < 6;
 
@@ -167,19 +155,6 @@ function useSportsFetchStatus() {
   });
 }
 
-function useMeteoAlerts() {
-  return useQuery({
-    queryKey: ['meteoalarm-zadar'],
-    queryFn: async () => {
-      const res = await supabase.functions.invoke('meteoalarm');
-      if (res.error) throw res.error;
-      return (res.data?.alerts || []) as Array<{ title: string; level: string; levelNum: number; type: string; description: string }>;
-    },
-    staleTime: 30 * 60 * 1000,
-    retry: 1,
-  });
-}
-
 // ── Mode-aware priority boosts ──
 // Each mode has categories it prioritizes
 
@@ -187,7 +162,6 @@ function getModePriorityBoost(mode: SituationalMode, cardType: string): number {
   const boosts: Record<SituationalMode, Record<string, number>> = {
     morning: {
       transport: 30,
-      weatherAdvice: 25,
       parking: 20,
       bakery: 20,
       cafe: 15,
@@ -195,7 +169,6 @@ function getModePriorityBoost(mode: SituationalMode, cardType: string): number {
     day: {
       shops: 20,
       institutions: 20,
-      weatherAdvice: 15,
       events: 15,
       parking: 10,
     },
@@ -214,7 +187,6 @@ function getModePriorityBoost(mode: SituationalMode, cardType: string): number {
     },
     bad_weather: {
       weatherAlert: 40,
-      weatherAdvice: 35,
       indoor: 20,
       pharmacy: 15,
       transport: 10,
@@ -275,7 +247,7 @@ interface NowInZadarProps {
 }
 
 export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const hour = getZadarHour();
 
@@ -284,13 +256,12 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
   const { data: openNowPlaces } = useOpenNowPlaces();
   const { data: cityContacts } = useCityContacts();
   const { ferry, firstFerry, isToday, isLoading: ferryLoading } = useSmartFerry();
-  const { data: weather } = useWeather();
   const { powerOutages, waterOutages } = useTodayOutages();
-  const { data: meteoAlerts } = useMeteoAlerts();
+  const { warnings } = useLocalWarnings();
   const { data: sportsEvents } = useSportsForNow();
   const { data: fetchStatus } = useSportsFetchStatus();
-  const { data: holidayInfo } = useIsHoliday();
-  const parkingStatus = getParkingStatus(new Date(), holidayInfo?.isHoliday ?? false);
+  const { data: holidayInfo, now: parkingNow } = useIsHoliday();
+  const parkingStatus = getParkingStatus(parkingNow, holidayInfo.isHoliday);
   const apiDown = fetchStatus && fetchStatus.ok === false;
 
   // Derived contacts from DB
@@ -314,18 +285,16 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
 
   // ── CRITICAL ALERTS (110+) — always highest ──
 
-  if (meteoAlerts && meteoAlerts.length > 0) {
-    const top = meteoAlerts[0];
-    const levelEmoji = top.level === 'red' ? '🔴' : top.level === 'orange' ? '🟠' : '🟡';
-    const typeLabel = t(`meteo.type.${top.type}`) !== `meteo.type.${top.type}` ? t(`meteo.type.${top.type}`) : t('now.meteoAlert');
+  const top = warnings.find(w => dateAt(w.from) <= zagrebDate());
+  if (top) {
     candidates.push({
       icon: AlertTriangle,
-      iconColor: top.level === 'red' ? 'text-destructive' : top.level === 'orange' ? 'text-orange-500' : 'text-yellow-500',
-      label: t('now.meteoAlert'),
-      answer: `${levelEmoji} ${typeLabel}${meteoAlerts.length > 1 ? ` +${meteoAlerts.length - 1}` : ''}`,
-      action: () => window.open('https://meteoalarm.org/en/live/', '_blank'),
+      iconColor: top.level === 4 ? 'text-destructive' : 'text-status-warning',
+      label: 'DHMZ · ' + clockAt(top.from) + '–' + clockAt(top.until),
+      answer: top.title,
+      action: () => navigate('/prognoza'),
       priority: 115 + getModePriorityBoost(mode, 'weatherAlert'),
-      isActionable: true,
+      isActionable: true, pinFirst: true,
     });
   }
 
@@ -511,7 +480,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
       const cardType = isLate ? 'lastTransport' : 'transport';
       candidates.push({
         icon: Ship, iconColor: isLate ? 'text-orange-400' : 'text-accent',
-        label: t('now.nextFerry'),
+        label: t('now.nextFerry') + ' · 431',
         answer: `${ferry.destination || ferry.route} — ${formatTime(ferry.departure_time)} (${getTimeRemaining(ferry.departure_time)})`,
         action: () => navigate('/transport'),
         priority: 70 + getModePriorityBoost(mode, cardType),
@@ -520,9 +489,9 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
     } else if (firstFerry) {
       candidates.push({
         icon: Ship, iconColor: 'text-accent',
-        label: t('now.firstFerry'),
+        label: cityLabels(language)('tomorrow') + ' · 431',
         answer: `${firstFerry.destination || firstFerry.route} — ${formatTime(firstFerry.departure_time)}`,
-        action: () => navigate('/transport'),
+        action: () => navigate('/transport?dan=' + firstFerry.day),
         priority: 60 + getModePriorityBoost(mode, 'transport'),
         isActionable: true,
       });
@@ -534,7 +503,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
   candidates.push({
     icon: Car,
     iconColor: parkingStatus === 'free' ? 'text-[hsl(var(--status-open))]' : 'text-primary',
-    label: t('now.parking'),
+    label: t('dashboard.parking') + ' · 1–4',
     answer: parkingStatus === 'free' ? t('now.parkingFree') : t('now.parkingPaid'),
     action: () => navigate('/parking'),
     priority: 50 + getModePriorityBoost(mode, 'parking'),
@@ -607,28 +576,6 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
     });
   }
 
-  // ── Informational ──
-
-  if (weather) {
-    candidates.push({
-      icon: weather.weatherCode > 60 ? CloudRain : (hour < 12 ? Sunrise : Sunset),
-      iconColor: 'text-accent',
-      label: t('now.weatherAdvice'),
-      answer: getWeatherAdvice(weather.weatherCode, weather.tempC, weather.windKmh, t),
-      action: () => {}, 
-      priority: 30 + getModePriorityBoost(mode, 'weatherAdvice'),
-      isActionable: false,
-    });
-  }
-
-  if (weather && hour >= 14 && hour < 21) {
-    candidates.push({
-      icon: Sunset, iconColor: 'text-orange-400',
-      label: t('now.sunset'), answer: `🌅 ${weather.sunset}`,
-      action: () => {}, priority: 35, isActionable: false,
-    });
-  }
-
   // ── Fallbacks (guaranteed fill to 4) ──
   const fallbacks: NowCard[] = [
     {
@@ -641,7 +588,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
     {
       icon: Pill, iconColor: 'text-muted-foreground',
       label: t('now.pharmacy'),
-      answer: t('now.pharmacyDirectory'),
+      answer: 'Ljekarna Jadran · 0–24',
       action: () => navigate('/danas'),
       priority: 100, isActionable: true,
     },

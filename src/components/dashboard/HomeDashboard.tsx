@@ -1,3 +1,4 @@
+import { GuideNav } from '@/components/GuideNav';
 import { MapPinned } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useUserMode } from '@/hooks/useUserMode';
@@ -18,7 +19,7 @@ import { QuickActions } from './QuickActions';
 import { ForYouSection } from './ForYouSection';
 import { TransportWidget } from './TransportWidget';
 import { EvChargerWidget } from './EvChargerWidget';
-import { TodayCard } from './TodayCard';
+import { WeatherSummary } from '@/components/weather/WeatherSummary';
 import { CityPulseSection } from './CityPulseSection';
 import { DailyPollCard } from './DailyPollCard';
 import { WhatIsHappeningToday } from './WhatIsHappeningToday';
@@ -59,6 +60,7 @@ export function HomeDashboard({ onReportTarget }: { onReportTarget: (business: B
         <DanasBanner />
       </div>
 
+      <GuideNav />
       <section className="city-directory" aria-labelledby="city-shortcuts">
         <div className="city-row">
           <h2 id="city-shortcuts">{labels.shortcuts}<span>.</span></h2>
@@ -81,7 +83,7 @@ export function HomeDashboard({ onReportTarget }: { onReportTarget: (business: B
           {show.featuredNearby && <FeaturedNearby />}
         </div>
         <div className="city-stack city-side">
-          {show.todayCard && <TodayCard />}
+          <WeatherSummary />
           {show.transport && <TransportWidget />}
           <EvChargerWidget />
           <CityPulseSection />

@@ -1,0 +1,56 @@
+.tr-page {display:flex;flex-direction:column;gap:18px;margin-bottom:42px}
+.tr-page :is(a,button,select,input) {font-size:15px;font-weight:680;min-height:44px}
+.tr-page :is(button,select,input) {padding:8px 14px;border:1px solid var(--line);border-radius:16px;background:hsl(var(--card));max-width:100%;min-width:0}
+.tr-tools,.tr-top,.tr-buttons,.tr-route,.tr-links,.tr-picker,.tr-timeline {display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.tr-buttons {gap:6px}
+.tr-buttons button,.tr-picker button,.tr-page a,.tr-search {display:flex;align-items:center;gap:8px}
+.tr-tools,.tr-top {justify-content:space-between}
+.tr-page button {border-radius:28px}
+.tr-page button[aria-pressed=true] {color:var(--paper);background:var(--ink);border-color:var(--ink)}
+.tr-page button:hover,.tr-list a:hover,.tr-links a:hover {border-color:var(--pine)}
+.tr-feature {padding:clamp(18px,3vw,32px);border-radius:24px;color:#fffbef;background:#183e36}
+.tr-route {border-bottom:1px solid #ffffff3b;padding-bottom:15px;line-height:1.35}
+.tr-route svg {color:var(--sun)}
+.tr-route span {margin-left:auto;font-size:15px}
+.tr-top {margin-top:20px;gap:22px}
+.tr-feature h2,.tr-clock {font-weight:770;font-size:clamp(32px,5vw,50px);letter-spacing:-.05em;line-height:1.12}
+.tr-feature .tr-destination {font-size:clamp(24px,4vw,36px);max-width:68%;text-wrap:balance}
+.tr-feature p {font-size:15px;color:#daece3;margin-top:8px}
+.tr-clock {color:var(--sun);font-variant-numeric:tabular-nums}
+.tr-timeline {margin-top:20px;gap:6px}
+.tr-timeline time {background:#ffffff16;padding:7px 10px;font-size:16px;font-weight:650;font-variant-numeric:tabular-nums;border-radius:10px}
+.tr-picker {gap:8px}
+.tr-picker :is(input,select) {color:var(--ink);border-radius:12px;padding:8px}
+.tr-picker button[aria-pressed=true] {background:var(--sun);color:#172322}
+.tr-picker button[aria-pressed=false] {background:transparent;color:inherit;border-color:#ffffff8b}
+.tr-links a,.tr-list a,.tr-list>div,.tr-search {border:1px solid var(--line);border-radius:14px;background:hsl(var(--card));padding:10px 15px}
+.tr-search input {border:none;width:100%;padding:0}
+.tr-search {padding-block:3px}
+.tr-page .tr-links a {background:transparent;border-radius:30px}
+.tr-fine,.tr-note {color:var(--faint);font-size:14px}
+.tr-fine a {display:inline;text-decoration:underline;font-size:inherit}
+.tr-note {margin-top:10px;font-weight:680}
+.tr-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:10px}
+.tr-list a svg,.tr-callout a svg:last-child {margin-left:auto}
+.tr-list strong {color:var(--pine);min-width:40px}
+.tr-page svg {flex-shrink:0}
+.tr-callout a {padding:12px 16px;border-radius:16px;background:color-mix(in srgb,var(--sun) 19%,hsl(var(--card)));gap:14px;font-weight:500;line-height:1.5}
+.tr-callout a:hover {text-decoration:underline}
+.tr-page>h2,.tr-page .zone-card h3 {font-weight:750;font-size:21px;letter-spacing:-.04em}
+.tr-state,.tr-sms {border-radius:28px;color:var(--pine);padding:6px 12px;font-size:14px;font-weight:750;background:color-mix(in srgb,var(--pine) 9%,transparent)}
+.tr-paid,.tr-sms {background:var(--sun);color:#172322}
+.tr-page .zone-details b {color:var(--ink)}
+@media(max-width:640px) {
+  .tr-page {gap:13px}
+  .tr-page button,.tr-page a {font-size:14px}
+  .tr-page button {padding:8px 11px;gap:5px}
+  .tr-feature .tr-destination {max-width:100%}
+  .tr-route span {margin-left:0}
+  .tr-feature h2,.tr-clock {font-size:32px}
+  .tr-feature .tr-destination {font-size:23px}
+  .tr-top {gap:10px}
+  .tr-timeline time {font-size:15px;padding:7px 8px}
+  .tr-picker input {max-width:130px}
+  .tr-tools {gap:12px}
+  .tr-links {gap:7px}
+}

@@ -1,3 +1,4 @@
+import { zagrebDate } from '@/lib/radar/calendar';
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
@@ -12,6 +13,7 @@ import { Switch } from '@/components/ui/switch';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Shield, Plus, Pencil, LogOut, ArrowLeft, Trash2, Save } from 'lucide-react';
+import { GuideInbox } from '@/components/community/GuideInbox';
 import { PendingChangesTab } from '@/components/admin/PendingChangesTab';
 import { ApprovedPlacesTab } from '@/components/admin/ApprovedPlacesTab';
 import { CityAlertsTab } from '@/components/admin/CityAlertsTab';
@@ -52,7 +54,7 @@ type TransportSchedule = {
   enabled: boolean;
 };
 
-const today = () => new Date().toISOString().split('T')[0];
+const today = () => zagrebDate();
 
 const AdminPanel = () => {
   const { user, loading, isAdmin, adminChecked, signOut } = useAuth();
@@ -76,7 +78,7 @@ const AdminPanel = () => {
       toast({ title: 'Access denied', description: 'You are not an admin.', variant: 'destructive' });
       navigate('/', { replace: true });
     }
-  }, [loading, adminChecked, user?.id, isAdmin, navigate, toast]);
+  }, [loading, adminChecked, user, isAdmin, navigate, toast]);
 
   useEffect(() => {
     if (isAdmin) {
@@ -191,6 +193,7 @@ const AdminPanel = () => {
             <TabsTrigger value="hours" className="flex-1 text-xs">Radna vremena</TabsTrigger>
             <TabsTrigger value="sundays" className="flex-1 text-xs">Nedjelje</TabsTrigger>
             <TabsTrigger value="outages" className="flex-1 text-xs">Prekidi</TabsTrigger>
+            <TabsTrigger value="tips" className="flex-1 text-xs">Dojave</TabsTrigger>
             <TabsTrigger value="corrections" className="flex-1 text-xs">Ispravci</TabsTrigger>
             <TabsTrigger value="events" className="flex-1 text-xs">Događanja</TabsTrigger>
             <TabsTrigger value="objects" className="flex-1 text-xs">Objekti</TabsTrigger>
@@ -198,6 +201,7 @@ const AdminPanel = () => {
           </TabsList>
 
           {/* DUTY SERVICES */}
+          <TabsContent value="tips"><GuideInbox /></TabsContent>
           <TabsContent value="duty">
             <div className="flex justify-between items-center mb-3">
               <p className="text-sm text-muted-foreground">{dutyServices.length} entries</p>

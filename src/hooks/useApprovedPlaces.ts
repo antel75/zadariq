@@ -1,3 +1,4 @@
+import { locateBusiness } from '@/lib/locations/navigation';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Business } from '@/data/types';
@@ -8,7 +9,7 @@ export function useApprovedPlaces() {
     queryFn: async () => {
       const { data } = await supabase
         .from('pending_places')
-        .select('*')
+        .select('id,proposed_name,proposed_address,category,phone,website,reviewed_at,created_at,lat,lng')
         .eq('status', 'approved');
 
       if (!data) return [];
@@ -16,7 +17,7 @@ export function useApprovedPlaces() {
       return data.map((p): Business => {
         const cat = (p.category as Business['category']) || 'cafes';
         // A reviewed address does not verify its business hours.
-        return {
+        return locateBusiness({
           id: `ap_${p.id}`,
           name: p.proposed_name,
           category: cat,
@@ -32,7 +33,7 @@ export function useApprovedPlaces() {
           trustScore: 45,
           lat: p.lat ?? undefined,
           lng: p.lng ?? undefined,
-        };
+        });
       });
     },
     staleTime: 5 * 60 * 1000,

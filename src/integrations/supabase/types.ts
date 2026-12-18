@@ -564,6 +564,21 @@ export type Database = {
         }
         Relationships: []
       }
+      guide_tips: {
+        Row: {
+          id: string
+          topic: string
+          subject: string
+          message: string
+          source_url: string | null
+          state: string
+          created_at: string
+          ticket: string
+        }
+        Insert: never
+        Update: { state: "novo" | "pregledano" | "arhiva" }
+        Relationships: []
+      }
       health_places: {
         Row: {
           address: string | null
@@ -1753,6 +1768,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      send_guide_tip: {
+        Args: { p_ticket: string; p_topic: string; p_subject: string; p_message: string; p_url?: string | null }
+        Returns: boolean
+      }
       check_cafe_smoking_cooldown: {
         Args: { p_business_id: string; p_fingerprint: string }
         Returns: Json

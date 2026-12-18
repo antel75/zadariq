@@ -1,0 +1,1092 @@
+{
+  "bauhaus-ulica-akcije-maslenica-6": {
+    "name": "Bauhaus",
+    "address": "Ulica Akcije Maslenica 6, Zadar",
+    "businessId": "ap_2e970298-0356-4213-8411-fe53a921c5c4",
+    "aliases": [
+      "ap_507c35ba-60e3-4c2a-be43-b0c5fdfa02a9",
+      "ap_ac918e82-4076-4b65-9f5b-00a834f9972c",
+      "ap_3dc3e044-7ea2-467b-b6a5-4310c5584980",
+      "ap_18c9dd5d-2b9d-43d7-a4c8-79e94bcff1af"
+    ],
+    "lat": 44.113586,
+    "lng": 15.270012,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "bipa-bleiburskih-zrtava-17": {
+    "name": "Bipa",
+    "address": "Bleiburških žrtava 17, Zadar",
+    "businessId": "ap_f66d4965-5934-4f64-ae93-ce0e0a462b30",
+    "aliases": [],
+    "lat": 44.1161434,
+    "lng": 15.255407,
+    "locationUrl": "https://bipa.hr/poslovnice/",
+    "locationEvidence": "official"
+  },
+  "bipa-siroka-ulica-3": {
+    "name": "Bipa",
+    "address": "Široka ulica 3, Zadar",
+    "businessId": "ap_73d93880-5328-4e93-a112-4da660859c3f",
+    "aliases": [],
+    "lat": 44.1142866,
+    "lng": 15.2270861,
+    "locationUrl": "https://bipa.hr/poslovnice/",
+    "locationEvidence": "official"
+  },
+  "bipa-ulica-bana-josipa-jelacica-20": {
+    "name": "Bipa",
+    "address": "Ulica bana Josipa Jelačića 20, Zadar",
+    "businessId": "ap_1f502919-9ce5-4f75-8509-90850a2272cc",
+    "aliases": [],
+    "lat": 44.1169637,
+    "lng": 15.2388069,
+    "locationUrl": "https://bipa.hr/poslovnice/",
+    "locationEvidence": "official"
+  },
+  "bipa-ulica-benka-benkovica-17": {
+    "name": "Bipa",
+    "address": "Ulica Benka Benkovića 17, Zadar",
+    "businessId": "ap_8f03a308-6e43-40c4-aab2-9b0153de037e",
+    "aliases": [],
+    "lat": 44.1240822,
+    "lng": 15.2373236,
+    "locationUrl": "https://bipa.hr/poslovnice/",
+    "locationEvidence": "official"
+  },
+  "capitol-zadar-ulica-ante-starcevica-5a": {
+    "name": "Capitol Zadar",
+    "address": "Ulica Ante Starčevića 5a, Zadar",
+    "businessId": "zd_capitol-zadar-ulica-ante-starcevica-5a",
+    "aliases": [],
+    "lat": 44.10737,
+    "lng": 15.240382,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "city-park": {
+    "name": "City Park Zadar",
+    "address": "Ulica 4. gardijske brigade 1, Zadar",
+    "businessId": "zd_city-park",
+    "aliases": [],
+    "lat": 44.11292,
+    "lng": 15.255485,
+    "locationUrl": "https://www.cityparkzadar.hr/hr/radne-nedjelje",
+    "locationEvidence": "matched"
+  },
+  "decathlon-ulica-bleiburskih-zrtava-17": {
+    "name": "Decathlon",
+    "address": "Ulica Bleiburških žrtava 17, Zadar",
+    "businessId": "ap_351455cb-7554-49e4-b921-db92851efbe5",
+    "aliases": [],
+    "lat": 44.115894,
+    "lng": 15.25589,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "dm-andrije-hebranga-2": {
+    "name": "dm",
+    "address": "Andrije Hebranga 2, Zadar",
+    "businessId": "ap_1bb33968-8674-4c6d-8b49-e9b9fc1cf52e",
+    "aliases": [
+      "ap_7460b009-2da4-4c36-b128-e0e4668e8113"
+    ],
+    "lat": 44.11814,
+    "lng": 15.24102,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "dm-bleiburskih-zrtava-18": {
+    "name": "dm",
+    "address": "Bleiburških žrtava 18, Zadar",
+    "businessId": "ap_c5d03738-e3cc-429e-b737-af1275fcc4a4",
+    "aliases": [
+      "ap_213d289e-3769-4176-9778-1acfbeab1e35"
+    ],
+    "lat": 44.11547,
+    "lng": 15.25259,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "dm-siroka-ulica-14": {
+    "name": "dm",
+    "address": "Široka ulica 14, Zadar",
+    "businessId": "ap_80c534a4-6650-4a94-bf3f-9d2821934936",
+    "aliases": [
+      "ap_f804d324-851a-464b-97f0-ff2eb5d2560a"
+    ],
+    "lat": 44.1158,
+    "lng": 15.22539,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "dm-ulica-akcije-maslenica-1": {
+    "name": "dm",
+    "address": "Ulica Akcije Maslenica 1, Zadar",
+    "businessId": "ap_c302978b-cd33-46fe-ab8b-9208415e37fc",
+    "aliases": [
+      "ap_cadf7262-56a2-4bdd-a41b-0a8cd8727fd2"
+    ],
+    "lat": 44.11645871,
+    "lng": 15.27152922,
+    "locationUrl": "https://www.supernova-zadar.hr/radno-vrijeme/",
+    "locationEvidence": "centre"
+  },
+  "elipso-ulica-akcije-maslenica-1": {
+    "name": "Elipso",
+    "address": "Ulica Akcije Maslenica 1, Zadar",
+    "businessId": "ap_d6c828fb-4fef-481d-b46a-287c26fb9216",
+    "aliases": [],
+    "lat": 44.11645871,
+    "lng": 15.27152922,
+    "locationUrl": "https://www.supernova-zadar.hr/radno-vrijeme/",
+    "locationEvidence": "centre"
+  },
+  "emmezeta": {
+    "name": "Emmezeta",
+    "address": "Ulica 84. gardijske bojne HV Termiti 20, Zadar",
+    "businessId": "ap_a832abbc-5cf6-4b19-bd39-f2bfd8f5de33",
+    "aliases": [],
+    "lat": 44.0981415,
+    "lng": 15.2701593,
+    "locationUrl": "https://www.emmezeta.hr/cms/page/view/page_id/8",
+    "locationEvidence": "official"
+  },
+  "eurospin-ulica-4-gardijske-brigade-1": {
+    "name": "Eurospin",
+    "address": "Ulica 4. gardijske brigade 1, Zadar",
+    "businessId": "ap_b5a7aa04-2129-47be-9daf-feb32f0e3beb",
+    "aliases": [],
+    "lat": 44.113373,
+    "lng": 15.255321,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "eurospin-ulica-matije-gupca-59": {
+    "name": "Eurospin",
+    "address": "Ulica Matije Gupca 59, Zadar",
+    "businessId": "ap_b11ca89e-0f0a-4c18-9201-e39e28a6e3eb",
+    "aliases": [],
+    "lat": 44.139827,
+    "lng": 15.227578,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "hervis-ulica-akcije-maslenica-1": {
+    "name": "Hervis",
+    "address": "Ulica Akcije Maslenica 1, Zadar",
+    "businessId": "ap_2446ff79-5eb8-4783-916c-3e8076a206e0",
+    "aliases": [],
+    "lat": 44.11645871,
+    "lng": 15.27152922,
+    "locationUrl": "https://www.supernova-zadar.hr/radno-vrijeme/",
+    "locationEvidence": "centre"
+  },
+  "hey-park": {
+    "name": "Hey Park Zadar",
+    "address": "Ulica Matije Gupca 59, Zadar",
+    "businessId": "ap_87e11d8c-2009-4030-924e-1bdab211ab81",
+    "aliases": [
+      "ap_da83c913-238b-4e4f-a5f7-78646429dd25"
+    ],
+    "lat": 44.140153,
+    "lng": 15.227204,
+    "locationUrl": "https://heyparks.hr/lokacije/zadar/",
+    "locationEvidence": "matched"
+  },
+  "interspar-ante-starcevica-5a": {
+    "name": "INTERSPAR",
+    "address": "Ante Starčevića 5a, Zadar",
+    "businessId": "ap_aa87df2e-5f0a-4576-a682-81fcb41bfc05",
+    "aliases": [
+      "ap_fde6393f-0574-489a-8357-550f4b2fb94b"
+    ],
+    "lat": 44.107436,
+    "lng": 15.240645,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "interspar-bleiburskih-zrtava-18": {
+    "name": "INTERSPAR",
+    "address": "Bleiburških žrtava 18, Zadar",
+    "businessId": "ap_dcedb69e-fc15-4ba1-8889-b9ae7c2da523",
+    "aliases": [
+      "ap_2895f339-3d91-42d5-a1dd-7ce97c172ba6"
+    ],
+    "lat": 44.115341,
+    "lng": 15.253028,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "jysk-ulica-matije-gupca-59": {
+    "name": "JYSK",
+    "address": "Ulica Matije Gupca 59, Zadar",
+    "businessId": "zd_jysk-ulica-matije-gupca-59",
+    "aliases": [],
+    "lat": 44.1397194,
+    "lng": 15.2275568,
+    "locationUrl": "https://jysk.hr/trgovine/zadar/ulica-matije-gupca",
+    "locationEvidence": "official"
+  },
+  "kaufland-andrije-hebranga-2": {
+    "name": "Kaufland",
+    "address": "Andrije Hebranga 2, Zadar",
+    "businessId": "ap_63404fe8-be93-458d-a040-ae35a987f268",
+    "aliases": [
+      "ap_3c86c53a-b49d-481c-b7c2-f1b8ea211fd8"
+    ],
+    "lat": 44.1180689,
+    "lng": 15.2407993,
+    "locationUrl": "https://www.kaufland.hr/usluge/poslovnica/zadar-2030.html",
+    "locationEvidence": "official"
+  },
+  "kaufland-ulica-4-gardijske-brigade-69": {
+    "name": "Kaufland",
+    "address": "Ulica 4. gardijske brigade 69, Zadar",
+    "businessId": "ap_a332e56f-85bb-42af-a8dd-5857b1bc3f01",
+    "aliases": [],
+    "lat": 44.1050064,
+    "lng": 15.2640331,
+    "locationUrl": "https://www.kaufland.hr/usluge/poslovnica/zadar-sinjoretovo-6130.html",
+    "locationEvidence": "official"
+  },
+  "konzum-a-g-matosa-22": {
+    "name": "Konzum",
+    "address": "A.G. Matoša 22, Zadar",
+    "businessId": "ap_0c4efd6b-57d0-44c8-aa45-3b75b6d6f404",
+    "aliases": [],
+    "lat": 44.133541,
+    "lng": 15.214058,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "konzum-ante-starcevica-3": {
+    "name": "Konzum",
+    "address": "Ante Starčevića 3, Zadar",
+    "businessId": "ap_52ba325a-6f54-4243-af38-7254293e885a",
+    "aliases": [
+      "ap_310ee9c5-f172-48cb-a585-ea5017566c0a"
+    ],
+    "lat": 44.106,
+    "lng": 15.24184,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "konzum-dalmatinskog-sabora-8": {
+    "name": "Konzum",
+    "address": "Dalmatinskog Sabora 8, Zadar",
+    "businessId": "ap_864a0cce-68ad-4b3c-bae8-5b931cb6b225",
+    "aliases": [
+      "ap_78cbcfbb-b0d3-43cf-b492-08994f0755a4"
+    ],
+    "lat": 44.11574,
+    "lng": 15.22752,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "konzum-frane-petrica-10": {
+    "name": "Konzum",
+    "address": "Frane Petrića 10, Zadar",
+    "businessId": "sh40",
+    "aliases": [
+      "ap_8d345216-28bc-4d9a-83db-fc232bd11c1e",
+      "ap_d3a5a336-31d2-474c-8d8c-5c85d0f9f421"
+    ],
+    "lat": 44.12583,
+    "lng": 15.236897,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "konzum-josipa-strossmayera-6": {
+    "name": "Konzum",
+    "address": "Josipa Strossmayera 6, Zadar",
+    "businessId": "ap_2a9c9f8c-749e-46d4-aa55-cfbe43ecb1fc",
+    "aliases": [],
+    "lat": 44.11687,
+    "lng": 15.232444,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "konzum-polacisce-2": {
+    "name": "Konzum",
+    "address": "Polačišće 2, Zadar",
+    "businessId": "zd_konzum-polacisce-2",
+    "aliases": [],
+    "lat": 44.109714,
+    "lng": 15.23815,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "konzum-put-pudarice-34": {
+    "name": "Konzum",
+    "address": "Put Pudarice 34, Zadar",
+    "businessId": "ap_971afb02-d256-4b78-bb2b-c3417a52d341",
+    "aliases": [],
+    "lat": 44.120864,
+    "lng": 15.256086,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "konzum-ulica-bleiburskih-zrtava-17": {
+    "name": "Konzum",
+    "address": "Ulica Bleiburških žrtava 17, Zadar",
+    "businessId": "zd_konzum-ulica-bleiburskih-zrtava-17",
+    "aliases": [],
+    "lat": 44.115363,
+    "lng": 15.254502,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "konzum-uvala-bregdetti-23": {
+    "name": "Konzum",
+    "address": "Uvala Bregdetti 23, Zadar",
+    "businessId": "ap_17b8e163-31e6-4250-9564-ae713fd13edd",
+    "aliases": [
+      "ap_72457592-1b54-46a2-b3af-db9f5cd2448e"
+    ],
+    "lat": 44.101043,
+    "lng": 15.247467,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "lidl-benka-benkovica-17": {
+    "name": "Lidl",
+    "address": "Benka Benkovića 17, Zadar",
+    "businessId": "ap_4d159725-5b26-4035-bb82-1d5f98d88395",
+    "aliases": [
+      "ap_27bfabf7-b1e6-4bf5-8ed6-829482bb649c"
+    ],
+    "lat": 44.1237,
+    "lng": 15.23687,
+    "locationUrl": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/benka-benkovica-17/",
+    "locationEvidence": "official"
+  },
+  "lidl-benkovacka-cesta-2": {
+    "name": "Lidl",
+    "address": "Benkovačka cesta 2, Zadar",
+    "businessId": "ap_68b7229a-9178-4553-a55f-6a17d1d2caea",
+    "aliases": [
+      "ap_ffffcc76-9568-478a-81a5-c870a4cfd5b7",
+      "ap_08535ca9-e50a-4f19-98b5-6aa8ea276df3"
+    ],
+    "lat": 44.10429,
+    "lng": 15.26472,
+    "locationUrl": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/benkovacka-cesta-2/",
+    "locationEvidence": "official"
+  },
+  "lidl-put-murvice-18": {
+    "name": "Lidl",
+    "address": "Put Murvice 18, Zadar",
+    "businessId": "ap_ba572331-ad31-4eb2-bfde-669f4346cea1",
+    "aliases": [],
+    "lat": 44.11029,
+    "lng": 15.24458,
+    "locationUrl": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/put-murvice-18/",
+    "locationEvidence": "official"
+  },
+  "merkury-ulica-159-brigade-1": {
+    "name": "Merkury",
+    "address": "Ulica 159. brigade 1, Zadar",
+    "businessId": "zd_merkury-ulica-159-brigade-1",
+    "aliases": [],
+    "lat": 44.099339,
+    "lng": 15.266356,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "directory"
+  },
+  "muller-galleria": {
+    "name": "Müller",
+    "address": "Polačišće 4, Zadar",
+    "businessId": "zd_muller-galleria",
+    "aliases": [],
+    "lat": 44.110277,
+    "lng": 15.237748,
+    "locationUrl": "https://citygalleria.hr/trgovine/muller/",
+    "locationEvidence": "centre"
+  },
+  "pevex-ul-159-brigade-hv-6": {
+    "name": "PEVEX",
+    "address": "Ul. 159. brigade HV 6, Zadar",
+    "businessId": "ap_85c8f937-e88c-4ddb-a3c0-2a59b3c57b56",
+    "aliases": [
+      "ap_27c1ebf4-5bb1-402e-9481-d3d9ca521def",
+      "ap_cb6bfea4-848f-4656-a732-c79a820f2982"
+    ],
+    "lat": 44.100484,
+    "lng": 15.263641,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "pivac-gazenica": {
+    "name": "Pivac",
+    "address": "Benkovačka cesta 4, Zadar",
+    "businessId": "zd_pivac-gazenica",
+    "aliases": [],
+    "lat": 44.1039627,
+    "lng": 15.2665886,
+    "locationUrl": "https://pivac.hr/hr/prodajna-mjesta",
+    "locationEvidence": "official"
+  },
+  "pivac-murvicka": {
+    "name": "Pivac",
+    "address": "Put Murvice bb, Zadar",
+    "businessId": "zd_pivac-murvicka",
+    "aliases": [],
+    "lat": 44.1131564,
+    "lng": 15.2500533,
+    "locationUrl": "https://pivac.hr/hr/prodajna-mjesta",
+    "locationEvidence": "official"
+  },
+  "plodine-biogradska-cesta-68": {
+    "name": "Plodine",
+    "address": "Biogradska cesta 68, Zadar",
+    "businessId": "sh43",
+    "aliases": [
+      "ap_ea924e99-2cf3-46fc-9eb6-9f22fc6fe60e"
+    ],
+    "lat": 44.10171,
+    "lng": 15.25668,
+    "locationUrl": "https://www.plodine.hr/supermarketi?q=zadar",
+    "locationEvidence": "official"
+  },
+  "plodine-put-cerodola-1": {
+    "name": "Plodine",
+    "address": "Put Cerodola 1, Zadar",
+    "businessId": "ap_df1e4f53-0e03-44b7-a84a-21263d320a0f",
+    "aliases": [
+      "ap_e0de7284-7f45-45ca-8795-5edb32e73743"
+    ],
+    "lat": 44.14142,
+    "lng": 15.22927,
+    "locationUrl": "https://www.plodine.hr/supermarketi?q=zadar",
+    "locationEvidence": "official"
+  },
+  "plodine-zagrebacka-ulica-2": {
+    "name": "Plodine",
+    "address": "Zagrebačka ulica 2, Zadar",
+    "businessId": "ap_6b8f5ccf-f152-474f-a86c-7f24cf0e5a10",
+    "aliases": [
+      "ap_128b4a04-3bcb-40d9-a3bc-c2c822385a07",
+      "ap_95b2da07-c713-4b26-900d-089fdcb70ca4"
+    ],
+    "lat": 44.11451,
+    "lng": 15.2564,
+    "locationUrl": "https://www.plodine.hr/supermarketi?q=zadar",
+    "locationEvidence": "official"
+  },
+  "ribola-put-petrica-51c": {
+    "name": "Ribola",
+    "address": "Put Petrića 51C, Zadar",
+    "businessId": "sh10",
+    "aliases": [
+      "ap_d2299b1b-c45d-4a3e-8736-7c08fac9779c"
+    ],
+    "lat": 44.129737,
+    "lng": 15.231083,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "directory"
+  },
+  "ribola-put-pudarice-11": {
+    "name": "Ribola",
+    "address": "Put Pudarice 11, Zadar",
+    "businessId": "zd_ribola-put-pudarice-11",
+    "aliases": [],
+    "lat": 44.121739,
+    "lng": 15.253519,
+    "locationUrl": "https://www.auto-karta-hrvatske.com/zadar/put-pudarice/11/",
+    "locationEvidence": "matched"
+  },
+  "ribola-put-simunova-2": {
+    "name": "Ribola",
+    "address": "Put Šimunova 2, Zadar",
+    "businessId": "ap_690a6b7c-7f11-4ff1-bfe6-c514061cb7f2",
+    "aliases": [
+      "ap_5c6f9cb8-4798-4168-a076-e320b713571d",
+      "ap_101a4640-7e01-4f2a-89c1-7dca1f908a73"
+    ],
+    "lat": 44.11708,
+    "lng": 15.23721,
+    "locationUrl": "https://mapcarta.com/N11573012336",
+    "locationEvidence": "matched"
+  },
+  "ribola-ulica-andrije-hebranga-10a": {
+    "name": "Ribola",
+    "address": "Ulica Andrije Hebranga 10a, Zadar",
+    "businessId": "sh42",
+    "aliases": [
+      "ap_a4c36c5d-39db-4ad0-888b-4b8698a034e0"
+    ],
+    "lat": 44.119655,
+    "lng": 15.238895,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "directory"
+  },
+  "ribola-ulica-ivana-lucica-18": {
+    "name": "Ribola",
+    "address": "Ulica Ivana Lucića 18, Zadar",
+    "businessId": "ap_9e401c56-b860-4f45-b2be-7c775beef5e2",
+    "aliases": [
+      "ap_8e30e999-2a45-4b6d-a762-36bf424a6cfd",
+      "ap_7e6b71f4-459e-47fe-8adb-f0a799de1888"
+    ],
+    "lat": 44.108663,
+    "lng": 15.252582,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "directory"
+  },
+  "ribola-ulica-krste-odaka-5a": {
+    "name": "Ribola",
+    "address": "Ulica Krste Odaka 5a, Zadar",
+    "businessId": "sh44",
+    "aliases": [
+      "ap_18619f1e-8b98-4f56-9517-6fbc6e70050e",
+      "ap_1b994188-95f2-4b32-9be2-48a02b896cdc"
+    ],
+    "lat": null,
+    "lng": null,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "address"
+  },
+  "ribola-ulica-matije-gupca-22a": {
+    "name": "Ribola",
+    "address": "Ulica Matije Gupca 22A, Zadar",
+    "businessId": "ap_8fc59852-a04c-4b7c-829e-ccc39a6b9018",
+    "aliases": [],
+    "lat": 44.136541,
+    "lng": 15.221571,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "directory"
+  },
+  "ribola-ulica-miroslava-krleze-1a": {
+    "name": "Ribola",
+    "address": "Ulica Miroslava Krleže 1A, Zadar",
+    "businessId": "ap_914b2b5c-92c4-4305-b9b2-1779364978a0",
+    "aliases": [],
+    "lat": 44.12053,
+    "lng": 15.22838,
+    "locationUrl": "https://mapcarta.com/N3949040897",
+    "locationEvidence": "matched"
+  },
+  "ribola-ulica-zrinsko-frankopanska-18": {
+    "name": "Ribola",
+    "address": "Ulica Zrinsko Frankopanska 18, Zadar",
+    "businessId": "sh48",
+    "aliases": [
+      "ap_bcbb05f9-32a7-40a0-a5a3-03655d8763be"
+    ],
+    "lat": 44.108405,
+    "lng": 15.238095,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "directory"
+  },
+  "ribola-vukovarska-ulica-6a": {
+    "name": "Ribola",
+    "address": "Vukovarska ulica 6a, Zadar",
+    "businessId": "sh11",
+    "aliases": [
+      "ap_29036dd3-2d51-4b9a-a27b-5f20fed50cf6"
+    ],
+    "lat": 44.12124,
+    "lng": 15.258124,
+    "locationUrl": "https://ribola.hr/popis-prodajnih-mjesta/",
+    "locationEvidence": "directory"
+  },
+  "spar-galleria": {
+    "name": "SPAR",
+    "address": "Polačišće 4, Zadar",
+    "businessId": "sh47",
+    "aliases": [
+      "ap_f29a3b25-aab7-4567-9498-a7e681ac7e59",
+      "ap_d92593d8-eaea-40d1-9c42-b38ad021703c",
+      "ap_7df11bfc-d1fb-42bc-91a9-d062cf83a0d5"
+    ],
+    "lat": 44.110277,
+    "lng": 15.237748,
+    "locationUrl": "https://citygalleria.hr/trgovine/spar/",
+    "locationEvidence": "centre"
+  },
+  "spar-ulica-akcije-maslenica-1": {
+    "name": "SPAR",
+    "address": "Ulica Akcije Maslenica 1, Zadar",
+    "businessId": "ap_8132a515-5604-4657-b4bd-453d96352c47",
+    "aliases": [
+      "ap_60784c71-f0f3-40cb-90f0-270b6d64917e"
+    ],
+    "lat": 44.117107,
+    "lng": 15.269299,
+    "locationUrl": "https://nedjelja.hr/zadar",
+    "locationEvidence": "matched"
+  },
+  "sport-vision-ulica-akcije-maslenica-1": {
+    "name": "Sport Vision",
+    "address": "Ulica Akcije Maslenica 1, Zadar",
+    "businessId": "ap_612ccadc-edf7-4d2f-b6af-a9f52a6447bf",
+    "aliases": [],
+    "lat": 44.11645871,
+    "lng": 15.27152922,
+    "locationUrl": "https://www.supernova-zadar.hr/radno-vrijeme/",
+    "locationEvidence": "centre"
+  },
+  "sport-vision-ulica-matije-gupca-59": {
+    "name": "Sport Vision",
+    "address": "Ulica Matije Gupca 59, Zadar",
+    "businessId": "zd_sport-vision-ulica-matije-gupca-59",
+    "aliases": [],
+    "lat": 44.140153,
+    "lng": 15.227204,
+    "locationUrl": "https://heyparks.hr/lokacije/zadar/",
+    "locationEvidence": "centre"
+  },
+  "studenac-benkovacka-cesta-23": {
+    "name": "Studenac",
+    "address": "Benkovačka cesta 23, Zadar",
+    "businessId": "ap_9611bc77-675c-4c84-a49d-9632da5bf4b7",
+    "aliases": [],
+    "lat": 44.10432,
+    "lng": 15.268845,
+    "locationUrl": "https://www.studenac.hr/trgovine/561/t461-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ivana-zadranina-1-a": {
+    "name": "Studenac",
+    "address": "Ivana Zadranina 1/A, Zadar",
+    "businessId": "ap_22f57f03-31e7-4118-980f-73ab13a13559",
+    "aliases": [
+      "ap_e4ed3842-874b-4eba-a236-813ca1973f04",
+      "ap_5d58c186-018c-4bdc-b614-899218cca1de",
+      "ap_259a43f8-fc75-4b7e-8109-34788efd6723"
+    ],
+    "lat": 44.108214,
+    "lng": 15.24443,
+    "locationUrl": "https://www.studenac.hr/trgovine/238/t204-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-knezova-subica-bribirskih-3": {
+    "name": "Studenac",
+    "address": "Knezova Šubića Bribirskih 3, Zadar",
+    "businessId": "ap_c8e8a570-31f5-47a4-a397-c11e29eb2b43",
+    "aliases": [
+      "ap_fe0813d1-0390-4b61-ada7-dd46f2df87e5"
+    ],
+    "lat": 44.115396,
+    "lng": 15.226313,
+    "locationUrl": "https://www.studenac.hr/trgovine/1238/t979-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-mate-balote-54": {
+    "name": "Studenac",
+    "address": "Mate Balote 54, Zadar",
+    "businessId": "ap_00661c09-f140-445b-a497-de3ad6fc4df1",
+    "aliases": [],
+    "lat": 44.134155,
+    "lng": 15.221519,
+    "locationUrl": "https://www.studenac.hr/trgovine/1441/t1604-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-obala-kneza-branimira-14": {
+    "name": "Studenac",
+    "address": "Obala kneza Branimira 14, Zadar",
+    "businessId": "ap_5dea1dcd-9b56-444b-babd-a4958bf76d83",
+    "aliases": [
+      "ap_6c904710-84b8-4dc9-8211-f3a8136b38ca",
+      "ap_500f2458-0f04-4c1f-813a-6cc7ffc213e0",
+      "ap_c577ef35-578e-4bd2-9d7c-b88494b20c87"
+    ],
+    "lat": 44.117013,
+    "lng": 15.230151,
+    "locationUrl": "https://www.studenac.hr/trgovine/658/t639-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-put-murvice-49": {
+    "name": "Studenac",
+    "address": "Put Murvice 49, Zadar",
+    "businessId": "ap_d31ceba5-0775-45e3-a516-7238a7522f30",
+    "aliases": [
+      "ap_aab824a0-3c7a-4ee3-a54f-1d245e31ec70",
+      "ap_b4d7cc8e-c31e-409f-91da-7d2d3fbca71c",
+      "ap_ad8d4435-168a-4dbd-8f0c-713bfbfb2872",
+      "ap_4eac7f8d-3358-4510-a4d0-d6229bc224c6",
+      "ap_85db9c74-d0db-49d0-a591-8df3638055f8"
+    ],
+    "lat": 44.111374,
+    "lng": 15.246517,
+    "locationUrl": "https://www.studenac.hr/trgovine/537/t455-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-put-petrica-32": {
+    "name": "Studenac",
+    "address": "Put Petrića 32, Zadar",
+    "businessId": "ap_29a12956-7a16-4d98-9980-2f540abe62e5",
+    "aliases": [
+      "ap_994df81d-5061-4fc8-b71a-41f964115474",
+      "ap_8e7d2d98-e4ef-4821-bf44-4587337510a5"
+    ],
+    "lat": 44.128892,
+    "lng": 15.23055,
+    "locationUrl": "https://www.studenac.hr/trgovine/1620/t1410-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-put-stanova-63": {
+    "name": "Studenac",
+    "address": "Put Stanova 63, Zadar",
+    "businessId": "ap_b0fc2ad3-95a5-473a-a83b-c4be5607f56e",
+    "aliases": [
+      "ap_381cdf11-97aa-4740-aa61-d68630d00c05",
+      "ap_c3e99d10-eb2d-4839-b7c3-7171994700cf",
+      "ap_dd5f1bec-9e10-473c-8368-28e1bfcb4240"
+    ],
+    "lat": 44.11788,
+    "lng": 15.248981,
+    "locationUrl": "https://www.studenac.hr/trgovine/662/t659-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-put-vrela-2": {
+    "name": "Studenac",
+    "address": "Put Vrela 2, Zadar",
+    "businessId": "sh31",
+    "aliases": [],
+    "lat": 44.139114,
+    "lng": 15.241749,
+    "locationUrl": "https://www.studenac.hr/trgovine/593/t692-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-sibenska-ulica-9c": {
+    "name": "Studenac",
+    "address": "Šibenska ulica 9C, Zadar",
+    "businessId": "sh35",
+    "aliases": [
+      "ap_24ec9bca-6952-4448-96d3-d8b4d7f94945",
+      "ap_ac81c486-1bb8-44c0-8c99-3ccb0cdfe516"
+    ],
+    "lat": 44.119937,
+    "lng": 15.255199,
+    "locationUrl": "https://www.studenac.hr/trgovine/1426/t1515-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ul-bana-josipa-jelacica-12a": {
+    "name": "Studenac",
+    "address": "Ul. bana Josipa Jelačića 12A, Zadar",
+    "businessId": "sh41",
+    "aliases": [],
+    "lat": 44.117021,
+    "lng": 15.238178,
+    "locationUrl": "https://www.studenac.hr/trgovine/659/t638-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ul-mihovila-pavlinovica-49": {
+    "name": "Studenac",
+    "address": "Ul. Mihovila Pavlinovića 49, Zadar",
+    "businessId": "ap_87203d19-eda4-4ec5-8daf-0d0fc742abae",
+    "aliases": [],
+    "lat": 44.113651,
+    "lng": 15.225086,
+    "locationUrl": "https://www.studenac.hr/trgovine/597/t685-zadar",
+    "locationEvidence": "matched"
+  },
+  "studenac-ul-nadbiskupa-mate-karamana-4": {
+    "name": "Studenac",
+    "address": "Ul. Nadbiskupa Mate Karamana 4, Zadar",
+    "businessId": "ap_3d1ce7f5-eca3-4a63-84d3-705e3e4f8cf7",
+    "aliases": [
+      "ap_384e56ae-a87e-4565-88a2-fdcbb0125ef4"
+    ],
+    "lat": 44.117075,
+    "lng": 15.224907,
+    "locationUrl": "https://www.studenac.hr/trgovine/44/t402-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ul-roberta-f-mihanovica-62": {
+    "name": "Studenac",
+    "address": "Ul. Roberta F. Mihanovića 62, Zadar",
+    "businessId": "ap_f5863122-4818-400c-b7b5-cacd8db9ab8d",
+    "aliases": [],
+    "lat": 44.140508,
+    "lng": 15.218837,
+    "locationUrl": "https://www.studenac.hr/trgovine/676/t733-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-ante-starcevica-15": {
+    "name": "Studenac",
+    "address": "Ulica Ante Starčevića 15, Zadar",
+    "businessId": "sh34",
+    "aliases": [],
+    "lat": 44.109863,
+    "lng": 15.24618,
+    "locationUrl": "https://www.studenac.hr/trgovine/646/t637-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-antuna-barca-58": {
+    "name": "Studenac",
+    "address": "Ulica Antuna Barca 58, Zadar",
+    "businessId": "sh30",
+    "aliases": [],
+    "lat": 44.110884,
+    "lng": 15.250816,
+    "locationUrl": "https://www.studenac.hr/trgovine/589/t653-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-antuna-dobronica-1": {
+    "name": "Studenac",
+    "address": "Ulica Antuna Dobronića 1, Zadar",
+    "businessId": "sh32",
+    "aliases": [
+      "ap_86fb788b-6ed1-4f0b-aa34-3cd5bcdad3f8"
+    ],
+    "lat": 44.115615,
+    "lng": 15.260537,
+    "locationUrl": "https://www.studenac.hr/trgovine/610/t706-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-dalmatinskog-sabora-2": {
+    "name": "Studenac",
+    "address": "Ulica Dalmatinskog Sabora 2, Zadar",
+    "businessId": "zd_studenac-ulica-dalmatinskog-sabora-2",
+    "aliases": [],
+    "lat": 44.114955,
+    "lng": 15.226321,
+    "locationUrl": "https://www.studenac.hr/trgovine/552/t454-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-franje-fanceva-13": {
+    "name": "Studenac",
+    "address": "Ulica Franje Fanceva 13, Zadar",
+    "businessId": "ap_d2864caf-2337-462c-91f5-3c45fe67efae",
+    "aliases": [
+      "ap_6a510436-e114-4e8c-bab8-c715e382d61a"
+    ],
+    "lat": 44.143591,
+    "lng": 15.238647,
+    "locationUrl": "https://www.studenac.hr/trgovine/588/t652-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-ivana-skvarcine-18": {
+    "name": "Studenac",
+    "address": "Ulica Ivana Skvarčine 18, Zadar",
+    "businessId": "sh33",
+    "aliases": [
+      "ap_cde20274-7f19-4b9d-acdb-cd188a80c826"
+    ],
+    "lat": 44.105535,
+    "lng": 15.270106,
+    "locationUrl": "https://www.studenac.hr/trgovine/625/t705-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-miroslava-krleze-5a": {
+    "name": "Studenac",
+    "address": "Ulica Miroslava Krleže 5A, Zadar",
+    "businessId": "ap_eb3cbe60-d12d-41e1-920e-c6f7030e8e7c",
+    "aliases": [
+      "ap_27141153-5e40-4d77-9595-d89decddcf7c"
+    ],
+    "lat": 44.122713,
+    "lng": 15.227485,
+    "locationUrl": "https://www.studenac.hr/trgovine/198/t080-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-nikole-tesle-17a": {
+    "name": "Studenac",
+    "address": "Ulica Nikole Tesle 17A, Zadar",
+    "businessId": "ap_2a4f19d1-a073-4cb6-8389-d15a8064f29f",
+    "aliases": [
+      "ap_4376972e-2d53-44cc-a440-3c8c58cee475"
+    ],
+    "lat": 44.12396,
+    "lng": 15.240747,
+    "locationUrl": "https://www.studenac.hr/trgovine/671/t626-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-stjepana-radica-1": {
+    "name": "Studenac",
+    "address": "Ulica Stjepana Radića 1, Zadar",
+    "businessId": "ap_d1f91147-f29b-46a9-9a8e-3f4c0f601d94",
+    "aliases": [
+      "ap_e80c9d9c-aa59-438c-ba4a-6284edc176f7"
+    ],
+    "lat": 44.116514,
+    "lng": 15.2309,
+    "locationUrl": "https://www.studenac.hr/trgovine/412/t442-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-ulica-stjepana-radica-26": {
+    "name": "Studenac",
+    "address": "Ulica Stjepana Radića 26, Zadar",
+    "businessId": "ap_bde58571-dfda-4bb3-acb0-a1538134fe74",
+    "aliases": [],
+    "lat": 44.118731,
+    "lng": 15.235664,
+    "locationUrl": "https://www.studenac.hr/trgovine/661/t642-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-velebitska-ulica-14": {
+    "name": "Studenac",
+    "address": "Velebitska ulica 14, Zadar",
+    "businessId": "sh46",
+    "aliases": [],
+    "lat": 44.117382,
+    "lng": 15.23435,
+    "locationUrl": "https://www.studenac.hr/trgovine/595/t646-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-zadarska-ulica-24": {
+    "name": "Studenac",
+    "address": "Zadarska ulica 24, Zadar",
+    "businessId": "zd_studenac-zadarska-ulica-24",
+    "aliases": [],
+    "lat": 44.143701,
+    "lng": 15.318785,
+    "locationUrl": "https://www.studenac.hr/trgovine/644/t693-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-zlatarska-ulica-4": {
+    "name": "Studenac",
+    "address": "Zlatarska ulica 4, Zadar",
+    "businessId": "ap_44b80ba0-ade0-4aa4-bc65-8e4295c50dcb",
+    "aliases": [],
+    "lat": 44.114822,
+    "lng": 15.227599,
+    "locationUrl": "https://www.studenac.hr/trgovine/660/t640-zadar",
+    "locationEvidence": "directory"
+  },
+  "studenac-zrinsko-frankopanska-4": {
+    "name": "Studenac",
+    "address": "Zrinsko Frankopanska 4, Zadar",
+    "businessId": "ap_69e7900b-1739-4d6f-8663-b57889e7d77d",
+    "aliases": [
+      "ap_d00b03ee-40ab-4447-8f9a-421102894099",
+      "ap_f57b1eb6-078b-4c03-b4cc-cb74f91c9db3",
+      "ap_608ac067-6915-4cd7-a44d-39704d4d7ef1"
+    ],
+    "lat": 44.11015,
+    "lng": 15.235714,
+    "locationUrl": "https://www.studenac.hr/trgovine/1376/t1513-zadar",
+    "locationEvidence": "directory"
+  },
+  "supernova": {
+    "name": "Supernova Zadar",
+    "address": "Ulica Akcije Maslenica 1, Zadar",
+    "businessId": "ap_1e92defb-1b89-48fc-bddb-a014c0226114",
+    "aliases": [],
+    "lat": 44.11645871,
+    "lng": 15.27152922,
+    "locationUrl": "https://www.supernova-zadar.hr/radno-vrijeme/",
+    "locationEvidence": "official"
+  },
+  "tommy-boze-pericica-5": {
+    "name": "Tommy",
+    "address": "Bože Peričića 5, Zadar",
+    "businessId": "sh21",
+    "aliases": [
+      "ap_67791cde-27c2-47e1-9191-2b3750187d29",
+      "ap_cd7fd0b8-edcf-4725-85b0-1c5c931e5f45"
+    ],
+    "lat": 44.107016,
+    "lng": 15.234098,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-kresimirova-obala-1": {
+    "name": "Tommy",
+    "address": "Krešimirova obala 1, Zadar",
+    "businessId": "ap_6106ff33-b0c4-4140-963c-97dcfd81d853",
+    "aliases": [],
+    "lat": 44.137382,
+    "lng": 15.214692,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-kresimirova-obala-47": {
+    "name": "Tommy",
+    "address": "Krešimirova obala 47, Zadar",
+    "businessId": "ap_6bf7ebac-d4fd-4295-8f01-c83953c7898a",
+    "aliases": [],
+    "lat": 44.143409,
+    "lng": 15.211258,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-put-bokanjca-37": {
+    "name": "Tommy",
+    "address": "Put Bokanjca 37, Zadar",
+    "businessId": "ap_34291180-f4cd-4ddd-9ad4-6186addd0636",
+    "aliases": [],
+    "lat": 44.129229,
+    "lng": 15.237155,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-put-dikla-60": {
+    "name": "Tommy",
+    "address": "Put Dikla 60, Zadar",
+    "businessId": "ap_ea129f75-be0d-4bdd-a309-843a456ead30",
+    "aliases": [],
+    "lat": 44.132517,
+    "lng": 15.221066,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-put-nina-89": {
+    "name": "Tommy",
+    "address": "Put Nina 89, Zadar",
+    "businessId": "ap_7f7cc78f-f042-4a6f-a0df-37790fe1919f",
+    "aliases": [
+      "ap_77d00615-a489-415b-a57d-7cff5162a820"
+    ],
+    "lat": 44.132274,
+    "lng": 15.23044,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-put-stanova-46": {
+    "name": "Tommy",
+    "address": "Put Stanova 46, Zadar",
+    "businessId": "sh20",
+    "aliases": [],
+    "lat": 44.11559,
+    "lng": 15.243608,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-skradinska-8": {
+    "name": "Tommy",
+    "address": "Skradinska 8, Zadar",
+    "businessId": "sh23",
+    "aliases": [],
+    "lat": 44.113514,
+    "lng": 15.249813,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-trg-damira-zdrilica-1": {
+    "name": "Tommy",
+    "address": "Trg Damira Zdrilića 1, Zadar",
+    "businessId": "sh22",
+    "aliases": [],
+    "lat": 44.10507,
+    "lng": 15.249925,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-trg-pet-bunara-1": {
+    "name": "Tommy",
+    "address": "Trg pet bunara 1, Zadar",
+    "businessId": "ap_7e9d5dbf-20c1-45e7-8cd2-2ecde85a6152",
+    "aliases": [
+      "ap_75e28325-22c7-4702-9b44-2d9262333e34",
+      "ap_a64a38f8-c26e-443e-8ba3-16b5c40a5289"
+    ],
+    "lat": 44.112224,
+    "lng": 15.228412,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  },
+  "tommy-ulica-marka-marulica-7": {
+    "name": "Tommy",
+    "address": "Ulica Marka Marulića 7, Zadar",
+    "businessId": "ap_102b84b1-49c5-42d6-8850-990a85ec4a7b",
+    "aliases": [],
+    "lat": 44.109758,
+    "lng": 15.233578,
+    "locationUrl": "https://www.tommy.hr/prodavaonice",
+    "locationEvidence": "official"
+  }
+}

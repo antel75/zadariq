@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { submitTip } from '@/components/community/tips';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
@@ -12,10 +12,16 @@ interface ClaimModalProps {
   businessAddress?: string;
   open: boolean;
   onClose: () => void;
+  onSubmitted?: () => void;
 }
 
-export function ClaimModal({ businessId, businessName, businessAddress, open, onClose }: ClaimModalProps) {
-  const { t } = useLanguage();
+export function ClaimModal(props: ClaimModalProps) {
+  const { user, loading } = useAuth();
+  if (!props.open || loading) return null;
+  return <ClaimForm key={props.businessId + ':' + user?.id} {...props} />;
+}
+
+function ClaimForm({ businessId, businessName, businessAddress, open, onClose, onSubmitted }: ClaimModalProps) {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -24,80 +30,44 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
   const [tosAccepted, setTosAccepted] = useState(false);
   const [error, setError] = useState('');
 
+  const [notice, setNotice] = useState('');
   const handleClaim = async () => {
-    if (!tosAccepted) { setError('Morate prihvatiti uvjete korištenja'); return; }
+    if (loading || !user?.email || !confirmed || !tosAccepted) return;
     setLoading(true);
     setError('');
-
     try {
-      // Insert pending claim
-      const codeHash = crypto.randomUUID();
-      const expiresAt = new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString();
-      const { error: claimError } = await supabase
-        .from('ownership_claim_requests')
-        .insert({
-          business_id: businessId,
-          email: user!.email!,
-          status: 'pending',
-          requester_user_id: user!.id,
-          code_hash: codeHash,
-          expires_at: expiresAt,
-        });
-
-      if (claimError && !claimError.message.includes('duplicate')) throw claimError;
-
-      // Notify admin
-      await supabase.functions.invoke('send-email', {
-        body: {
-          to: 'admin@zadariq.city',
-          subject: `[ZadarIQ] Zahtjev za preuzimanje profila — ${businessName}`,
-          html: `
-            <div style="font-family:sans-serif;padding:24px;background:#0f0f1a;color:#fff">
-              <h2 style="color:#fff">⚠️ Novi zahtjev za preuzimanje profila</h2>
-              <table style="width:100%;border-collapse:collapse;margin-top:16px">
-                <tr><td style="color:#888;padding:6px 0">Objekt:</td><td style="color:#fff;font-weight:bold">${businessName}</td></tr>
-                <tr><td style="color:#888;padding:6px 0">Adresa:</td><td style="color:#fff">${businessAddress || '—'}</td></tr>
-                <tr><td style="color:#888;padding:6px 0">Korisnik:</td><td style="color:#fff">${user!.email}</td></tr>
-                <tr><td style="color:#888;padding:6px 0">Vrijeme:</td><td style="color:#fff">${new Date().toLocaleString('hr-HR')}</td></tr>
-                <tr><td style="color:#888;padding:6px 0">ID objekta:</td><td style="color:#aaa;font-size:12px">${businessId}</td></tr>
-              </table>
-              <div style="margin-top:24px;padding:16px;background:#1a1a2e;border-radius:8px;border-left:4px solid #f59e0b">
-                <p style="color:#f59e0b;font-size:13px;margin:0">⚠️ Provjeri sistem za duplikate i potvrdi autentičnost prije odobravanja.</p>
-              </div>
-            </div>
-          `
-        }
-      });
-
-      // Confirm to user
-      await supabase.functions.invoke('send-email', {
-        body: {
-          to: user!.email,
-          subject: 'ZadarIQ — Zahtjev za preuzimanje profila primljen',
-          html: `
-            <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:32px;background:#0f0f1a;color:#fff">
-              <h1 style="color:#fff;font-size:20px">ZadarIQ</h1>
-              <div style="background:#1a1a2e;border-radius:16px;padding:24px;margin-top:16px">
-                <h2 style="color:#fff;font-size:18px">Zahtjev primljen ✓</h2>
-                <p style="color:#aaa">Vaš zahtjev za preuzimanje profila <strong style="color:#fff">${businessName}</strong> je zaprimljen.</p>
-                <p style="color:#aaa">Admin će pregledati zahtjev i obavijestiti vas unutar 48 sati.</p>
-              </div>
-              <p style="color:#555;font-size:12px;margin-top:24px">ZadarIQ · zadariq.city</p>
-            </div>
-          `
-        }
-      });
-
+      const current = await supabase.auth.getUser();
+      if (current.error || current.data.user?.id !== user.id) throw Error();
+      const {data:existing,error:readError} = await supabase.from('ownership_claim_requests')
+        .select('id').eq('business_id',businessId).eq('requester_user_id',user.id)
+        .eq('status','pending').gt('expires_at',new Date().toISOString()).limit(1);
+      if (readError) throw readError;
+      let ticket = existing?.[0]?.id;
+      if (!ticket) {
+        const {data,error} = await supabase.from('ownership_claim_requests').insert({
+          business_id: businessId, email: user.email, status:'pending', requester_user_id:user.id,
+          code_hash: crypto.randomUUID(), expires_at: new Date(Date.now() + 48 * 60 * 60 * 1000).toISOString(),
+        }).select('id').single();
+        if (error || !data?.id) throw error || Error();
+        ticket = data.id;
+      }
+      // Ownership is granted only after review. The editor sees a reference, never the email or code.
+      const notified = await submitTip({
+        id: ticket, topic:'mjesto', name:('Zahtjev za preuzimanje · ' + businessName).slice(0,140),
+        message:['Objekt ' + businessId,'Zahtjev ' + ticket, businessAddress].filter(Boolean).join(' · ').slice(0,900),
+        url:'',
+      }).catch(() => false);
+      setNotice(!notified ? 'Nemamo potvrdu uredničke obavijesti. Zahtjev je spremljen.'
+        : existing?.length ? 'Zahtjev je već na pregledu.' : 'Uredništvo će provjeriti zahtjev.');
       setSent(true);
-    } catch (err: any) {
-      setError(err.message || 'Greška — pokušajte ponovno');
-    }
-    setLoading(false);
+      onSubmitted?.();
+    } catch {
+      setError('Ne možemo potvrditi spremanje zahtjeva. Provjerite prijavu i pokušajte ponovno.');
+    } finally { setLoading(false); }
   };
 
   const handleClose = () => {
-    onClose();
-    setTimeout(() => { setSent(false); setTosAccepted(false); setError(''); }, 200);
+    if (!loading) onClose();
   };
 
   // Not logged in
@@ -116,10 +86,10 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
               Za preuzimanje profila objekta potrebno je kreirati ZadarIQ račun.
             </p>
             <button onClick={() => { handleClose(); navigate('/join'); }}
-              className="w-full py-3 rounded-xl bg-primary text-white font-medium text-sm hover:bg-primary/90">
+              className="w-full py-3 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90">
               Kreiraj račun →
             </button>
-            <button onClick={() => { handleClose(); navigate('/owner/login'); }}
+            <button onClick={() => { handleClose(); navigate('/owner/login?claim=' + encodeURIComponent(businessId)); }}
               className="w-full py-3 rounded-xl bg-secondary border border-border text-foreground font-medium text-sm hover:bg-secondary/80">
               Već imam račun — prijavi se
             </button>
@@ -136,12 +106,12 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
         <DialogContent className="sm:max-w-sm rounded-2xl">
           <div className="py-8 text-center flex flex-col items-center gap-3">
             <ShieldCheck className="h-12 w-12 text-green-400" />
-            <h3 className="text-lg font-bold text-foreground">Zahtjev poslan!</h3>
+            <DialogTitle>Zahtjev za preuzimanje</DialogTitle>
             <p className="text-sm text-muted-foreground text-center">
-              Admin će pregledati vaš zahtjev i obavijestiti vas na <strong>{user.email}</strong> unutar 48 sati.
+              {notice}
             </p>
             <button onClick={handleClose}
-              className="mt-2 px-6 py-2.5 rounded-xl bg-primary text-white font-medium text-sm hover:bg-primary/90">
+              className="mt-2 px-6 py-2.5 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90">
               Zatvori
             </button>
           </div>
@@ -162,15 +132,15 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
             </DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-2">
-            <p className="text-sm text-muted-foreground">Odabrali ste preuzimanje profila:</p>
+            <p className="text-sm text-muted-foreground">Provjerite da ste odabrali svoj objekt.</p>
             <div className="p-4 rounded-xl bg-secondary border border-border">
               <p className="font-bold text-foreground">{businessName}</p>
               {businessAddress && <p className="text-xs text-muted-foreground mt-1">{businessAddress}</p>}
             </div>
             <div className="p-4 rounded-xl bg-amber-500/10 border border-amber-500/20">
-              <p className="text-sm font-medium text-amber-300 mb-1">⚠️ Važno!</p>
-              <p className="text-xs text-amber-200 leading-relaxed">
-                Preuzimanjem profila pod materijalnom i krivičnom odgovornošću potvrđujete da ste zakoniti vlasnik ili ovlašteni predstavnik navedenog objekta.
+              <p className="text-sm font-medium text-amber-900 dark:text-amber-200 mb-1">⚠️ Važno!</p>
+              <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                Zahtjev može poslati vlasnik objekta ili njegov ovlašteni predstavnik.
               </p>
             </div>
             <div className="flex gap-3">
@@ -179,7 +149,7 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
                 ✗ Nije točno
               </button>
               <button onClick={() => setConfirmed(true)}
-                className="flex-1 py-3 rounded-xl bg-primary text-white font-medium text-sm hover:bg-primary/90">
+                className="flex-1 py-3 rounded-xl bg-primary text-primary-foreground font-medium text-sm hover:bg-primary/90">
                 ✓ Da, to sam ja
               </button>
             </div>
@@ -208,8 +178,8 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
 
           <div className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex gap-2">
             <AlertTriangle className="h-4 w-4 text-amber-400 shrink-0 mt-0.5" />
-            <p className="text-xs text-amber-300 leading-relaxed">
-              Zahtjev će pregledati admin unutar 48h. Lažno predstavljanje je kazneno djelo prema čl. 294. KZ-a.
+            <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+              Zahtjev ide na pregled. Pristup profilu dobit ćete nakon odobrenja.
             </p>
           </div>
 
@@ -219,19 +189,17 @@ export function ClaimModal({ businessId, businessName, businessAddress, open, on
               className="mt-0.5 h-4 w-4 rounded accent-primary shrink-0" />
             <span className="text-xs text-muted-foreground leading-relaxed">
               Potvrđujem da sam ovlašteni predstavnik ovog objekta i prihvaćam{' '}
-              <button type="button" onClick={() => navigate('/terms')} className="text-primary underline">
-                uvjete korištenja
-              </button>
-              . ZadarIQ zadržava pravo ukinuti pristup u slučaju kršenja uvjeta.
+              <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-primary underline">uvjete korištenja</a>. ZadarIQ zadržava pravo ukinuti pristup u slučaju kršenja uvjeta.
             </span>
           </label>
 
+          {!user.email && <p role="alert">Za preuzimanje je potrebna prijava s adresom e-pošte.</p>}
           {error && (
-            <p className="text-xs text-destructive">{error}</p>
+            <p role="alert" className="text-xs text-destructive">{error}</p>
           )}
 
-          <button onClick={handleClaim} disabled={loading || !tosAccepted}
-            className="w-full h-12 rounded-xl bg-primary text-white font-semibold hover:bg-primary/90 transition-colors disabled:opacity-40 flex items-center justify-center gap-2">
+          <button onClick={handleClaim} disabled={loading || !tosAccepted || !user.email}
+            className="w-full h-12 rounded-xl bg-primary text-primary-foreground font-semibold hover:bg-primary/90 transition-colors disabled:opacity-40 flex items-center justify-center gap-2">
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}
             {loading ? 'Slanje zahtjeva...' : 'Pošalji zahtjev za preuzimanje'}
           </button>

@@ -5,7 +5,7 @@ import type { Business } from '@/data/types';
 import { isBusinessOpen, getTodayHours } from '@/data/mockData';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SmokingStatusInline } from '@/components/SmokingStatusInline';
-import { useShopSundaySchedule, getNextSunday } from '@/hooks/useShopSundaySchedule';
+import { useShopSundaySchedule, getNextSunday, getLiveShopHours } from '@/hooks/useShopSundaySchedule';
 
 interface BusinessCardProps {
   business: Business;
@@ -17,8 +17,9 @@ export function BusinessCard({ business, onReport }: BusinessCardProps) {
   const { pathname, search } = useLocation();
   const { data: sundays } = useShopSundaySchedule();
   const next = business.category === 'shops' && sundays ? getNextSunday(sundays, business.id) : null;
-  const open = isBusinessOpen(business);
-  const hours = getTodayHours(business);
+  const live = business.category === 'shops' ? getLiveShopHours(sundays, business.id) : undefined;
+  const open = live ? live.open : isBusinessOpen(business);
+  const hours = live?.hours || getTodayHours(business);
   const address = encodeURIComponent(business.name + ', ' + business.address);
   const route = directions(business);
   const call = phoneLink(business);
@@ -37,7 +38,7 @@ export function BusinessCard({ business, onReport }: BusinessCardProps) {
         {hours && !['—', '-', 'Zatvoreno'].includes(hours) && <span><Clock size={15} />{hours}</span>}
         {business.category === 'cafes' && <SmokingStatusInline businessId={business.id} />}
       </div>
-      {next && (
+      {next && !live && (
         <p>
           <CalendarDays size={16} />
           {new Date(next.sunday_date + 'T12:00Z').toLocaleDateString(language, {
@@ -55,7 +56,7 @@ export function BusinessCard({ business, onReport }: BusinessCardProps) {
         {call && <a href={call}><Phone size={15} />{t('action.call')}</a>}
         {route && <a href={route}
           target="_blank" rel="noopener noreferrer">
-          <Navigation size={15} />{t('action.navigate')}
+          <Navigation size={15} />{route.includes('/dir/') ? t('action.navigate') : language==='hr'?'Pronađi adresu':'Find address'}
         </a>}
         {business.category === 'restaurants' && (
           <a href={'https://www.google.com/maps/search/?api=1&query=' + address}

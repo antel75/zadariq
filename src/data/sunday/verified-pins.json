@@ -1,0 +1,106 @@
+[
+  {
+    "id": "ap_17b8e163-31e6-4250-9564-ae713fd13edd",
+    "address": "Uvala Bregdetti 23, Zadar",
+    "lat": 44.1002516,
+    "lng": 15.248152,
+    "source": "https://www.openstreetmap.org/node/3783419192",
+    "kind": "osm"
+  },
+  {
+    "id": "ap_2a9c9f8c-749e-46d4-aa55-cfbe43ecb1fc",
+    "address": "Josipa Strossmayera 6, Zadar",
+    "lat": 44.11687,
+    "lng": 15.232444,
+    "source": "https://www.konzum.hr/trgovine",
+    "kind": "official"
+  },
+  {
+    "id": "ap_52ba325a-6f54-4243-af38-7254293e885a",
+    "address": "Ante Starčevića 3, Zadar",
+    "lat": 44.1065598,
+    "lng": 15.242158,
+    "source": "https://www.openstreetmap.org/node/3875873157",
+    "kind": "osm"
+  },
+  {
+    "id": "ap_690a6b7c-7f11-4ff1-bfe6-c514061cb7f2",
+    "address": "Put Šimunova 2, Zadar",
+    "lat": 44.117125,
+    "lng": 15.2372177,
+    "source": "https://ribola.hr/poslovnice/",
+    "kind": "official"
+  },
+  {
+    "id": "ap_85c8f937-e88c-4ddb-a3c0-2a59b3c57b56",
+    "address": "Ul. 159. brigade HV 6, Zadar",
+    "lat": 44.1004482,
+    "lng": 15.2636287,
+    "source": "https://www.openstreetmap.org/way/233409175",
+    "kind": "osm"
+  },
+  {
+    "id": "ap_87203d19-eda4-4ec5-8daf-0d0fc742abae",
+    "address": "Ul. Mihovila Pavlinovića 49, Zadar",
+    "lat": 44.1136383,
+    "lng": 15.2251778,
+    "source": "https://www.openstreetmap.org/node/11074867474",
+    "kind": "osm"
+  },
+  {
+    "id": "ap_971afb02-d256-4b78-bb2b-c3417a52d341",
+    "address": "Put Pudarice 34, Zadar",
+    "lat": 44.1209705,
+    "lng": 15.2557604,
+    "source": "https://www.openstreetmap.org/node/2464753307",
+    "kind": "osm"
+  },
+  {
+    "id": "ap_f5863122-4818-400c-b7b5-cacd8db9ab8d",
+    "address": "Ul. Roberta F. Mihanovića 62, Zadar",
+    "lat": 44.1404653,
+    "lng": 15.2187787,
+    "source": "https://www.openstreetmap.org/node/11080846344",
+    "kind": "osm"
+  },
+  {
+    "id": "sh40",
+    "address": "Frane Petrića 10, Zadar",
+    "lat": 44.1262405,
+    "lng": 15.2364919,
+    "source": "https://www.openstreetmap.org/node/3675672585",
+    "kind": "osm"
+  },
+  {
+    "id": "sh48",
+    "address": "Ulica Zrinsko Frankopanska 18, Zadar",
+    "lat": 44.1085737,
+    "lng": 15.2377931,
+    "source": "https://ribola.hr/poslovnice/",
+    "kind": "official"
+  },
+  {
+    "id": "zd_merkury-ulica-159-brigade-1",
+    "address": "Ulica 159. brigade 1, Zadar",
+    "lat": 44.1018797,
+    "lng": 15.2644515,
+    "source": "https://www.merkury.hr/zadar/",
+    "kind": "official"
+  },
+  {
+    "id": "zd_ribola-put-pudarice-11",
+    "address": "Put Pudarice 11, Zadar",
+    "lat": 44.1214911,
+    "lng": 15.2536168,
+    "source": "https://ribola.hr/poslovnice/",
+    "kind": "official"
+  },
+  {
+    "id": "zd_studenac-zadarska-ulica-24",
+    "address": "Zadarska ulica 24, Zadar",
+    "lat": 44.143695,
+    "lng": 15.318841,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  }
+]

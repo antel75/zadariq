@@ -1,3 +1,6 @@
+import { pinPath } from '@/lib/radar/filters';
+import { TipButton } from '@/components/community/TipButton';
+import { ShareAction } from '@/components/ShareAction';
 import { ArrowUpRight, Clock3, MapPin, Navigation, Phone, SearchX, Zap } from 'lucide-react';
 import { Link, useLocation } from 'react-router-dom';
 import { getLayer, type RadarPin } from '@/lib/radar';
@@ -10,10 +13,13 @@ interface Props {
   loading: boolean;
   planned: boolean;
   sundayDate?: string;
+  dayKey: string;
+  arrival: string;
+  onMap: (pin: RadarPin) => void;
   onClear?: () => void;
 }
 
-export function RadarList({ pins, isEn, loading, planned, sundayDate, onClear }: Props) {
+export function RadarList({ pins, isEn, loading, planned, sundayDate, arrival, dayKey, onMap, onClear }: Props) {
   const { pathname, search } = useLocation();
   if (loading) {
     return <p role="status" className="rd-empty">{isEn ? 'Finding places…' : 'Učitavam mjesta…'}</p>;
@@ -68,6 +74,12 @@ export function RadarList({ pins, isEn, loading, planned, sundayDate, onClear }:
               {pin.layerId === 'ev' ? <Zap size={17} aria-hidden /> : <Clock3 size={17} aria-hidden />}
               {pinInfo(pin, isEn)}
             </p>
+            {pin.sundayEvidence && <p className="rd-confidence" data-kind={pin.sundayEvidence}>
+              {pin.sundayEvidence==='official' ? (isEn?'Official schedule':'Službeni raspored') :
+                pin.sundayEvidence==='matched' ? (isEn?'Matching sources':'Podudarni izvori') :
+                pin.sundayEvidence==='manual' ? (isEn?'Editorial entry':'Ručni unos') :
+                (isEn?'Check hours before you go':'Provjeri prije polaska')}
+            </p>}
             {pin.source && (
               <p className="rd-note">
                 {isEn ? 'Source' : 'Izvor'}{' '}
@@ -86,11 +98,11 @@ export function RadarList({ pins, isEn, loading, planned, sundayDate, onClear }:
               </p>
             )}
             {(pin.lat == null || pin.lng == null) && <p className="rd-note">
-              {isEn ? 'Exact map location unavailable' : 'Točna lokacija na karti nije dostupna'}
+              {pin.sourceId==='pk2' ? (isEn?'See zones and times under Details':'Otvori detalje za zone i naplatu') : isEn ? 'Exact map location unavailable' : 'Točna lokacija na karti nije dostupna'}
             </p>}
             <div className="rd-links">
               {destination && <a className="rd-directions" href={destination} target="_blank" rel="noopener noreferrer">
-                <Navigation size={16} aria-hidden />{isEn ? 'Directions' : 'Odvedi me'}
+                <Navigation size={16} aria-hidden />{pin.category==='nauticalGas' ? (isEn?'View location':'Položaj na obali') : pin.lat==null ? (isEn?'Find address':'Pronađi adresu') : isEn ? 'Directions' : 'Odvedi me'}
               </a>}
               {phone && <a href={phone}>
                 <Phone size={16} aria-hidden />{isEn ? 'Call' : 'Nazovi'}
@@ -98,6 +110,11 @@ export function RadarList({ pins, isEn, loading, planned, sundayDate, onClear }:
               {pin.detailPath && <Link to={pin.detailPath} state={{ from: pathname + search }}>
                 {isEn ? 'Details' : 'Detalji'}<ArrowUpRight size={16} aria-hidden />
               </Link>}
+            </div>
+            <div className="rd-extra">
+              {pin.lat!=null && <button onClick={()=>onMap(pin)}><MapPin size={16} />{isEn?'Map':'Na karti'}</button>}
+              <ShareAction compact title={pin.name} text={[pin.name,pin.address,pin.layerId==='sunday'?sundayDate:'',pin.layerId==='sunday'?pin.subtitle:''].filter(Boolean).join(' · ')} path={pinPath(pin,dayKey,arrival)} />
+              <TipButton compact topic="radar" label={isEn?'Correct':'Ispravi'} subject={[pin.name,pin.address].join(', ')} context={pin.layerId==='sunday'?dayKey:''} />
             </div>
           </article>
         );

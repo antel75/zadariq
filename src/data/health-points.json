@@ -1,0 +1,770 @@
+[
+  {
+    "id": "hp-000b3abe-597a-4f06-b615-a16b2f29e9f4",
+    "address": "Ul. Ruđera Boškovića 4, Zadar",
+    "lat": 44.112319,
+    "lng": 15.227195,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-01d26bfb-334a-4979-a69f-4610955c1bd6",
+    "address": "Bana Josipa Jelačića 16a, Pag",
+    "lat": 44.446686,
+    "lng": 15.055841,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-04606e53-1451-4f0a-87aa-64e238e367b9",
+    "address": "Ul. Svete Marije 68, Zadar",
+    "lat": 44.119607,
+    "lng": 15.257147,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-067d42cb-d80c-4923-9354-14f1d024a378",
+    "address": "Ul. kralja Stjepana Držislava 10, Zadar",
+    "lat": 44.109427,
+    "lng": 15.234387,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-0966b266-0afb-4ca4-981c-5f3465467d92",
+    "address": "Lazaretska 6, Preko",
+    "lat": 44.074583,
+    "lng": 15.193339,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-0ab95e21-6041-48d7-a1eb-1783434a0acc",
+    "address": "M. Ivanića 6, Biograd na Moru",
+    "lat": 43.939952,
+    "lng": 15.446765,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-0b69d24c-6a3b-43c7-997c-c613ca60fca3",
+    "address": "Ul. Andrije Medulića 1, Zadar",
+    "lat": 44.112497,
+    "lng": 15.22819,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-0c7786e6-b82e-4aec-a695-13b5b276e752",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-0dca0a61-e45d-421c-a59c-2547678d148d",
+    "address": "Ivana Pavla II 46, Privlaka",
+    "lat": 44.255783,
+    "lng": 15.127741,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-0f821d51-be03-4c52-97f9-14b3320d1845",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-18d203bd-2974-4ca2-bb42-e5eadffa11f5",
+    "address": "Ul. Ante Kovačića 10, Zadar",
+    "lat": 44.137016,
+    "lng": 15.225325,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-1ac39d06-4a9c-4aab-a903-6abe320d2fa0",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-1c99e4f2-879f-44c1-82bf-d582dc61910b",
+    "address": "Ul. Franje Fanceva 22b, Zadar",
+    "lat": 44.141034,
+    "lng": 15.239319,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-1e88dbbc-02ec-4efb-bdcc-6e6332490284",
+    "address": "Prosika 17, Pag",
+    "lat": 44.4417,
+    "lng": 15.050896,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-2183edf3-014a-47d7-b19b-c4a3718b5d91",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-22ea46b2-4095-42b6-aba6-95acfefa14a7",
+    "address": "Put Murvice 12c, Zadar",
+    "lat": 44.108819,
+    "lng": 15.241594,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-239613ec-c707-49f6-839b-36e5eaf1af24",
+    "address": "Molatska 11, Zadar",
+    "lat": 44.111337,
+    "lng": 15.243112,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-23b49454-4d8d-4361-9f41-ecfd0f9a877d",
+    "address": "Božava 30, Božava",
+    "lat": 44.139699,
+    "lng": 14.905768,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-260c1f0e-3b52-43bf-942c-152b18e72a01",
+    "address": "Stjepana Radića 14, Benkovac",
+    "lat": 44.035228,
+    "lng": 15.611806,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-29b3dc4e-0ad8-40d8-b9e0-d6db0512671f",
+    "address": "Ul. Braće Vranjana 9, Zadar",
+    "lat": 44.114582,
+    "lng": 15.226248,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-2b413e28-3567-44ce-84a5-c180bcf1a616",
+    "address": "Romansa ul. 24b, Zadar",
+    "lat": 44.142809,
+    "lng": 15.21573,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-2d685ff8-ece2-43d1-a245-a564ca823acf",
+    "address": "Molatska ul. 11A, Zadar",
+    "lat": 44.111423,
+    "lng": 15.243258,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-30586694-0e03-449a-a8ae-0d0cde5fe387",
+    "address": "Sali III k.br. 20, Sali",
+    "lat": 43.937351,
+    "lng": 15.162926,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-342c6790-a766-4747-b365-c6c267ba3a26",
+    "address": "Ul. Zrinsko Frankopanska 38, Zadar",
+    "lat": 44.107818,
+    "lng": 15.2411,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-35ec19ef-8c02-48b1-a2bf-1fc7245f29e1",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-3919d4da-ac93-46f0-9da8-e6134e01b62e",
+    "address": "Stjepana Radića 14, Benkovac",
+    "lat": 44.035228,
+    "lng": 15.611806,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-39286299-039f-4edd-b7de-5aecbc628537",
+    "address": "Molatska ul. 11, Zadar",
+    "lat": 44.111337,
+    "lng": 15.243112,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-3afbe24e-ecba-4888-8019-6bf1527c5e2e",
+    "address": "Hrvatskih branitelja 12, Sukošan",
+    "lat": 44.046426,
+    "lng": 15.313035,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-3daa8b0e-eeb3-4437-8004-32e67abb4a39",
+    "address": "Put Nina 78a, Zadar",
+    "lat": 44.132575,
+    "lng": 15.231011,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-4065b5d2-bbc1-4f74-b49f-af1db90afef7",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-4cd0faf7-a7db-424d-9727-a1bb9b1e07cf",
+    "address": "Stjepana Radića 37, Obrovac",
+    "lat": 44.199294,
+    "lng": 15.682292,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-4d9994ee-6e54-4407-8a49-75bc3209d237",
+    "address": "P. Zoranića 61, Jasenice",
+    "lat": 44.224023,
+    "lng": 15.539947,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-5e747e01-3a1c-425d-8671-e5536100cf7e",
+    "address": "Ul. Andrije Medulića 1, Zadar",
+    "lat": 44.112497,
+    "lng": 15.22819,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-5ee8b622-cf28-4844-8c72-bcef9dfad6df",
+    "address": "Starigradskih zidara 7, Starigrad",
+    "lat": 44.289843,
+    "lng": 15.448039,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-60f8b4bb-9b1b-4411-bdc2-0d5448422897",
+    "address": "Ul. kralja Stjepana Držislava 10, Zadar",
+    "lat": 44.109427,
+    "lng": 15.234387,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-647b2fe6-9ade-499c-b3ed-2cb11a30f601",
+    "address": "Ul. Svetog Vinka Paulskog 32, Zadar",
+    "lat": 44.110513,
+    "lng": 15.242664,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-686b45ed-8711-4005-aa33-2a5d32e4d215",
+    "address": "Ul. Frana Alfirevića 8, Zadar",
+    "lat": 44.117399,
+    "lng": 15.230616,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-6b6c6dc4-f942-4c20-be1a-bdfd2271c753",
+    "address": "Ul. Sv. Lovre 16, Kali",
+    "lat": 44.061765,
+    "lng": 15.206627,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-6b9654cc-3f31-4e00-bd24-02128d129960",
+    "address": "Prosika 17, Pag",
+    "lat": 44.4417,
+    "lng": 15.050896,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-7ae6ce19-72f0-4f27-b945-c0dcc1dff1a4",
+    "address": "Ul. Rikarda Katalinića Jeretova 7A, Zadar",
+    "lat": 44.117238,
+    "lng": 15.231263,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-7b4bf37c-12e6-412e-98a3-947c31aaef98",
+    "address": "Hrvatskih branitelja 56, Poličnik",
+    "lat": 44.14648,
+    "lng": 15.325142,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-804c8b2f-0d0f-4d15-8754-f04dea3d8525",
+    "address": "Put Murata 12, Zadar",
+    "lat": 44.115545,
+    "lng": 15.23824,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-8106a27e-3bac-4818-8a18-2b5878c3f911",
+    "address": "Ul. Andrije Medulića 1, Zadar",
+    "lat": 44.112497,
+    "lng": 15.22819,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-88a7db80-8e06-4603-80a9-5ae417103c65",
+    "address": "Savarska ul. 11, Zadar",
+    "lat": 44.112125,
+    "lng": 15.240171,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-8ca9a673-072e-4777-ad38-db7ab8e83973",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-8e057d81-2f07-4c8e-9d4b-65e2e3a00bb5",
+    "address": "Trg sv. Šimuna i Tadije 6, Zadar",
+    "lat": 44.142932,
+    "lng": 15.246721,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-8e7d96d8-69b3-40df-9ea3-b0edbc514ede",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-9078a9e7-cf86-4a64-8bcf-487a1a1a83af",
+    "address": "Ul. Frana Alfirevića 8, Zadar",
+    "lat": 44.117399,
+    "lng": 15.230616,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-90c7f6b7-83ee-4727-a1af-e3d1dbf6f908",
+    "address": "Medulićeva 1, Zadar",
+    "lat": 44.112497,
+    "lng": 15.22819,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-91848f23-3a90-4680-b55e-70267d82bc34",
+    "address": "Ul. Domovinskog rata 4, Zadar",
+    "lat": 44.121749,
+    "lng": 15.237971,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-97b37524-e2f7-4c5d-be2f-364b6942d253",
+    "address": "Put Matije Gupca 1, Zadar",
+    "lat": 44.136032,
+    "lng": 15.218103,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-98904128-e023-4f7b-8841-33bcda1730e7",
+    "address": "Franje Tuđmana 31, Vrsi",
+    "lat": 44.259051,
+    "lng": 15.230865,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-9bbe1d42-4c1c-45c9-ad9d-ea5308806829",
+    "address": "Starigradskih zidara 7, Starigrad Paklenica",
+    "lat": 44.289843,
+    "lng": 15.448039,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-9fb5f2e3-a703-4946-988d-eb1bbc5c4b06",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-a6357074-465f-4d8d-b41e-64f36f040b60",
+    "address": "Trg dr. Franje Tuđmana 6, Škabrnja",
+    "lat": 44.091314,
+    "lng": 15.451556,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-a8074ddd-1328-444b-ac45-e994fee3a040",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-a8acde86-532c-4a3d-968b-f3fdddad1168",
+    "address": "Obala kneza Trpimira 58, Zadar",
+    "lat": 44.129404,
+    "lng": 15.212564,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-a90648d1-e786-4ec7-877d-8d2825e065e1",
+    "address": "Hrvatskih branitelja 12, Sukošan",
+    "lat": 44.046426,
+    "lng": 15.313035,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-a90d772d-5edc-4172-a87f-5b697c133b52",
+    "address": "Ul. Nadbiskupa Nikole Matafara 2A, Zadar",
+    "lat": 44.116439,
+    "lng": 15.225211,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-a9d1a6bf-2a38-48cf-aad4-4e5e4f927cfc",
+    "address": "Molatska 11, Zadar",
+    "lat": 44.111337,
+    "lng": 15.243112,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-aa401b6e-0d5b-463e-a110-7c37a31b84be",
+    "address": "Stankovci 232, Stankovci",
+    "lat": 43.901966,
+    "lng": 15.702673,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-ad2b7181-e158-49c5-94c2-f31f0ca44a0a",
+    "address": "Obala kneza Trpimira 25, Zadar",
+    "lat": 44.126186,
+    "lng": 15.224337,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-b1abb887-a23c-4645-8322-5868f6b3be6c",
+    "address": "Petra Zoranića 61, Maslenica, Jasenice",
+    "lat": 44.224023,
+    "lng": 15.539947,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-b2b72200-7454-4065-8ef4-e33ea794963e",
+    "address": "Put Murvice 14, Zadar",
+    "lat": 44.109688,
+    "lng": 15.242314,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-b55e1fee-be2c-46c9-94e9-3964cc773257",
+    "address": "Ul. Zrinsko Frankopanska 20a, Zadar",
+    "lat": 44.107958,
+    "lng": 15.237596,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-b82ba927-597c-46d9-8244-9cfdbf5891ff",
+    "address": "Ul. kralja Stjepana Držislava 10, Zadar",
+    "lat": 44.109427,
+    "lng": 15.234387,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-bab70c3f-ce41-4345-8b93-be39732b5bff",
+    "address": "Rine Aras 1, Zadar",
+    "lat": 44.117121,
+    "lng": 15.248494,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-bad5bf25-a227-4c2c-88ee-9113174f2719",
+    "address": "Hrvatskih branitelja 56, Poličnik",
+    "lat": 44.14648,
+    "lng": 15.325142,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-bb4601b1-2823-4b1d-816e-f4959ea3abcd",
+    "address": "Polača 231, Polača",
+    "lat": 44.027404,
+    "lng": 15.501779,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-be4e0a21-359f-485c-96db-948bac6ac763",
+    "address": "Polačišće ul. 2, Zadar",
+    "lat": 44.109815,
+    "lng": 15.237669,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-c1274e46-f3a4-4e85-9aa9-86b807a1a971",
+    "address": "Ulica I. broj 14, Galovac",
+    "lat": 44.077681,
+    "lng": 15.388244,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-c17c9114-df68-47dd-ac98-65b1f95adc39",
+    "address": "Obala kneza Trpimira 21a, Zadar",
+    "lat": 44.124082,
+    "lng": 15.225335,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-c3d9c954-e8ad-4340-8730-14077e018467",
+    "address": "Ul. Svetog Vinka Paulskog 20, Zadar",
+    "lat": 44.111704,
+    "lng": 15.241653,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-c6e32268-877b-42fa-9432-e91c8e7ec782",
+    "address": "Stjepana Radića 14, Benkovac",
+    "lat": 44.035228,
+    "lng": 15.611806,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-c8bf09ff-3c71-4d89-814b-bf4ac29956c2",
+    "address": "Stankovci 232, Stankovci",
+    "lat": 43.901966,
+    "lng": 15.702673,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-cd1ab2ff-18a0-4510-9c9c-827320b40b46",
+    "address": "Palih rodoljuba 2, Zadar",
+    "lat": 44.104564,
+    "lng": 15.272038,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-cd70965d-87ec-4257-a4fa-72f7ce52feff",
+    "address": "Ul. Hrvoja Ćustića 88b, Zadar",
+    "lat": 44.114845,
+    "lng": 15.244923,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-cf83e201-b05c-4b0c-94d6-3834922a03eb",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-d6cdedab-f4a3-4bf7-bc06-afcc31d43cbe",
+    "address": "Ruđera Boškovića 6, Zadar",
+    "lat": 44.112176,
+    "lng": 15.226928,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-d871bd86-500f-485c-beee-7101d84f2144",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-d8c377ac-4a73-4624-ab6e-448ee80b9f0c",
+    "address": "Šušina 1, Vir",
+    "lat": 44.302522,
+    "lng": 15.08264,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-dbe3945e-ae87-4666-8a67-50b4ff28d293",
+    "address": "Put Matije Gupca 33, Zadar",
+    "lat": 44.138084,
+    "lng": 15.222535,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-df683849-9115-4a74-9127-121964622774",
+    "address": "S. Radića 14, Benkovac",
+    "lat": 44.035228,
+    "lng": 15.611806,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-dfcc0c20-1ec6-41ff-ab74-b424cff4cd27",
+    "address": "Benkovačka cesta 42, Zadar",
+    "lat": 44.103358,
+    "lng": 15.271402,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-e15cc055-10c4-4df0-a139-5c4982425da7",
+    "address": "Molatska ul. 11, Zadar",
+    "lat": 44.111337,
+    "lng": 15.243112,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-e727dec3-0922-41f6-a16c-48600d8fc832",
+    "address": "Ul. Andrije Medulića 1, Zadar",
+    "lat": 44.112497,
+    "lng": 15.22819,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-e9a37125-058b-43c3-88a0-25143e17bf68",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-ec63c64c-c370-4f1a-badb-c7f1875d7385",
+    "address": "Molatska 11, Zadar",
+    "lat": 44.111337,
+    "lng": 15.243112,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-ec68ebe1-cfe4-475f-8c82-f4e68843a56a",
+    "address": "Bože Peričića 5, Zadar",
+    "lat": 44.106915,
+    "lng": 15.23452,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-f2647ae2-2795-46d0-aed1-1f7bba0a9b0e",
+    "address": "Ul. Svetog Vinka Paulskog 32, Zadar",
+    "lat": 44.110513,
+    "lng": 15.242664,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-f28b4f87-7c1e-4831-a793-3a092e2508fc",
+    "address": "Put Zgona 5, Kožino",
+    "lat": 44.168991,
+    "lng": 15.194304,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-f51615f4-bf00-4cf7-8625-21fffa7bc0c0",
+    "address": "Trg Tome Bulića 1, Bibinje",
+    "lat": 44.069471,
+    "lng": 15.284483,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-fad52400-22aa-477e-bf20-956aff6235e4",
+    "address": "Postrojbi specijalne policije 19, Zadar",
+    "lat": 44.114539,
+    "lng": 15.235658,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-fc3c65b4-1fa9-4d07-8927-941a8f170f8d",
+    "address": "Ul. Lovre Matačića 50, Zadar",
+    "lat": 44.128151,
+    "lng": 15.231324,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-fe0346fb-3f63-4b1f-b9ec-82fef1445f3b",
+    "address": "Stjepana Radića 14, Benkovac",
+    "lat": 44.035228,
+    "lng": 15.611806,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  },
+  {
+    "id": "hp-fe96955b-4089-4b73-92b3-7fc686d81de9",
+    "address": "Ul. Andrije Medulića 1, Zadar",
+    "lat": 44.112497,
+    "lng": 15.22819,
+    "source": "https://geoportal.dgu.hr/services/atom/ad/xml",
+    "kind": "address-point"
+  }
+]

@@ -1,13 +1,13 @@
 // Generates public/sitemap.xml with static + dynamic routes.
-// Runs before `vite dev` and `vite build` via predev/prebuild hooks.
+// Vite builds use the last approved ID list offline and refresh it during a hosted build.
 
-import { writeFileSync } from "fs";
+import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import { stories } from "../src/lib/discover/stories";
 
 const BASE_URL = "https://www.zadariq.city";
 const SUPABASE_URL = "https://yxfaovaigwdbziewnppx.supabase.co";
-const SUPABASE_ANON = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inl4ZmFvdmFpZ3dkYnppZXducHB4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzEwNjMyMzksImV4cCI6MjA4NjYzOTIzOX0.tlIFv3yq9tPRZ5Ush0SGPReLtjEEhqZ7uyX6_ypwj5g";
+const SUPABASE_ANON = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 interface Entry { path: string; changefreq?: string; priority?: string; }
 
@@ -17,12 +17,19 @@ const staticEntries: Entry[] = [
   { path: "/radar", changefreq: "daily", priority: "0.9" },
   { path: "/cijene", changefreq: "weekly", priority: "0.9" },
   ...stories.map(({ slug }) => ({ path: "/otkrice/" + slug, changefreq: "weekly", priority: "0.8" })),
+  { path: "/danas", changefreq: "hourly", priority: "0.9" },
+  { path: "/place", changefreq: "monthly", priority: "0.6" },
+  { path: "/quest", changefreq: "monthly", priority: "0.6" },
   { path: "/search", changefreq: "weekly", priority: "0.7" },
   { path: "/emergency", changefreq: "weekly", priority: "0.9" },
   { path: "/transport", changefreq: "daily", priority: "0.9" },
   { path: "/parking", changefreq: "weekly", priority: "0.8" },
   { path: "/cinema", changefreq: "daily", priority: "0.8" },
   { path: "/kino-zona", changefreq: "daily", priority: "0.6" },
+  { path: "/puls", changefreq: "hourly", priority: "0.9" },
+  { path: "/izleti", changefreq: "weekly", priority: "0.9" },
+  { path: "/marenda", changefreq: "daily", priority: "0.9" },
+  { path: "/prognoza", changefreq: "hourly", priority: "0.9" },
   { path: "/events", changefreq: "daily", priority: "0.9" },
   { path: "/sunday-radar", changefreq: "daily", priority: "0.8" },
   { path: "/ev-chargers", changefreq: "weekly", priority: "0.7" },
@@ -37,21 +44,28 @@ const staticEntries: Entry[] = [
   { path: "/privacy", changefreq: "yearly", priority: "0.3" },
 ];
 
-const categories = ['health','pharmacies','dentists','restaurants','cafes','shops','services','beauty','automotive','sports','culture','tourism'];
-const publicServiceIds = ['grad-zadar','zadarska-zupanija','porezna-uprava','mup-zadar','fina','hzmo','hzzo','hzz','katastar','sudski-registar','obrtni-registar','dorh','centar-socijalna-skrb','dom-zdravlja','opca-bolnica'];
+const categories = ['pharmacy','doctor','dentist','medicine','shops','restaurants','cafes','gas','nauticalGas','parking'];
+const publicServiceIds = ['grad-zadar','zadarska-zupanija'];
 
 async function fetchBusinessIds(): Promise<string[]> {
+  const previous = readFileSync(resolve('public/sitemap.xml'),'utf8');
+  const backup = [...previous.matchAll(/\/business\/(ap_[a-f0-9-]{36})</g)].map(m=>m[1]);
+  if(!process.env.VERCEL || !SUPABASE_ANON || process.env.VITE_SUPABASE_URL!==SUPABASE_URL) return backup;
   try {
     const r = await fetch(`${SUPABASE_URL}/rest/v1/pending_places?select=id&status=eq.approved&limit=1000`, {
+      signal:AbortSignal.timeout(6000),
       headers: { apikey: SUPABASE_ANON, Authorization: `Bearer ${SUPABASE_ANON}` },
     });
-    if (!r.ok) return [];
+    if (!r.ok) throw new Error();
     const rows = await r.json() as Array<{ id: string }>;
-    return rows.map(r => `ap_${r.id}`);
-  } catch { return []; }
+    return rows.filter(r=>/^[a-f0-9-]{36}$/.test(r.id)).map(r => `ap_${r.id}`);
+  } catch {
+    console.warn('Sitemap using the last list of approved profiles');
+    return backup;
+  }
 }
 
-(async () => {
+export async function buildSitemap() {
   const businessIds = await fetchBusinessIds();
   const entries: Entry[] = [
     ...staticEntries,
@@ -69,4 +83,4 @@ async function fetchBusinessIds(): Promise<string[]> {
 
   writeFileSync(resolve("public/sitemap.xml"), xml);
   console.log(`sitemap.xml written (${entries.length} entries, ${businessIds.length} dynamic)`);
-})();
+}

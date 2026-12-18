@@ -1,3 +1,4 @@
+import { useShopSundaySchedule, getLiveShopHours } from '@/hooks/useShopSundaySchedule';
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -36,6 +37,7 @@ export function InstantSearchDropdown({ query, onSelect }: InstantSearchDropdown
   const { t, language } = useLanguage();
   const { data: approvedPlaces } = useApprovedPlaces();
 
+  const { data: sundays } = useShopSundaySchedule();
   const trimmed = query.trim();
 
   // Match categories
@@ -102,7 +104,7 @@ export function InstantSearchDropdown({ query, onSelect }: InstantSearchDropdown
               {{ hr: 'Mjesta', en: 'Places', de: 'Orte', it: 'Luoghi' }[language] || 'Places'}
             </p>
             {matchedBusinesses.map(b => {
-              const open = isBusinessOpen(b);
+              const open = b.category==='shops' ? (getLiveShopHours(sundays,b.id)?.open ?? isBusinessOpen(b)) : isBusinessOpen(b);
               return (
                 <button
                   key={b.id}

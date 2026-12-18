@@ -1,10 +1,9 @@
+import { mapLink } from '@/lib/locations/navigation';
 import { statusLabel, type RadarPin } from '@/lib/radar/types';
 
-export function directions(pin: { name: string; address: string; lat?: number | null; lng?: number | null }) {
-  const destination = pin.lat != null && pin.lng != null
-    ? `${pin.lat},${pin.lng}`
-    : pin.address ? `${pin.name}, ${pin.address}` : null;
-  return destination && `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+export function directions(place: Parameters<typeof mapLink>[0]) {
+  if (['pk2', 'sh50', 'sh51'].includes(place.sourceId || place.id || '')) return null;
+  return mapLink(place);
 }
 
 export function phoneLink(pin: Pick<RadarPin, 'phone'>) {
@@ -24,6 +23,7 @@ export function isOpen(pin: RadarPin) {
 }
 
 export function pinLabel(pin: RadarPin, isEn: boolean, planned: boolean) {
+  if (pin.sundayEvidence === 'unconfirmed') return isEn ? 'Unconfirmed' : 'Nepotvrđeno';
   if (pin.layerId === 'sunday' && planned) return isEn ? 'Scheduled' : 'Prema rasporedu';
   if (pin.layerId === 'ev') {
     if (pin.status === 'closing-soon') return isEn ? 'In use' : 'Zauzeto';

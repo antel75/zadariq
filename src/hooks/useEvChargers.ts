@@ -1,188 +1,90 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { cooldown, isReportStatus, reportWindow, stationsWithReports, type ReportStatus } from '@/components/ev/chargers';
 
-export type EvCharger = {
-  id: string;
-  name: string;
-  operator: string | null;
-  lat: number;
-  lng: number;
-  address: string | null;
-  plug_types: string[];
-  power_kw: number | null;
-  plug_count: number;
-  status: string;
-  confidence: number;
-  source: string;
-  verified: boolean;
-  last_reported_at: string | null;
-  created_at: string;
-  updated_at: string;
-};
+export type { EvCharger } from '@/components/ev/chargers';
 
-export type EvChargerReport = {
-  id: string;
-  charger_id: string;
-  status: string;
-  user_hash: string;
-  created_at: string;
-};
+function deadline(ms: number) {
+  if (typeof AbortSignal.timeout === 'function') return AbortSignal.timeout(ms);
+  const controller = new AbortController();
+  setTimeout(() => controller.abort(), ms);
+  return controller.signal;
+}
 
-function generateUserHash(): string {
-  let hash = localStorage.getItem('ev_user_hash');
-  if (!hash) {
-    hash = crypto.randomUUID();
-    localStorage.setItem('ev_user_hash', hash);
-  }
-  return hash;
+function reportToken(chargerId: string): string {
+  // Created on a deliberate report only. Avoid a public identifier that links visits to different sites.
+  const key = 'ev_report_' + chargerId;
+  const previous = localStorage.getItem(key);
+  if (previous) return previous;
+  const token = crypto.randomUUID();
+  localStorage.setItem(key, token);
+  return token;
+}
+
+export async function fetchEvChargers() {
+  const cutoff = new Date(Date.now() - reportWindow).toISOString();
+  const [sites, reports] = await Promise.allSettled([
+    supabase.from('ev_chargers').select('id, name, address, operator, power_kw, plug_types, source').order('name')
+      .abortSignal(deadline(8000)),
+    supabase.from('ev_charger_reports').select('charger_id, status, created_at').gte('created_at', cutoff)
+      .order('created_at', { ascending:false }).limit(1000).abortSignal(deadline(6000)),
+  ]);
+  if (sites.status === 'rejected') throw sites.reason;
+  if (sites.value.error) throw sites.value.error;
+  const current = reports.status === 'fulfilled' && !reports.value.error ? reports.value.data : null;
+  return stationsWithReports(sites.value.data || [], current, Date.now());
 }
 
 export function useEvChargers() {
   return useQuery({
     queryKey: ['ev-chargers'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('ev_chargers')
-        .select('*')
-        .order('name');
-      if (error) throw error;
-      return (data as unknown as EvCharger[]) || [];
-    },
-    staleTime: 60 * 1000,
+    queryFn: fetchEvChargers,
+    staleTime: 30_000,
+    refetchInterval: 60_000,
+    retry: 1,
   });
 }
 
-export function useEvChargerReports(chargerId?: string) {
-  return useQuery({
-    queryKey: ['ev-charger-reports', chargerId],
-    queryFn: async () => {
-      if (!chargerId) return [];
-      const { data } = await supabase
-        .from('ev_charger_reports')
-        .select('*')
-        .eq('charger_id', chargerId)
-        .order('created_at', { ascending: false })
-        .limit(8);
-      return (data as unknown as EvChargerReport[]) || [];
-    },
-    enabled: !!chargerId,
-    staleTime: 30 * 1000,
-  });
+export async function reportCharger({ chargerId, status }: { chargerId: string; status: ReportStatus }) {
+  if (!isReportStatus(status)) throw new Error('status');
+  const userHash = reportToken(chargerId);
+  const { data: recent, error } = await supabase.from('ev_charger_reports')
+    .select('created_at').eq('charger_id', chargerId).eq('user_hash', userHash)
+    .order('created_at', { ascending: false }).limit(1).abortSignal(deadline(6000));
+  if (error) throw error;
+  if (recent?.length && Date.now() - Date.parse(recent[0].created_at) < cooldown) throw new Error('cooldown');
+
+  // RLS allows a visitor to add a report only. Never attempt to change the station itself.
+  const result = await supabase.from('ev_charger_reports').insert({
+    charger_id: chargerId, status, user_hash: userHash,
+  }).select('id').abortSignal(deadline(8000)).single();
+  if (result.error || !result.data?.id) throw result.error || new Error('unconfirmed');
 }
 
 export function useReportChargerStatus() {
   const queryClient = useQueryClient();
-  const userHash = generateUserHash();
-
   return useMutation({
-    mutationFn: async ({ chargerId, status }: { chargerId: string; status: string }) => {
-      // Check cooldown (15 min)
-      const { data: recent } = await supabase
-        .from('ev_charger_reports')
-        .select('created_at')
-        .eq('charger_id', chargerId)
-        .eq('user_hash', userHash)
-        .order('created_at', { ascending: false })
-        .limit(1);
-
-      if (recent && recent.length > 0) {
-        const lastReport = new Date(recent[0].created_at);
-        const diff = Date.now() - lastReport.getTime();
-        if (diff < 15 * 60 * 1000) {
-          throw new Error('cooldown');
-        }
-      }
-
-      // Insert report
-      const { error } = await supabase
-        .from('ev_charger_reports')
-        .insert({
-          charger_id: chargerId,
-          status,
-          user_hash: userHash,
-        });
-      if (error) throw error;
-
-      // Recalculate status from last 8 reports
-      const { data: reports } = await supabase
-        .from('ev_charger_reports')
-        .select('status')
-        .eq('charger_id', chargerId)
-        .order('created_at', { ascending: false })
-        .limit(8);
-
-      if (reports && reports.length > 0) {
-        const counts: Record<string, number> = {};
-        for (const r of reports) {
-          counts[r.status] = (counts[r.status] || 0) + 1;
-        }
-        const total = reports.length;
-        let newStatus = 'unknown';
-        if ((counts['broken'] || 0) / total >= 0.4) newStatus = 'broken';
-        else if ((counts['busy'] || 0) / total >= 0.6) newStatus = 'busy';
-        else if ((counts['available'] || 0) / total >= 0.6) newStatus = 'available';
-
-        const confidence = Math.min(100, total * 12);
-
-        await supabase
-          .from('ev_chargers')
-          .update({
-            status: newStatus,
-            confidence,
-            last_reported_at: new Date().toISOString(),
-          })
-          .eq('id', chargerId);
-      }
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['ev-chargers'] });
-      queryClient.invalidateQueries({ queryKey: ['ev-charger-reports'] });
+    mutationFn: reportCharger,
+    retry: false,
+    onSuccess() {
+      void queryClient.invalidateQueries({queryKey: ['ev-chargers']});
     },
   });
 }
 
-// Utility to get status color
-export function getChargerStatusColor(status: string): string {
-  switch (status) {
-    case 'available': return 'text-status-open';
-    case 'busy': return 'text-status-warning';
-    case 'broken': return 'text-destructive';
-    default: return 'text-primary';
-  }
-}
-
-export function getChargerStatusBg(status: string): string {
-  switch (status) {
-    case 'available': return 'bg-status-open/15';
-    case 'busy': return 'bg-status-warning/15';
-    case 'broken': return 'bg-destructive/15';
-    default: return 'bg-primary/15';
-  }
-}
-
-export function getChargerStatusLabel(status: string): string {
+export function getChargerStatusLabel(status: string) {
   switch (status) {
     case 'available': return 'Slobodno';
     case 'busy': return 'Zauzeto';
     case 'broken': return 'Ne radi';
-    default: return 'Nema podataka';
+    default: return 'Nepoznato';
   }
 }
 
-export function getConfidenceLabel(confidence: number, reportCount: number): string {
-  if (reportCount === 0) return 'Nema informacija uživo';
-  if (reportCount === 1) return 'Nepotvrđena informacija';
-  if (confidence >= 80) return 'Pouzdano';
-  if (confidence >= 50) return 'Djelomično pouzdano';
-  return 'Malo izvješća';
-}
-
-// Simple distance calculation
 export function distanceKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 6371;
   const toRad = (d: number) => d * Math.PI / 180;
   const dLat = toRad(lat2 - lat1);
   const dLng = toRad(lng2 - lng1);
   const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return 12742 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }

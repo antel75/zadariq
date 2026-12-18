@@ -1,0 +1,18 @@
+{
+  "city": "https://liburnija-zadar.hr/gradski-prijevoz/",
+  "news": "https://liburnija-zadar.hr/novosti/",
+  "regional": "https://liburnija-zadar.hr/en/prigradski-prijevoz/",
+  "station": "https://ak.liburnija-zadar.hr/vozni_red/",
+  "preko": "https://www.jadrolinija.hr/hr/putovanje/zadar_gazenica_-_osljak_-_preko_ugljan",
+  "traffic": "https://www.jadrolinija.hr/hr/obavijesti/stanje-u-prometu/",
+  "advent": "https://www.jadrolinija.hr/hr/novost/obavijest-o-izmjeni-reda-plovidbe-za-trajektnu-liniju-431-preko---osljak-zadargazenica-i-obratno-od-04-do-31122026-godine",
+  "interruption": "https://www.jadrolinija.hr/hr/novost/obavijest-za-trajektnu-liniju-401-zadargazenica-istkosiraca-olib-silba-premudakrijal-mali-losinj-za-subotu-19122026",
+  "oil": "https://oil.hr/parking-zadar",
+  "parkingMap": "https://oil.hr/parking/",
+  "bmove": "https://app.bmove.com/odabir-karte/zadar/",
+  "night": "https://www.grad-zadar.hr/vijest/opce-vijesti-28/nocne-autobusne-linije-krenule-s-voznjama-tijekom-adventa-10183.html",
+  "changes": "https://liburnija-zadar.hr/obavijest-za-autobusne-linije-puntamikadiklo-i-petrici/",
+  "notices": "https://www.jadrolinija.hr/hr/obavijesti-za-putnike",
+  "brsanj": "https://www.jadrolinija.hr/hr/novost/obavijest-o-uvodjenju-dodatno-polazno-povratnog-putovanja-na-trajektnoj-liniji-435-zadargazenica-iz-malibrsanj-rava-rava-mala-i-obratno-za-24122026-cetvrtak",
+  "ist": "https://www.jadrolinija.hr/hr/novost/obavijest-za-katamaransku-liniju-9403-ist---zapuntel---brgulje---molat---zadar-i-obratno-za-cetvrtak-24122026-godine"
+}

@@ -1,3 +1,4 @@
+import { GuideNav } from '@/components/GuideNav';
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
@@ -188,6 +189,7 @@ function Feed({ actions, savedOnly }: { actions: Actions; savedOnly: boolean }) 
   return (
     <>
       {!savedOnly && <Feature actions={actions} index={index} setIndex={setIndex} />}
+      {!savedOnly && <GuideNav radar />}
       <section className="iq-feed">
         <div className="iq-feed-head">
           {savedOnly ? (

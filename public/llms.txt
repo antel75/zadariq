@@ -7,14 +7,18 @@
 - [Otkrića / Home](/) Curated discoveries in Zadar and beyond.
 - [Usporedi cijene](/cijene) Dated retail comparisons by barcode, excluding any guarantee of inventory.
 - [Gradski vodič](/grad) City dashboard with weather, alerts and recommendations.
+- [Prognoza](/prognoza) Seven-day weather, hourly planning and official warning links.
+- [Gdje na izlet](/izleti) Three weekly trip suggestions from Zadar, with routes.
+- [Gdje na marendu](/marenda) Lunch spots and dated menu prices. Check availability with the venue.
+- [Puls grada](/puls) Recent neighbourhood reports from visitors.
 - [Radar Zadar](/radar) Browse places, services and opening hours.
 - [Pretraživanje / Search](/search): Search businesses and places across Zadar.
-- [Hitno / Emergency](/emergency): Emergency numbers and on-call pharmacies/dentists.
+- [Hitno / Emergency](/emergency): Emergency numbers and official contacts.
 - [Prijevoz / Transport](/transport): Bus and ferry schedules for Zadar region.
 - [Parking](/parking): Public parking zones, prices, and availability.
 - [Kino / Cinema](/cinema): Movie schedules in Zadar (CineStar, Kino Zona).
 - [Događanja / Events](/events): Concerts, festivals, exhibitions in Zadar, Zrće, and Tisno.
-- [Sunday Radar](/sunday-radar): Which shops are open this Sunday in Zadar.
+- [Sunday Radar](/radar?layer=sunday): Which shops are open this Sunday in Zadar.
 - [EV punionice / EV Chargers](/ev-chargers): Electric vehicle charging stations.
 - [Znamenitosti / Sights](/znamenitosti): Tourist attractions in Zadar.
 - [Javne službe / Public services](/public-services): Government and city services directory.

@@ -1,4 +1,7 @@
 import { useMemo } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { eventPath, useCityEvents } from '@/lib/events';
+import { useOutingDates } from '@/components/outings/calendar';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -106,25 +109,6 @@ function useCityAlertsForFeed() {
 }
 
 
-function useCityEventsForFeed() {
-  const today = zagrebDate();
-  return useQuery({
-    queryKey: ['city-events-feed', today],
-    queryFn: async () => {
-      const next7days = addDays(today, 7);
-      const { data, error } = await supabase
-        .from('city_events')
-        .select('id, title, venue, location, event_date_from, event_date_to, category, region, website_url')
-        .gte('event_date_to', today)
-        .lte('event_date_from', next7days)
-        .order('event_date_from', { ascending: true })
-        .limit(5);
-      if (error) throw error;
-      return data || [];
-    },
-    staleTime: 10 * 60 * 1000,
-  });
-}
 function useTodayOutagesForFeed() {
   const today = zagrebDate();
   return useQuery({
@@ -187,9 +171,10 @@ export function WhatIsHappeningToday() {
   const { data: sportsData } = useSportsEvents();
   const { data: cityAlerts } = useCityAlertsForFeed();
   const { data: outages } = useTodayOutagesForFeed();
-  const { data: cityEventsData } = useCityEventsForFeed();
+  const navigate = useNavigate();
+  const { today: localDay, weekEnd } = useOutingDates();
+  const { data: cityEventsData } = useCityEvents({ from: localDay, to: weekEnd, region: 'zadar', limit: 5 });
   const { data: sourcesHealth } = useSportsSourcesHealth();
-  const localDay = zagrebDate();
   const isDebug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
 
   const cards: FeedCard[] = useMemo(() => {
@@ -394,21 +379,12 @@ export function WhatIsHappeningToday() {
 
     // ── City events (upcoming 7 days) ─────────────
     if (cityEventsData) {
-      const categoryEmoji: Record<string, string> = {
-        kultura: '🎭',
-        'nocni-zivot': '🎉',
-        festival: '🎪',
-        sport: '🏃',
-      };
       for (const ev of cityEventsData) {
-        const emoji = categoryEmoji[ev.category] || '📅';
-        const isToday = ev.event_date_from === localDay;
+        const isToday = ev.event_date_from <= localDay;
         const isTomorrow = ev.event_date_from === addDays(localDay, 1);
-        const dateLabel = ev.event_date_from
-          ? new Date(ev.event_date_from + 'T12:00Z').toLocaleDateString(language, {
-              timeZone: 'Europe/Zagreb', day: 'numeric', month: 'short',
-            })
-          : '';
+        const dateLabel = isToday ? null : new Date(ev.event_date_from + 'T12:00Z').toLocaleDateString(language, {
+          timeZone: 'Europe/Zagreb', day: 'numeric', month: 'short',
+        });
         const venue = ev.venue || ev.location || '';
         feed.push({
           id: `city-event-${ev.id}`,
@@ -417,11 +393,11 @@ export function WhatIsHappeningToday() {
           icon: Megaphone,
           iconColor: 'text-accent',
           accentClass: 'border-accent/20 bg-accent/5',
-          title: `${emoji} ${ev.title}`,
-          subtitle: [dateLabel, venue].filter(Boolean).join(' · '),
-          link: ev.website_url || '/events',
+          title: ev.title,
+          subtitle: [dateLabel, ev.event_date_from >= localDay && ev.time, venue].filter(Boolean).join(' · '),
+          link: eventPath(ev),
           badge: isToday ? { hr: 'Danas', en: 'Today', it: 'Oggi', de: 'Heute' }[language] : undefined,
-          badgeClass: 'bg-accent text-white',
+          badgeClass: 'bg-accent text-accent-foreground',
         });
       }
     }
@@ -449,7 +425,7 @@ export function WhatIsHappeningToday() {
         <h2 className="text-sm font-semibold text-foreground">{t('happening.sectionTitle')}</h2>
         {lastUpdate && (
           <span className="text-[10px] text-muted-foreground ml-auto">
-            {t('happening.updated')}: {lastUpdate}
+            Sport · {t('happening.updated')} {lastUpdate}
           </span>
         )}
       </div>
@@ -458,6 +434,12 @@ export function WhatIsHappeningToday() {
         <AnimatePresence mode="popLayout">
           {cards.map((card) => {
             const Icon = card.icon;
+            const internal = card.link?.startsWith('/events?event=');
+            const url = internal || /^https?:\/\//i.test(card.link || '') ? card.link : null;
+            const openCard = () => {
+              if (internal) navigate(url);
+              else if (url) window.open(url, '_blank', 'noopener,noreferrer');
+            };
             return (
               <motion.div
                 key={card.id}
@@ -467,7 +449,10 @@ export function WhatIsHappeningToday() {
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.3 }}
                 className={`rounded-xl border p-3.5 ${card.accentClass} ${card.link ? 'cursor-pointer hover:shadow-md transition-shadow' : ''} ${card.pulsing ? 'ring-1 ring-destructive/30' : ''}`}
-                onClick={() => card.link && window.open(card.link, '_blank', 'noopener,noreferrer')}
+                role={url ? 'link' : undefined}
+                tabIndex={url ? 0 : undefined}
+                onClick={url ? openCard : undefined}
+                onKeyDown={event => { if (url && event.key === 'Enter') openCard(); }}
               >
                 <div className="flex items-start gap-2.5">
                   <Icon className={`h-4.5 w-4.5 mt-0.5 flex-shrink-0 ${card.iconColor}`} />

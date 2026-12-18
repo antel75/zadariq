@@ -12,7 +12,6 @@ import Discover from "./pages/Discover";
 const Index = lazy(() => import("./pages/Index"));
 const SearchResults = lazy(() => import("./pages/SearchResults"));
 const BusinessDetail = lazy(() => import("./pages/BusinessDetail"));
-const BusinessOwnerPanel = lazy(() => import("./pages/BusinessOwnerPanel"));
 const CategoryBrowse = lazy(() => import("./pages/CategoryBrowse"));
 const Emergency = lazy(() => import("./pages/Emergency"));
 const ForBusiness = lazy(() => import("./pages/ForBusiness"));
@@ -51,6 +50,10 @@ const ResetPassword = lazy(() => import("./pages/ResetPassword"));
 const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 
 const DataSources = lazy(() => import("./pages/DataSources"));
+const Marenda = lazy(() => import("./pages/Marenda"));
+const Puls = lazy(() => import("./pages/Puls"));
+const Izleti = lazy(() => import("./pages/Izleti"));
+const Prognoza = lazy(() => import("./pages/Prognoza"));
 const ZadarDanas = lazy(() => import("./pages/ZadarDanas"));
 
 const queryClient = new QueryClient();
@@ -73,7 +76,7 @@ const App = () => (
                   <Route path="/grad" element={<Index />} />
                   <Route path="/search" element={<SearchResults />} />
                   <Route path="/business/:id" element={<BusinessDetail />} />
-                  <Route path="/business/:id/panel" element={<BusinessOwnerPanel />} />
+                  <Route path="/business/:id/panel" element={<Navigate to="/owner/dashboard" replace />} />
                   <Route path="/category/:categoryId" element={<CategoryBrowse />} />
                   <Route path="/emergency" element={<Emergency />} />
                   <Route path="/for-business" element={<ForBusiness />} />
@@ -93,6 +96,10 @@ const App = () => (
                   <Route path="/ev-chargers" element={<EvChargers />} />
                   <Route path="/data-sources" element={<DataSources />} />
                   <Route path="/events" element={<Events />} />
+                  <Route path="/marenda" element={<Marenda />} />
+                  <Route path="/puls" element={<Puls />} />
+                  <Route path="/izleti" element={<Izleti />} />
+                  <Route path="/prognoza" element={<Prognoza />} />
                   <Route path="/danas" element={<ZadarDanas />} />
                   <Route path="/znamenitosti" element={<Znamenitosti />} />
                   <Route path="/quest" element={<ZadarQuest />} />

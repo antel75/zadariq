@@ -1,0 +1,79 @@
+{
+  "ac5f38bb-e9b0-4f0e-869f-5a724106de33": {
+    "order": 1,
+    "before": [
+      44.1195,
+      15.2214
+    ],
+    "name": "Morske orgulje",
+    "lat": 44.1170401,
+    "lon": 15.2199924,
+    "source": "https://www.openstreetmap.org/way/146457741"
+  },
+  "3085cbc2-ceb7-416c-b4ab-4a86b3e4d1cd": {
+    "order": 2,
+    "before": [
+      44.1193,
+      15.2213
+    ],
+    "name": "Pozdrav suncu",
+    "lat": 44.117168,
+    "lon": 15.2201211,
+    "source": "https://www.openstreetmap.org/relation/8477184"
+  },
+  "112ce3ea-9458-4336-afc2-8bb46f7055a4": {
+    "order": 3,
+    "before": [
+      44.1189,
+      15.2235
+    ],
+    "name": "Forum",
+    "lat": 44.1156087,
+    "lon": 15.2243097,
+    "source": "https://www.openstreetmap.org/way/363120334"
+  },
+  "dd324b0e-e619-4a05-94de-c2b1ec8648ff": {
+    "order": 4,
+    "before": [
+      44.1187,
+      15.2238
+    ],
+    "name": "Crkva Sv. Donata",
+    "lat": 44.1158421,
+    "lon": 15.2243659,
+    "source": "https://www.openstreetmap.org/way/146453816"
+  },
+  "3e28af9e-ed57-4468-be1a-2ddde531d8ed": {
+    "order": 5,
+    "before": [
+      44.1182,
+      15.2242
+    ],
+    "name": "Široka ulica",
+    "lat": 44.1153264,
+    "lon": 15.2258103,
+    "source": "https://www.openstreetmap.org/way/363155216"
+  },
+  "c01c12cc-87f8-4109-ac3c-eeb724640055": {
+    "order": 6,
+    "before": [
+      44.1177,
+      15.2256
+    ],
+    "name": "Trg pet bunara",
+    "lat": 44.112448,
+    "lon": 15.228796,
+    "source": "https://www.openstreetmap.org/way/303098375"
+  },
+  "7cc2f161-36c3-4fea-a6b3-a3015094d64d": {
+    "order": 7,
+    "before": [
+      44.1198,
+      15.2196
+    ],
+    "name": "Riva · Morske orgulje",
+    "lat": 44.1170401,
+    "lon": 15.2199924,
+    "source": "https://www.openstreetmap.org/way/146457741"
+  }
+}

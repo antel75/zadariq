@@ -1,5 +1,6 @@
+import { pointFor, mapLink } from '@/lib/locations/navigation';
 import { CityHeading } from '@/components/CityShell';
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { Navigation, Waves, MapPin } from 'lucide-react';
@@ -82,14 +83,14 @@ export default function Place() {
   const [activeFilter, setActiveFilter] = useState('all');
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
 
-  useEffect(() => {
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        pos => setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-        () => {}
-      );
-    }
-  }, []);
+  const [unavailable,setUnavailable] = useState(false);
+  function nearMe() {
+    if (!navigator.geolocation) { setUnavailable(true); return; }
+    navigator.geolocation.getCurrentPosition(
+      pos => { setUserLocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }); setUnavailable(false); },
+      () => setUnavailable(true), {timeout:8000, maximumAge:60000}
+    );
+  }
 
   function getDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
     const R = 6371000;
@@ -99,10 +100,17 @@ export default function Place() {
     return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a)));
   }
 
-  const beachesWithDist = BEACHES.map(b => ({
-    ...b,
-    distance: userLocation ? getDistance(userLocation.lat, userLocation.lng, b.lat, b.lng) : null
-  })).sort((a, b) => (a.distance ?? 99999) - (b.distance ?? 99999));
+  const beachesWithDist = BEACHES.map(b => {
+    const place = {id:b.id,name:b.name.hr,address:''};
+    const point = pointFor(place);
+    const town = b.id.startsWith('petrcane') ? 'Petrčane'
+      : /bibinje|lipauska|ruzica|branimirova/.test(b.id) ? 'Bibinje'
+      : /sukosan|childrens|mulic|jaz/.test(b.id) ? 'Sukošan' : 'Zadar';
+    return {
+      ...b, point, link:mapLink(place) || mapLink({...place,address:town+', Hrvatska'},'search'),
+      distance: userLocation && point ? getDistance(userLocation.lat, userLocation.lng,point.lat,point.lng) : null,
+    };
+  }).sort((a, b) => (a.distance ?? 99999) - (b.distance ?? 99999));
 
   const filtered = activeFilter === 'all'
     ? beachesWithDist
@@ -112,6 +120,8 @@ export default function Place() {
   return (
     <div className="city-page">
       <CityHeading title={{hr:'Plaže Zadra',en:'Beaches of Zadar',it:'Spiagge di Zara',de:'Strände von Zadar'}[language]} subtitle={filtered.length + " · Petrčane → Sukošan"} actions={<LanguageSelector />} />
+      <button className="m-2 p-2 rounded-xl bg-secondary" onClick={nearMe}>{lang==='hr'?'Poredaj po blizini':'Sort by distance'}</button>
+      {unavailable && <p role="status">{lang==='hr'?'Lokacija nije dostupna':'Location unavailable'}</p>}
 
       <main className="city-content city-beaches">
         <div className="city-pills">
@@ -156,13 +166,13 @@ export default function Place() {
                   </div>
                 </div>
                 
-                  <a href={`https://maps.google.com/maps/dir/?api=1&destination=${beach.lat},${beach.lng}&travelmode=driving`}
+                  <a href={beach.link || undefined}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/10 text-primary text-xs font-medium hover:bg-primary/20 transition-colors"
                   >
                   <Navigation className="h-3.5 w-3.5" />
-                  {t('action.navigate')}
+                  {beach.point ? t('action.navigate') : lang==='hr' ? 'Potraži' : 'Search'}
                   </a>
               </div>
             </div>

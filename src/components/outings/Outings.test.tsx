@@ -15,6 +15,7 @@ import { outingDates } from './calendar';
 // All queries and progress updates use local test fixtures.
 const backend = vi.hoisted(() => ({ from: vi.fn(), rpc: vi.fn() }));
 vi.mock('@/integrations/supabase/client', () => ({ supabase: backend }));
+vi.mock('@/data/events', () => ({ checkedEvents: [] }));
 
 function page(content: ReactNode, client: QueryClient, path = '/') {
   localStorage.setItem('zadariq-lang', 'hr');

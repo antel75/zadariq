@@ -1,0 +1,10 @@
+# Ilustracije vodiča
+Izrađene su ugrađenim alatom ImageGen. Prikazuju ugođaj, bez tvrdnje da je fotografirano konkretno mjesto ili jelo iz ponude. Za web su spremljene u JPEG formatu.
+
+## [Marenda](../public/otkrica/marenda.jpg)
+
+> Use case: editorial food photography. Create a cinematic extra-wide horizontal 3:1 banner for an Adriatic local food magazine. On a small weathered olive-wood outdoor konoba table, a rustic white ceramic shallow bowl with a fine dark blue rim on the RIGHT third containing a beautiful authentic Dalmatian beef pašticada, rich mahogany sauce over a few slices of slow braised beef, pillowy handmade gnocchi, tiny parsley leaves. An understated hunk of torn country bread, and simple carafe of water in the soft golden light. Warm, sun-dappled, elegant, believable, unstyled lunch in coastal Croatia, winter sunshine, shallow depth of field, tactile shadows. The entire left half is quiet, blurred dark olive table in shadow, no props, reserved for later typography. Shot slightly from above in 35mm. The important part of the dish is in the middle horizontal third for responsive cropping. No people, no text, no marks or lettering, no logo. One image.
+
+## [Izleti](../public/otkrica/izleti.jpg)
+
+> Use case: editorial travel photograph for ZadarIQ, a beautiful Dalmatian local discovery guide. Very wide cinematic 3:1 landscape banner. The view on a clear winter afternoon in coastal northern Dalmatia from a rocky hill trail over the sparkling blue Adriatic with enticing layers of overlapping small rugged Croatian islands, warm limestone and olive green pine forest, low horizon, subtle warm analog film colors, believable natural textures, soft golden light from the right, a small sailboat far out on the sea. RIGHT THIRD is a sunlit winding limestone path between scrub and a beautiful windswept pine, framed by the headlands. LEFT HALF quiet and dark in the shadows of an out-of-focus pine, plenty of natural negative space on the left for later typography. Evokes a scenic day trip from Zadar. Professional magazine quality, no text or lettering or branding, no graphic overlays, no people. One wide landscape image.

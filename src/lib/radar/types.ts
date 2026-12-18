@@ -16,6 +16,7 @@ export interface RadarPin {
   subtitle?: string;
   source?: string;
   sourceUrl?: string | null;
+  sundayEvidence?: 'official' | 'matched' | 'manual' | 'unconfirmed';
   fetchedAt?: string | null;
   phone?: string | null;
   /** Route inside the app to open more detail */

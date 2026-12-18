@@ -1,0 +1,86 @@
+import { useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowUpRight, MapPin, Phone, Search, Utensils } from 'lucide-react';
+import { TipButton } from '@/components/community/TipButton';
+import { ShareAction } from '@/components/ShareAction';
+import { PageSEO } from '@/components/PageSEO';
+import { Footer } from '@/components/Footer';
+import { displayDay, useOutingDates } from '@/components/outings/calendar';
+import { lunches, menuFor, type Lunch } from '@/data/guides/marenda';
+import lunchPoints from '@/data/guides/lunchPoints.json';
+import { mapLink, normalized } from '@/lib/locations/navigation';
+import './Marenda.css';
+
+const euro = new Intl.NumberFormat('hr-HR',{style:'currency',currency:'EUR'});
+
+function lunchMap(place: Lunch) {
+  const point = lunchPoints.find(p => p.slug === place.slug && p.address === place.address);
+  return mapLink(point ? { ...place, lat: point.lat, lng: point.lng, trusted: true } : place, 'search');
+}
+
+export default function Marenda() {
+  const {today} = useOutingDates();
+  const [params,setParams] = useSearchParams();
+  const focus = lunches.find(p=>p.slug===params.get('lokal'));
+  const [query,setQuery] = useState('');
+  const [budget,setBudget] = useState(false);
+  const hits = (focus?[focus]:lunches).map(place=>({place,dishes:menuFor(place,today)}))
+    .filter(({place,dishes})=>(!budget || dishes.some(([,price])=>price<=10)) &&
+      normalized([place.name,place.area,place.address,place.about,place.keywords,...dishes.map(d=>d[0])].join(' ')).includes(normalized(query)));
+  const reset = () => {setParams({});setQuery('');setBudget(false);};
+  return <>
+    <PageSEO title="Gdje na marendu u Zadru? · ZadarIQ" description="Istraži marende po kvartu, usporedi cijene iz jelovnika, nazovi lokal i pošalji prijedlog ekipi." path="/marenda" />
+    <main className="iq-wrap lunch">
+      <div className="lunch-top">
+        <Link to="/grad"><ArrowLeft size={17} /> Gradski vodič</Link>
+        <ShareAction title="Gdje na marendu?" path="/marenda" text="Biramo gdje ćemo jesti u Zadru. Što kažeš?" />
+      </div>
+      {!focus && <section className="lunch-cover">
+        <img src="/otkrica/marenda.jpg" alt="" />
+        <div>
+          <strong><Utensils size={16}/> ZADAR I OKOLICA</strong>
+          <h1>Gdje na<br/>marendu<span>?</span></h1>
+          <p>Na žlicu, s gradela ili nešto za ponijeti. Odaberi kvart pa provjeri što se danas kuha.</p>
+          <TipButton topic="marenda" label="Dojavi dobru marendu" />
+        </div>
+        <small>AI ilustracija</small>
+      </section>}
+      {focus ? <div className="lunch-picked"><button onClick={reset}><ArrowLeft size={17}/> Sve marende</button><h1>Prijedlog za marendu</h1></div>
+        : <div className="lunch-find">
+          <label><Search size={18}/><input aria-label="Traži marendu" placeholder="Kvart, jelo ili lokal…" value={query} onChange={e=>setQuery(e.target.value)} type="search" /></label>
+          {lunches.some(p=>menuFor(p,today).length>0) && <button aria-pressed={budget} onClick={()=>setBudget(!budget)}>Do 10 €</button>}
+        </div>}
+      <p className="lunch-status" role="status">{hits.length ? 'Cijene su iz objavljenih jelovnika. Za današnju dostupnost nazovi prije polaska.' : 'Nema rezultata za ovaj odabir.'}
+        {(query || budget) && <button onClick={reset}>Očisti filtre</button>}
+      </p>
+      <div className="lunch-grid">
+        {hits.map(({place:p,dishes})=><article key={p.slug}>
+          <div className="lunch-line">
+            <span>{p.area}</span>
+            <ShareAction path={'/marenda?lokal='+p.slug} title={p.name} text={'Idemo na marendu? '+p.name+' · '+p.address} compact />
+          </div>
+          <h2>{p.name}</h2>
+          <a className="lunch-address" href={lunchMap(p)!} target="_blank" rel="noopener noreferrer"><MapPin size={16}/>{p.address} <ArrowUpRight size={14}/></a>
+          <h3>{p.about}</h3>
+          <p>{p.note}</p>
+          {dishes.length>0 && <div className="lunch-dishes">
+            {dishes.filter(([,price])=>!budget||price<=10).map(([item,price])=><div key={item}><span>{item}</span><b>{euro.format(price)}</b></div>)}
+            <small>Cjenik pregledan {displayDay(p.prices!.reviewed,'hr',{day:'numeric',month:'long',year:'numeric'})}
+              {p.menu && <> · <a target="_blank" rel="noopener noreferrer" href={p.menu}>PDF</a></>}
+            </small>
+          </div>}
+          <div className="lunch-actions">
+            <a href={'tel:+385'+p.phone.slice(1).replace(/ /g,'')} aria-label={'Nazovi '+p.name+' '+p.phone}><Phone size={16}/>{p.phone}</a>
+            <a href={p.source} target="_blank" rel="noopener noreferrer">Ponuda lokala <ArrowUpRight size={16}/></a>
+          </div>
+          <TipButton compact topic="marenda" subject={p.name} label="Javi današnje jelo ili cijenu" />
+        </article>)}
+      </div>
+      <section className="lunch-bottom"><div><h2>Što si dobro pojeo?</h2>
+        <p>Napiši gdje, što i koliko si platio. Dodaj datum da možemo provjeriti ponudu.</p></div>
+        <TipButton topic="marenda" label="Predloži lokal" />
+      </section>
+    </main>
+    <Footer />
+  </>;
+}

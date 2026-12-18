@@ -1,0 +1,112 @@
+{
+  "radne": {
+    "name": "Radne-nedjelje.com",
+    "url": "https://radne-nedjelje.com/?location=zadar",
+    "official": false
+  },
+  "nedjelja": {
+    "name": "Nedjelja.hr",
+    "url": "https://nedjelja.hr/zadar",
+    "official": false
+  },
+  "portal": {
+    "name": "Portal.hr",
+    "url": "https://www.portal.hr/trgovine/zadar/",
+    "official": false
+  },
+  "supernova": {
+    "name": "Supernova Zadar",
+    "url": "https://www.supernova-zadar.hr/radno-vrijeme/",
+    "official": true
+  },
+  "hey": {
+    "name": "Hey Park Zadar",
+    "url": "https://heyparks.hr/lokacije/zadar/",
+    "official": true
+  },
+  "cg": {
+    "name": "City Galleria · Müller",
+    "url": "https://citygalleria.hr/trgovine/muller/",
+    "official": true
+  },
+  "cgspar": {
+    "name": "City Galleria · SPAR",
+    "url": "https://citygalleria.hr/trgovine/spar/",
+    "official": true
+  },
+  "park": {
+    "name": "City Park Zadar",
+    "url": "https://www.cityparkzadar.hr/hr/radne-nedjelje",
+    "official": true
+  },
+  "ribola": {
+    "name": "Ribola",
+    "url": "https://ribola.hr/radno-vrijeme-nedjeljom/",
+    "official": true
+  },
+  "konzum": {
+    "name": "Konzum",
+    "url": "https://www.konzum.hr/trgovine",
+    "official": true
+  },
+  "lidl1": {
+    "name": "Lidl",
+    "url": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/benka-benkovica-17/",
+    "official": true
+  },
+  "lidl2": {
+    "name": "Lidl",
+    "url": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/put-murvice-18/",
+    "official": true
+  },
+  "lidl3": {
+    "name": "Lidl",
+    "url": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/benkovacka-cesta-2/",
+    "official": true
+  },
+  "kaufland1": {
+    "name": "Kaufland",
+    "url": "https://www.kaufland.hr/usluge/poslovnica/zadar-2030.html",
+    "official": true
+  },
+  "kaufland2": {
+    "name": "Kaufland",
+    "url": "https://www.kaufland.hr/usluge/poslovnica/zadar-sinjoretovo-6130.html",
+    "official": true
+  },
+  "studenac": {
+    "name": "Studenac",
+    "url": "https://www.studenac.hr/trgovine/597/kusaj-domace",
+    "official": true
+  },
+  "bipa": {
+    "name": "Bipa",
+    "url": "https://bipa.hr/poslovnice/",
+    "official": true
+  },
+  "emmezeta": {
+    "name": "Emmezeta",
+    "url": "https://www.emmezeta.hr/cms/page/view/page_id/8",
+    "official": true
+  },
+  "jysk": {
+    "name": "JYSK",
+    "url": "https://jysk.hr/trgovine/zadar/ulica-matije-gupca",
+    "official": true
+  },
+  "pivac": {
+    "name": "Pivac",
+    "url": "https://pivac.hr/hr/prodajna-mjesta",
+    "official": true
+  },
+  "skrticaPivac": {
+    "name": "Škrtica.hr",
+    "url": "https://www.skrtica.hr/trgovine/pivac/zadar",
+    "official": false
+  },
+  "skrticaEuro": {
+    "name": "Škrtica.hr",
+    "url": "https://www.skrtica.hr/trgovine/eurospin/zadar",
+    "official": false
+  }
+}

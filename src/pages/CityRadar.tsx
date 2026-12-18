@@ -1,3 +1,4 @@
+import { clearSundayCache, sundayCoverage } from '@/lib/sunday/load';
 import { useCallback, useEffect, useMemo, useRef, useState, lazy, Suspense } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CalendarDays, ChevronDown, Crosshair, List, LoaderCircle, Map, Search, X } from 'lucide-react';
@@ -15,6 +16,9 @@ import { LayerChips } from '@/components/radar/LayerChips';
 import { getLayer, loadStoredLayers, storeLayers } from '@/lib/radar';
 import { RadarPin } from '@/lib/radar/types';
 import { isOpen } from '@/components/radar/placeDisplay';
+import { isTime, locatePin, normalizeSearch, openAt, pinKey } from '@/lib/radar/filters';
+import { TipButton } from '@/components/community/TipButton';
+import { ShareAction } from '@/components/ShareAction';
 import '@/components/radar/Radar.css';
 
 function getDistance(lat1: number, lng1: number, lat2: number, lng2: number): number {
@@ -33,18 +37,29 @@ export default function CityRadar() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { isAdmin } = useAuth();
 
-  const previewParam = searchParams.get('preview');
+  const previewParam = isAdmin && validSunday(searchParams.get('preview')) ? searchParams.get('preview') : null;
   const layerParam = searchParams.get('layer');
   const editMode = !!previewParam && isAdmin;
 
   const [now, setNow] = useState(() => new Date());
-  const [chosenSunday, setChosenSunday] = useState<string | null>(null);
+  const chosenSunday = searchParams.get('date');
+  const focus = searchParams.get('id');
+  const update = (patch: Record<string,string | null>) => {
+    const params = new URLSearchParams(searchParams);
+    for(const [key,value] of Object.entries(patch)) {
+      if(value) params.set(key,value);
+      else params.delete(key);
+    }
+    setSelectedId(null);
+    setSearchParams(params,{replace:true});
+  };
   const firstSunday = upcomingSunday(now);
   const sundayDate = validSunday(previewParam)
     ? previewParam
-    : chosenSunday && chosenSunday >= firstSunday ? chosenSunday : firstSunday;
+    : validSunday(chosenSunday) && chosenSunday >= firstSunday && chosenSunday <= addDays(firstSunday,21) ? chosenSunday : firstSunday;
   const dayState = { sundayDate, isLiveSunday: !previewParam && sundayDate === zagrebDate(now) };
-  const [view, setView] = useState<'list' | 'map'>(previewParam ? 'map' : 'list');
+  const view = searchParams.get('view')==='map' || (previewParam && !searchParams.has('view')) ? 'map' : 'list';
+  const setView = (value:string)=>update({view:value});
   const [query, setQuery] = useState('');
   const [onlyOpen, setOnlyOpen] = useState(false);
   const [locating, setLocating] = useState(false);
@@ -59,7 +74,10 @@ export default function CityRadar() {
   const hasSunday = activeLayers.includes('sunday');
   const sundayOnly = hasSunday && activeLayers.length === 1;
   const planned = hasSunday && !dayState.isLiveSunday;
-  const showOpenFilter = !(sundayOnly && planned);
+  const at = searchParams.get('sat');
+  const arrival = sundayOnly && isTime(at) ? at : '';
+  const official = sundayOnly && searchParams.has('sluzbeno');
+  const showOpenFilter = !arrival && !(sundayOnly && planned);
   const filterOpen = showOpenFilter && onlyOpen;
   // Keep the list in place during the minute refresh, but never mix dates or layer selections.
   const selection = [sundayDate, dayState.isLiveSunday, ...activeLayers].join('/');
@@ -77,8 +95,10 @@ export default function CityRadar() {
   const mapInstance = useRef<LeafletMap | null>(null);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(new Date()), 60000);
-    return () => clearInterval(timer);
+    const resume=()=>{ if (document.visibilityState==='visible') setNow(new Date()); };
+    const timer = setInterval(resume, 60000);
+    document.addEventListener('visibilitychange',resume);
+    return () => {clearInterval(timer);document.removeEventListener('visibilitychange',resume);};
   }, []);
 
   useEffect(() => {
@@ -132,12 +152,13 @@ export default function CityRadar() {
     if (!pinsByLayer) return [];
     const bySource = new globalThis.Map<string, RadarPin>();
     activeLayers.flatMap(id => pinsByLayer[id] || []).forEach(pin => {
-      const previous = bySource.get(pin.sourceId);
-      if (!previous || (pin.layerId === 'sunday' && dayState.isLiveSunday) || pin.status === 'duty') bySource.set(pin.sourceId, pin);
+      const previous = bySource.get(pinKey(pin));
+      if (!previous || (pin.layerId === 'sunday' && dayState.isLiveSunday) || pin.status === 'duty') bySource.set(pinKey(pin),editMode ? pin : locatePin(pin));
     });
-    const term = query.toLocaleLowerCase().trim();
+    const term = normalizeSearch(query);
     const all = [...bySource.values()].filter(pin =>
-      (!term || `${pin.name} ${pin.address}`.toLocaleLowerCase().includes(term)) &&
+      (!focus || pin.sourceId === focus) && (!official || pin.sundayEvidence === 'official') &&
+      openAt(pin, arrival) && (!term || normalizeSearch(`${pin.name} ${pin.address}`).includes(term)) &&
       (!filterOpen || isOpen(pin))
     );
     const withDistance = all.map(p =>
@@ -153,7 +174,7 @@ export default function CityRadar() {
       if (b.distance != null) return 1;
       return a.name.localeCompare(b.name);
     });
-  }, [activeLayers, pinsByLayer, userLocation, query, filterOpen, dayState.isLiveSunday]);
+  }, [activeLayers, pinsByLayer, userLocation, query, filterOpen, dayState.isLiveSunday, focus, official, arrival, editMode]);
 
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
@@ -162,19 +183,25 @@ export default function CityRadar() {
   }, [pinsByLayer]);
 
   const openCount = pins.filter(isOpen).length;
+  const located = pins.filter(pin=>pin.lat!=null && pin.lng!=null).length;
 
   const toggleLayer = (id: string) => {
-    const next = activeLayers.includes(id) ? activeLayers.filter(x => x !== id) : [...activeLayers, id];
+    const others = activeLayers.filter(key=>key!=='sunday' && key!==id);
+    const next = activeLayers.includes(id) ? (others.length ? others : ['open-now'])
+      : id==='sunday' ? ['sunday'] : [...others,id];
     setChosenLayers(next);
-    if (next.length === 1 && next[0] === 'sunday') setOnlyOpen(false);
-    storeLayers(next);
-    if (layerParam) {
-      const params = new URLSearchParams(searchParams);
-      params.delete('layer');
-      setSearchParams(params, { replace: true });
-    }
+    setOnlyOpen(false);
+    setQuery('');
+    if (!next.includes('sunday')) storeLayers(next);
+    update({layer: next.length===1 ? next[0] : null, date:null, sat:null, sluzbeno:null, id:null, preview:null});
   };
 
+  const clearFilters = () => {
+    setQuery('');
+    setSnap('peek');
+    setOnlyOpen(false);
+    update({sat:null,sluzbeno:null,id:null});
+  };
   const onMapReady = useCallback((map: LeafletMap | null) => { mapInstance.current = map; }, []);
 
   const handleSelect = useCallback((pin: RadarPin) => {
@@ -195,8 +222,8 @@ export default function CityRadar() {
       });
       return { ...prev, layers };
     });
-    const { error } = await supabase.from('pending_places').update({ lat, lng }).eq('id', pin.draggableId);
-    if (error) toast.error(`Greška: ${error.message}`);
+    const { error } = await supabase.from('pending_places').update({ lat, lng }).eq('id', pin.draggableId).select('id').single();
+    if (error) { setResult(null); setRefresh(n=>n+1); toast.error(`Greška: ${error.message}`); }
     else toast.success(`✓ ${pin.name}: ${lat.toFixed(5)}, ${lng.toFixed(5)}`);
   }, []);
 
@@ -206,6 +233,12 @@ export default function CityRadar() {
   });
   const allFailed = activeLayers.length > 0 && activeLayers.every(id => failedLayers.includes(id));
   const mapView = view === 'map';
+  const coverage = sundayOnly && !loading ? sundayCoverage() : null;
+  const retry=()=>{
+    if(sundayOnly)clearSundayCache();
+    setResult(null);
+    setRefresh(n=>n+1);
+  };
 
   return (
     <main className="rd-app iq-wrap" data-view={view} lang={isEn ? 'en' : 'hr'}>
@@ -256,7 +289,7 @@ export default function CityRadar() {
               aria-label={isEn ? 'Sunday date' : 'Datum nedjelje'}
               value={sundayDate}
               disabled={!!previewParam}
-              onChange={e => { setChosenSunday(e.target.value); setOnlyOpen(false); }}
+              onChange={e => { update({date:e.target.value,id:null}); setOnlyOpen(false); }}
             >
               {[...new Set([sundayDate, ...Array.from({ length: 4 }, (_, i) => addDays(firstSunday, i * 7))])]
                 .sort().map(date => (
@@ -283,6 +316,22 @@ export default function CityRadar() {
       </div>
       <LayerChips active={activeLayers} counts={counts} isEn={isEn} onToggle={toggleLayer} />
 
+      {sundayOnly && <div className="rd-planner">
+        <label>{isEn ? 'Arrival' : 'Dolazim u'}
+          <input type="time" aria-label={isEn ? 'Arrival time' : 'Vrijeme dolaska'} value={arrival}
+            onChange={event=>{ setOnlyOpen(false); update({sat:event.target.value}); }} />
+        </label>
+        {arrival && <button aria-label={isEn?'All day':'Cijeli dan'} title={isEn?'All day':'Cijeli dan'} onClick={()=>update({sat:null})}><X size={14} /></button>}
+        <button aria-pressed={official} onClick={()=>update({sluzbeno:official?null:'1'})}>
+          {isEn?'Official only':'Samo službeno'}
+        </button>
+        <ShareAction path={'/radar?layer=sunday&date='+sundayDate+(arrival?'&sat='+arrival:'')+(official?'&sluzbeno=1':'')}
+          title={title} text={isEn?'Check shop hours · '+sundayLabel:'Što radi u nedjelju? '+sundayLabel+(arrival?' u '+arrival:'')} compact />
+      </div>}
+      {sundayOnly && chosenSunday && chosenSunday !== sundayDate && <p role="status" className="rd-alert">
+        {isEn?'This date is outside our schedule. Showing the next Sunday.':'Datum iz poveznice je izvan rasporeda. Prikazujemo prvu sljedeću nedjelju.'}
+      </p>}
+      {focus && <button className="rd-action" onClick={clearFilters}>{isEn?'All locations':'Sve lokacije'} <X size={17} /></button>}
       {previewParam && (
         <p className="rd-alert">
           {isEn ? 'Preview' : 'Pregled'} <strong>{previewParam}</strong> · {editMode
@@ -294,17 +343,26 @@ export default function CityRadar() {
         <div role="alert" className="rd-alert">
           {isEn ? 'Could not load ' : 'Ne mogu učitati '}
           {failedLayers.map(id => getLayer(id)?.label[isEn ? 'en' : 'hr']).join(', ')}.
-          {' '}<button onClick={() => { setResult(null); setRefresh(n => n + 1); }}>{isEn ? 'Try again' : 'Pokušaj ponovno'}</button>
+          {' '}<button onClick={retry}>{isEn ? 'Try again' : 'Pokušaj ponovno'}</button>
         </div>
       )}
 
+      {coverage && coverage.status!=='live' && !allFailed && (
+        <p className="rd-alert" role="status">
+          {coverage.status==='saved' ? (isEn?'Live update unavailable. Check the dates on each schedule.':'Osvježavanje nije uspjelo. Provjeri datume uz pojedine satnice.')
+            : (isEn?'Some sources disagree or are unavailable.':'Pojedini izvori nisu dostupni ili se ne slažu.')}
+          {' '}<button onClick={retry}>{isEn?'Retry':'Provjeri opet'}</button>
+        </p>
+      )}
       {!allFailed && (
         <div className="rd-results">
           <p aria-live="polite">
             {loading ? (isEn ? 'Loading…' : 'Učitavanje…') : (
               <>
                 <strong>{isEn ? 'Results' : 'Rezultati'} <span>{pins.length}</span></strong>
-                {(!sundayOnly || dayState.isLiveSunday) && <span className="rd-total">{openCount} {isEn ? 'open now' : 'otvoreno sada'}</span>}
+                {mapView && located<pins.length && <span>{located} {isEn?'mapped':'na karti'} · {pins.length-located} {isEn?'address only':'samo adresa'}</span>}
+                {arrival && !mapView && <span>{isEn?'at':'u'} {arrival}</span>}
+                {!mapView && !arrival && (!sundayOnly || dayState.isLiveSunday) && <span className="rd-total">{openCount} {isEn ? 'open now' : 'otvoreno sada'}</span>}
               </>
             )}
           </p>
@@ -326,7 +384,10 @@ export default function CityRadar() {
             loading={loading}
             planned={planned}
             sundayDate={hasSunday ? sundayLabel : undefined}
-            onClear={query || filterOpen ? () => { setQuery(''); setOnlyOpen(false); } : undefined}
+            dayKey={sundayDate}
+            arrival={arrival}
+            onMap={pin=>{setView('map');handleSelect(pin);window.scrollTo({top:0});}}
+            onClear={query || filterOpen || arrival || official || focus ? clearFilters : undefined}
           />
           {pins.length > 0 && <p className="rd-note rd-footnote">
             {isEn
@@ -340,7 +401,7 @@ export default function CityRadar() {
             <RadarMap
               pins={pins}
               userLocation={userLocation}
-              selectedId={selectedId}
+              selectedId={pins.some(p=>p.id===selectedId)?selectedId:null}
               isEn={isEn}
               planned={planned}
               editMode={editMode}
@@ -361,7 +422,7 @@ export default function CityRadar() {
           <RadarSheet
             pins={pins}
             snap={snap}
-            selectedId={selectedId}
+            selectedId={pins.some(p=>p.id===selectedId)?selectedId:null}
             isEn={isEn}
             planned={planned}
             loading={loading}
@@ -370,6 +431,11 @@ export default function CityRadar() {
           />
         </div>
       )}
+      <div className="rd-help">
+        <p>{sundayOnly ? (isEn?'Missing hours do not mean a shop is closed.':'Ako trgovine nema na popisu, moguće je da raspored još nije objavljen.') :
+          (isEn?'Found a wrong location or hours?':'Primijetio si krivu lokaciju ili satnicu?')}</p>
+        <TipButton topic="radar" label={isEn?'Send a correction':'Javi ispravak'} context={sundayOnly ? sundayDate : ''} />
+      </div>
     </main>
   );
 }

@@ -1,0 +1,444 @@
+[
+  {
+    "id": "gs1",
+    "name": "INA Jazine",
+    "address": "Marka Marulića 1a, Zadar",
+    "displayAddress": "Marka Marulića 1a, Zadar",
+    "lat": 44.110471,
+    "lng": 15.234159,
+    "phone": "091 497 1326",
+    "hours": [
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-jazine/"
+  },
+  {
+    "id": "gs2",
+    "name": "INA Voštarnica · Branimirova obala",
+    "address": "Ul. kneza Branimira 20a, Zadar",
+    "displayAddress": "Obala kneza Branimira 20a, Zadar",
+    "lat": 44.118043,
+    "lng": 15.228679,
+    "phone": "091 497 1329",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-vostarnica/"
+  },
+  {
+    "id": "gs3",
+    "name": "INA Franka Lisice",
+    "address": "Franka Lisice 83, Zadar",
+    "displayAddress": "Franka Lisice 83, Zadar",
+    "lat": 44.1052147,
+    "lng": 15.2600472,
+    "phone": "091 497 1325",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-franka-lisice/"
+  },
+  {
+    "id": "gs4",
+    "name": "INA Borik · Puntamika",
+    "address": "A. G. Matoša 4, Zadar",
+    "displayAddress": "Antuna Gustava Matoša 4, Zadar",
+    "lat": 44.132009,
+    "lng": 15.211612,
+    "phone": "091 497 1324",
+    "hours": [
+      "07:00–19:00",
+      "07:00–19:00",
+      "07:00–19:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-borik/",
+    "seasonal": true
+  },
+  {
+    "id": "gs5",
+    "name": "INA Put Murvice zapad",
+    "address": "Zagrebačka 38, Zadar",
+    "displayAddress": "Zagrebačka 38, Zadar",
+    "lat": 44.11603,
+    "lng": 15.260641,
+    "phone": "091 497 1328",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-put-murvice-zapad/"
+  },
+  {
+    "id": "gs6",
+    "name": "INA Put Murvice istok",
+    "address": "Zagrebačka 35, Zadar",
+    "displayAddress": "Zagrebačka 35, Zadar",
+    "lat": 44.115439,
+    "lng": 15.259277,
+    "phone": "091 497 1327",
+    "hours": [
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-put-murvice-istok/"
+  },
+  {
+    "id": "gs7",
+    "name": "Petrol Ante Starčevića",
+    "address": "Ul. Ante Starčevića 34, Zadar",
+    "displayAddress": "Ulica Ante Starčevića 34, Zadar",
+    "lat": 44.110535,
+    "lng": 15.2486,
+    "phone": "091 638 6630",
+    "hours": [
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/3784-pm-zadar-ante-starcevica-benzinska-postaja"
+  },
+  {
+    "id": "gs8",
+    "name": "Petrol Gaženica",
+    "address": "Gaženička cesta 22a, Zadar",
+    "displayAddress": "Gaženička cesta 22A, Zadar",
+    "lat": 44.094933,
+    "lng": 15.258994,
+    "phone": "091 464 1075",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/5204-pm-zadar-gazenica-benzinska-postaja"
+  },
+  {
+    "id": "gs9",
+    "name": "Petrol Jadranska · Termiti 51",
+    "address": "Ul. 84. gardijske bojne HV Termiti 51, 23000 Zadar",
+    "displayAddress": "Ulica 84. gardijske bojne HV Termiti 51, Zadar",
+    "lat": 44.091938,
+    "lng": 15.27762,
+    "phone": "091 464 1281",
+    "hours": [
+      "07:00–19:00",
+      "07:00–14:00",
+      "—"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/5206-pm-zadar-jadranska-hv-termiti-51-benzinska-postaja"
+  },
+  {
+    "id": "gs10",
+    "name": "Petrol 72. bojna VP",
+    "address": "72. bojna vojne policije 30, Zadar",
+    "displayAddress": "72. bojna Vojne policije 30, Zadar",
+    "lat": 44.120274,
+    "lng": 15.274422,
+    "phone": "091 665 0273",
+    "hours": [
+      "07:00–14:00",
+      "07:00–14:00",
+      "Zatvoreno"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/5207-pm-zadar-72-bojna-vp-30-benzinska-postaja"
+  },
+  {
+    "id": "gs11",
+    "name": "Petrol Jadranska · Termiti 4",
+    "address": "Ul. 84. gardijske bojne HV Termit 4, Zadar",
+    "displayAddress": "Ulica 84. gardijske bojne HV Termiti 4, Zadar",
+    "lat": 44.102173,
+    "lng": 15.264889,
+    "phone": "091 665 0418",
+    "hours": [
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/5205-pm-zadar-jadranska-hv-termiti-4-benzinska-postaja"
+  },
+  {
+    "id": "gs13",
+    "name": "Tifon Zadar Centar",
+    "address": "Ul. 112. brigade 10, Zadar",
+    "displayAddress": "Ulica 112. brigade 10, Zadar",
+    "lat": 44.113857,
+    "lng": 15.23527,
+    "phone": "091 464 1052",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.gorivo.hr/postaja/45-tifon-d-o-o-bp-zadar",
+    "contactSource": "https://tifon.hr/3rdparty/tifon_hr_map/index.php?format=json"
+  },
+  {
+    "id": "gs14",
+    "name": "Adria Oil Bokanjac",
+    "address": "Put Bokanjca 97, Zadar",
+    "displayAddress": "Put Bokanjca 97, Zadar",
+    "lat": 44.137416,
+    "lng": 15.240631,
+    "phone": "023 400 855",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.adriaoil.hr/benzinske-postaje/"
+  },
+  {
+    "id": "gs16",
+    "name": "Tri Bartola Biogradska",
+    "address": "Biogradska cesta, Zadar",
+    "displayAddress": "Ulica braće Miroslava i Janka Perice 16A, Zadar",
+    "lat": 44.1014836,
+    "lng": 15.2538923,
+    "phone": "",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.openstreetmap.org/way/712657183",
+    "hoursSource": "https://www.gorivo.hr/postaja/1063-tri-bartola-d-o-o-bp-biogradska-zadar"
+  },
+  {
+    "id": "gs20",
+    "name": "Petrol Zaton",
+    "address": "Zadarska cesta 100, Nin (Zaton)",
+    "displayAddress": "Zadarska cesta 100, Zaton, Nin",
+    "lat": 44.226917,
+    "lng": 15.179167,
+    "phone": "091 638 6602",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/3649-pm-zaton-benzinska-postaja"
+  },
+  {
+    "id": "gs21",
+    "name": "Tri Bartola Vir",
+    "address": "Vir",
+    "displayAddress": "Virski put 180, Vir",
+    "lat": 44.285637,
+    "lng": 15.122949,
+    "phone": "",
+    "hours": [
+      "06:00–21:00",
+      "06:00–21:00",
+      "06:00–21:00"
+    ],
+    "source": "https://www.gorivo.hr/postaja/1162-tri-bartola-d-o-o-bp-vir"
+  },
+  {
+    "id": "gs22",
+    "name": "Petrol Bili brig",
+    "address": "Ul. hrvatskog sabora 6b, Zadar (Bili Brig)",
+    "displayAddress": "Ulica Hrvatskog sabora 6B, Zadar",
+    "lat": 44.1201,
+    "lng": 15.262752,
+    "phone": "091 638 6633",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/3833-pm-zadar-hrvatskog-sabora-benzinska-postaja"
+  },
+  {
+    "id": "gs23",
+    "name": "Asmira Marine · D-Marin Dalmacija",
+    "address": "D-Marin Dalmacija, Obala kraljice Jelene 82, 23205 Bibinje",
+    "displayAddress": "Obala kraljice Jelene 82, Bibinje",
+    "lat": 44.0528662,
+    "lng": 15.297414,
+    "phone": "099 420 0791",
+    "hours": [
+      "—",
+      "—",
+      "—"
+    ],
+    "source": "https://www.asmiramarine.com/ofisler.aspx"
+  },
+  {
+    "id": "gs24",
+    "name": "INA Biograd na Moru · Zagrebačka",
+    "address": "Biograd na Moru",
+    "displayAddress": "Franje Tuđmana 45, Biograd na Moru",
+    "lat": 43.940431,
+    "lng": 15.448116,
+    "phone": "091 497 1316",
+    "hours": [
+      "07:00–19:00",
+      "07:00–19:00",
+      "Zatvoreno"
+    ],
+    "source": "https://www.ina.hr/station/biograd-na-moru-zagrebacka/",
+    "seasonal": true
+  },
+  {
+    "id": "gs25",
+    "name": "INA Biograd na Moru · Magistrala",
+    "address": "Magistralna ul. 2, 23210 Biograd na Moru",
+    "displayAddress": "Magistralna ulica 2, Biograd na Moru",
+    "lat": 43.943758,
+    "lng": 15.455802,
+    "phone": "091 497 1314",
+    "hours": [
+      "00:00–24:00",
+      "00:00–24:00",
+      "00:00–24:00"
+    ],
+    "source": "https://www.ina.hr/station/biograd-na-moru-magistrala/"
+  },
+  {
+    "id": "gs26",
+    "name": "Batur Benz Pridraga",
+    "address": "Pridraga",
+    "displayAddress": "Bristovačka ulica, Pridraga",
+    "lat": 44.1275744,
+    "lng": 15.6033664,
+    "phone": "",
+    "hours": [
+      "06:00–23:00",
+      "06:00–23:00",
+      "06:00–23:00"
+    ],
+    "source": "https://www.openstreetmap.org/node/3189776398",
+    "hoursSource": "https://www.gorivo.hr/postaja/909-sija-d-o-o-pridraga-bp-batur-benz-batur-benz"
+  },
+  {
+    "id": "gs27",
+    "name": "Shell Zadar Crno · Supernova",
+    "address": "Ul. Ante Starčevića 2, Zadar",
+    "displayAddress": "72. bojna Vojne policije 2, Zadar",
+    "lat": 44.118574,
+    "lng": 15.271994,
+    "phone": "099 359 9338",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://find.shell.com/hr/fuel/10126756-shell-zadar-crno"
+  },
+  {
+    "id": "ngs1",
+    "name": "INA Voštarnica · Branimirova obala",
+    "address": "Ul. kneza Branimira 20a, Zadar",
+    "displayAddress": "Obala kneza Branimira 20a, Zadar",
+    "lat": 44.118043,
+    "lng": 15.228679,
+    "phone": "091 497 1329",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.ina.hr/station/zadar-vostarnica/"
+  },
+  {
+    "id": "ngs2",
+    "name": "INA Preko",
+    "address": "Preko, Ugljan",
+    "displayAddress": "Artić 4, Preko, Ugljan",
+    "lat": 44.07648,
+    "lng": 15.193947,
+    "phone": "091 497 1321",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.ina.hr/station/preko/"
+  },
+  {
+    "id": "ngs3",
+    "name": "Adria Oil Zaglav",
+    "address": "Zaglav 24 B, 23281 Sali",
+    "displayAddress": "Zaglav 24B, Dugi otok",
+    "lat": 43.949731,
+    "lng": 15.144405,
+    "phone": "023 377 234",
+    "hours": [
+      "07:00–19:00",
+      "07:00–19:00",
+      "08:00–19:00"
+    ],
+    "source": "https://www.adriaoil.hr/benzinske-postaje/"
+  },
+  {
+    "id": "ngs4",
+    "name": "Petrol Gaženica",
+    "address": "Gaženička cesta 22a, Zadar",
+    "displayAddress": "Gaženička cesta 22A, Zadar",
+    "lat": 44.094933,
+    "lng": 15.258994,
+    "phone": "091 464 1075",
+    "hours": [
+      "06:00–22:00",
+      "06:00–22:00",
+      "06:00–22:00"
+    ],
+    "source": "https://www.petrol.hr/prodajna-mjesta/5204-pm-zadar-gazenica-benzinska-postaja",
+    "marineSource": "https://go.petrol.hr/na-putu/za-vozilo/nauticki-benzinski-servisi"
+  },
+  {
+    "id": "ngs5",
+    "name": "Asmira Marine · D-Marin Dalmacija",
+    "address": "D-Marin Dalmacija, Obala kraljice Jelene 82, 23205 Bibinje",
+    "displayAddress": "Obala kraljice Jelene 82, Bibinje",
+    "lat": 44.0528662,
+    "lng": 15.297414,
+    "phone": "099 420 0791",
+    "hours": [
+      "—",
+      "—",
+      "—"
+    ],
+    "source": "https://www.asmiramarine.com/ofisler.aspx"
+  },
+  {
+    "id": "ngs6",
+    "name": "INA Biograd na Moru · Obala",
+    "address": "Obala kralja Petra Krešimira IV 36a, 23210 Biograd na Moru",
+    "displayAddress": "Obala kralja Petra Krešimira IV 36a, Biograd na Moru",
+    "lat": 43.938762,
+    "lng": 15.43982,
+    "phone": "091 497 1315",
+    "hours": [
+      "07:00–19:00",
+      "07:00–19:00",
+      "07:00–19:00"
+    ],
+    "source": "https://www.ina.hr/station/biograd-na-moru-obala/",
+    "seasonal": true
+  },
+  {
+    "id": "ngs7",
+    "name": "Sea Gaspoint Novalja",
+    "address": "Novalja, Pag",
+    "displayAddress": "Obala kneza Domagoja 2, Novalja",
+    "lat": 44.5571134,
+    "lng": 14.882073,
+    "phone": "",
+    "hours": [
+      "08:00–20:00",
+      "08:00–20:00",
+      "08:00–20:00"
+    ],
+    "source": "https://sea-gaspoint-novalja.com/lokacija/"
+  }
+]

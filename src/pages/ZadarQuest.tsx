@@ -1,3 +1,5 @@
+import walk from '@/data/walk.json';
+import { mapLink, validPoint } from '@/lib/locations/navigation';
 import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -23,6 +25,7 @@ interface Checkpoint {
   order_num: number;
   lat: number;
   lng: number;
+  landmark?: string;
   radius_outer: number;
   radius_inner: number;
   story: Record<string, string> | null;
@@ -117,7 +120,18 @@ export default function ZadarQuest() {
       setStartError(hr ? 'Stanice trenutačno nisu dostupne. Pokušaj ponovno.' : 'Checkpoints unavailable. Try again.');
       return;
     }
-    setCheckpoints(cps as Checkpoint[]);
+    const corrected = (cps as Checkpoint[]).map(cp => {
+      const match = walk[cp.id as keyof typeof walk];
+      // Never undo a subsequent correction by the operator.
+      if (!match || match.order !== cp.order_num || cp.lat !== match.before[0] || cp.lng !== match.before[1]) return cp;
+      return {...cp,lat:match.lat,lng:match.lon,landmark:match.name,radius_inner:Math.max(cp.radius_inner,38)};
+    });
+    if (corrected.some(c=>!validPoint(c.lat,c.lng))) {
+      setStarting(null);
+      setStartError(hr?'Provjeravamo lokacije. Pokušaj kasnije.':'Locations under review. Try again later.');
+      return;
+    }
+    setCheckpoints(corrected);
     setLocationError(null);
     setUserLocation(null);
     setAnswer('');
@@ -276,7 +290,8 @@ export default function ZadarQuest() {
                 <p role="status">{dist == null ? (hr ? 'Tražim tvoju lokaciju…' : 'Locating you…')
                   : <>{dist <= cp.radius_outer && (hr ? 'Blizu si · ' : 'Almost there · ')}
                     {dist} m {hr ? 'do stanice' : 'away'}</>}</p>}
-              <a href={`https://maps.google.com/?q=${cp.lat},${cp.lng}`} target="_blank" rel="noopener noreferrer" className="outing-cta">
+              {cp.landmark && <p>{cp.landmark}</p>}
+              <a href={mapLink({name:cp.landmark||'Zadar',lat:cp.lat,lng:cp.lng,trusted:true},'search')!} target="_blank" rel="noopener noreferrer" className="outing-cta">
                 <Navigation size={17} />{hr ? 'Navigacija do stanice' : 'Navigate to checkpoint'}
               </a>
             </section>

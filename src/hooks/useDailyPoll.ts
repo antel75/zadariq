@@ -17,17 +17,12 @@ interface Poll {
   total_votes: number;
 }
 
-function getDailyFingerprint(): string {
-  const nav = navigator;
-  const day = new Date().toISOString().slice(0, 10);
-  const raw = [nav.userAgent, nav.language, screen.width, screen.height, day].join('|');
-  let hash = 0;
-  for (let i = 0; i < raw.length; i++) {
-    const chr = raw.charCodeAt(i);
-    hash = ((hash << 5) - hash) + chr;
-    hash |= 0;
-  }
-  return Math.abs(hash).toString(36);
+// A per-poll random vote token avoids deriving a fingerprint from device characteristics.
+function getVoteToken(id: string) {
+  const key='daily_poll_token_'+id;
+  const token=localStorage.getItem(key) || crypto.randomUUID();
+  localStorage.setItem(key,token);
+  return token;
 }
 
 const VOTE_KEY = 'daily_poll_voted_';
@@ -38,6 +33,7 @@ export function useDailyPoll() {
   const [voted, setVoted] = useState(false);
   const [votedOptionId, setVotedOptionId] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
+  const [voteFailed,setVoteFailed]=useState(false);
 
   const fetchPoll = useCallback(async () => {
     try {
@@ -75,9 +71,10 @@ export function useDailyPoll() {
   const vote = useCallback(async (optionId: string) => {
     if (!poll || voted || submitting) return;
     setSubmitting(true);
+    setVoteFailed(false);
 
     try {
-      const fingerprint = getDailyFingerprint();
+      const fingerprint = getVoteToken(poll.id);
       const { data, error } = await supabase.functions.invoke('daily-poll', {
         body: {
           action: 'vote',
@@ -90,12 +87,11 @@ export function useDailyPoll() {
       // Handle edge function returning error in body
       if (data?.error === 'already_voted') {
         setVoted(true);
-        setVotedOptionId(optionId);
-        localStorage.setItem(VOTE_KEY + poll.id, optionId);
+        setVotedOptionId(localStorage.getItem(VOTE_KEY+poll.id));
         return;
       }
 
-      if (error) throw error;
+      if (error || !data?.success || !data.options) throw new Error('Unconfirmed');
 
       if (data?.success && data.options) {
         setPoll(prev => prev ? { ...prev, options: data.options, total_votes: data.total_votes } : prev);
@@ -103,12 +99,12 @@ export function useDailyPoll() {
         setVotedOptionId(optionId);
         localStorage.setItem(VOTE_KEY + poll.id, optionId);
       }
-    } catch (e) {
-      console.error('Vote error:', e);
+    } catch {
+      setVoteFailed(true);
     } finally {
       setSubmitting(false);
     }
   }, [poll, voted, submitting]);
 
-  return { poll, loading, voted, votedOptionId, submitting, vote };
+  return { poll, loading, voted, votedOptionId, submitting, vote, voteFailed };
 }

@@ -13,12 +13,19 @@
   <url><loc>https://www.zadariq.city/otkrice/punjenje</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.zadariq.city/otkrice/mossa</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.zadariq.city/otkrice/ipertosano</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zadariq.city/danas</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.zadariq.city/place</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/quest</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.zadariq.city/search</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.zadariq.city/emergency</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/transport</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/parking</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.zadariq.city/cinema</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.zadariq.city/kino-zona</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/puls</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.zadariq.city/izleti</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.zadariq.city/marenda</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://www.zadariq.city/prognoza</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/events</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/sunday-radar</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.zadariq.city/ev-chargers</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
@@ -31,33 +38,18 @@
   <url><loc>https://www.zadariq.city/data-sources</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://www.zadariq.city/terms</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
   <url><loc>https://www.zadariq.city/privacy</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://www.zadariq.city/category/health</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/pharmacies</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/dentists</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/pharmacy</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/doctor</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/dentist</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/medicine</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/shops</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.zadariq.city/category/restaurants</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.zadariq.city/category/cafes</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/shops</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/services</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/beauty</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/automotive</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/sports</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/culture</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
-  <url><loc>https://www.zadariq.city/category/tourism</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/gas</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/nauticalGas</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
+  <url><loc>https://www.zadariq.city/category/parking</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.zadariq.city/public-services/grad-zadar</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.zadariq.city/public-services/zadarska-zupanija</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/porezna-uprava</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/mup-zadar</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/fina</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/hzmo</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/hzzo</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/hzz</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/katastar</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/sudski-registar</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/obrtni-registar</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/dorh</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/centar-socijalna-skrb</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/dom-zdravlja</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://www.zadariq.city/public-services/opca-bolnica</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.zadariq.city/business/ap_d1f91147-f29b-46a9-9a8e-3f4c0f601d94</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.zadariq.city/business/ap_4dd4ed62-f239-436a-85d9-798a90abc1e7</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
   <url><loc>https://www.zadariq.city/business/ap_0d1c93a1-913f-4caf-855d-013d25bc5d72</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>

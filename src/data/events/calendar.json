@@ -1,0 +1,2975 @@
+[
+  {
+    "id": "sest-salonskih-prica-20240215",
+    "title": "Šest salonskih priča",
+    "start": "2024-02-15",
+    "end": "2027-12-31",
+    "venue": "Kneževa palača",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://nmz.hr/hr/izlozbe/izlozba-sest-salonskih-pri%c4%8da-(povijesni-ambijenti-narodnog-muzeja-zadar),1737.html",
+    "coords": [
+      44.113376,
+      15.228226
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kraljesnjaci-jadrana-2025",
+    "title": "Kralješnjaci Jadrana · Vrijeme promjena",
+    "start": "2025-01-02",
+    "end": "2027-12-01",
+    "venue": "Prirodoslovni odjel Narodnog muzeja",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://nmz.hr/hr/izlozbe/otvorena-izlozba-%e2%80%9ekraljesnjaci-jadrana---vrijeme-promjena%e2%80%9c,2990.html",
+    "coords": [
+      44.112812,
+      15.228201
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bijenale-stakla-2026",
+    "title": "2. Hrvatski bijenale umjetničkog stakla",
+    "start": "2026-11-13",
+    "end": "2027-02-02",
+    "venue": "Muzej antičkog stakla",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://www.mas-zadar.hr/hr/dogadanje/najavljujemo-2-hrvatski-bijenale-umjetnickog-stakla/327",
+    "coords": [
+      44.114489,
+      15.229282
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "20-godina-restauratorske-radionice-20261124",
+    "title": "20 godina restauratorske radionice",
+    "start": "2026-11-24",
+    "end": "2027-01-31",
+    "venue": "Muzej antičkog stakla",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://zadar.travel/hr/dogadaji/obljetni%C4%8Dka-izlo%C5%BEba-|-20-godina-restauratorske-radionice-mas-a",
+    "coords": [
+      44.114462,
+      15.229309
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "pradavni-i-onostrani-kanai-leventic-20261203",
+    "title": "Pradavni i onostrani · Kanai Leventić",
+    "start": "2026-12-03",
+    "end": "2027-01-11",
+    "venue": "Centar za mlade",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://centarzamlade.hr/hr/news/677/",
+    "coords": [
+      44.11881,
+      15.233102
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bibimus-pice-u-starom-svijetu-20261208",
+    "title": "Bibimus · Piće u starom svijetu",
+    "start": "2026-12-08",
+    "end": "2026-12-29",
+    "venue": "Arheološki muzej",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://zadar.travel/hr/dogadaji/izlo%C5%BEba-|-bibimus-%E2%80%93-pi%C4%87e-u-starom-svijetu",
+    "coords": [
+      44.115498,
+      15.22491
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "adventski-sajam-rukotvorina-20261211",
+    "title": "Adventski sajam rukotvorina",
+    "start": "2026-12-11",
+    "end": "2026-12-20",
+    "time": "10:00",
+    "endsAt": "21:00",
+    "venue": "Gradska loža",
+    "region": "zadar",
+    "category": "festa",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/adventski-sajam-rukotvorina-2026",
+    "note": "Sajam radi od 10 do 21 sat. Uoči kraja programa provjeri izmjene.",
+    "coords": [
+      44.114073,
+      15.227657
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "tko-sto-i-komu-20261215",
+    "title": "Tko, što i komu?",
+    "start": "2026-12-15",
+    "end": "2027-02-15",
+    "venue": "II Palače",
+    "region": "zadar",
+    "category": "izlozbe",
+    "url": "https://nmz.hr/hr/dogadanja/poziv-na-otvorenje-izlozbe--tko-sto-i-komu-,5391.html",
+    "coords": [
+      44.113274,
+      15.228271
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "led-forum-2026",
+    "title": "Ice Wonderland · Klizalište na Forumu",
+    "category": "obitelj",
+    "region": "zadar",
+    "venue": "Forum",
+    "start": "2026-12-17",
+    "end": "2027-01-17",
+    "advent": true,
+    "url": "https://zadar.travel/hr/advent/news/zimska-%C4%8Darolija%3A-otvorenje-klizali%C5%A1ta-na-forumu-u-%C4%8Detvrtak",
+    "note": "Turistička zajednica najavljuje klizanje i nakon završetka Adventa. Satnicu i cijene provjeri prije dolaska.",
+    "checkedOn": "2026-12-18",
+    "coords": [
+      44.115713,
+      15.224484
+    ]
+  },
+  {
+    "id": "tvornica-vilenjaka-20261218",
+    "title": "Tvornica vilenjaka · Mirisne kućice i ukrasi",
+    "start": "2026-12-18",
+    "time": "18:00",
+    "endsAt": "20:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/radionica-|-tvornica-vilenjaka:-mirisne-ku%C4%87ice-i-bo%C5%BEi%C4%87ni-ukrasi",
+    "note": "Djeca izrađuju ukrase i kućice s blagdanskim mirisima.",
+    "coords": [
+      44.115713,
+      15.224484
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "stjepan-lach-acoustic-20261218",
+    "title": "Stjepan Lach Acoustic",
+    "start": "2026-12-18",
+    "time": "19:00",
+    "endsAt": "21:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/stjepan-lach-acoustic",
+    "coords": [
+      44.115681,
+      15.224573
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-975",
+    "title": "Božić uz Zoranić",
+    "start": "2026-12-18",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Veliki atrij Providurove palače",
+    "url": "https://kuzd.hr/hr/events/35/975/",
+    "price": "free",
+    "note": "Uz zadarski zbor nastupa dječja klapa Kapelin.",
+    "advent": true,
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "rockatansky-band-2026",
+    "title": "Rockatansky Band",
+    "start": "2026-12-18",
+    "time": "20:00",
+    "category": "koncerti",
+    "venue": "Trg Gornja vrata",
+    "location": "Sukošan",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-tbf-2026",
+    "title": "TBF",
+    "start": "2026-12-18",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/tbf/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "pips-chips-videoclips-20261218",
+    "title": "Pips, Chips & Videoclips",
+    "start": "2026-12-18",
+    "time": "20:30",
+    "endsAt": "22:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/pips,-chips-&-videoclips-2026",
+    "note": "Božićni gramofon na tržnici u petak ugošćuje Pipse.",
+    "coords": [
+      44.114872,
+      15.227972
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "ragazzi-miach-20261218",
+    "title": "Ragazzi & Miach",
+    "start": "2026-12-18",
+    "time": "21:00",
+    "endsAt": "23:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/ragazzi-&-miach",
+    "note": "Zadarski hip-hop trio dijeli pozornicu s Miach.",
+    "coords": [
+      44.112956,
+      15.228815
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hrt-radio-zadar-uzivo-20261219",
+    "title": "HRT Radio Zadar uživo",
+    "start": "2026-12-19",
+    "time": "09:00",
+    "endsAt": "12:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/jedini-radio-u-gradu-hrt-radio-zadar-program-u%C5%BEivo-2026-3",
+    "coords": [
+      44.11552,
+      15.2244
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicni-sajam-ovo-i-ono-20261219",
+    "title": "Božićni sajam Ovo i ono",
+    "start": "2026-12-19",
+    "time": "10:00",
+    "endsAt": "14:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "festa",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/bo%C5%BEi%C4%87ni-sajam-ovo-i-ono-66",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kazaliste-na-forumu-20261219",
+    "title": "Kazalište i radionice za djecu na Forumu",
+    "start": "2026-12-19",
+    "time": "10:00",
+    "endsAt": "13:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/u-susret-bo%C5%BEi%C4%87u:-dje%C4%8Dji-kazali%C5%A1ni-i-kreativni-program",
+    "coords": [
+      44.11555,
+      15.224407
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "subota-dobrih-djela-u-poratu-20261219",
+    "title": "Subota dobrih djela u Poratu",
+    "start": "2026-12-19",
+    "time": "10:00",
+    "endsAt": "14:00",
+    "venue": "Porat Pizza & Bar",
+    "region": "zadar",
+    "category": "gastro",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/subota-dobrih-djela-u-poratu",
+    "note": "Uz gitaru pjeva Ena Nimčević. Porat daruje Domu sv. Frane 2 € od svake pizze i cijeli prihod od paketića kolača.",
+    "coords": [
+      44.116808,
+      15.230345
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicni-nastup-mazoretkinja-20261219",
+    "title": "Božićni nastup mažoretkinja",
+    "start": "2026-12-19",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/bo%C5%BEi%C4%87na-%C4%8Darolija-ma%C5%BEoret-plesa-2026",
+    "coords": [
+      44.112841,
+      15.228758
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "druzenje-s-elsom-20261219",
+    "title": "Druženje s Elsom",
+    "start": "2026-12-19",
+    "time": "11:30",
+    "endsAt": "12:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/%C4%8Darobno-dru%C5%BEenje-s-elsom",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-oslikavanje-lica-i-baloni-2026",
+    "title": "Oslikavanje lica i baloni",
+    "start": "2026-12-19",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/medena-facepaint-art-i-uvrnuti-baloni/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-pavel-u-podne-2026",
+    "title": "Pavel u podne",
+    "start": "2026-12-19",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/pavel/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "paljenje-svijece-i-obiteljski-program-20261219",
+    "title": "Paljenje svijeće i obiteljski program",
+    "start": "2026-12-19",
+    "time": "16:00",
+    "endsAt": "18:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/paljenje-adventske-svije%C4%87e-i-obiteljski-program",
+    "coords": [
+      44.11556,
+      15.224392
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "rockatansky-band-i-mali-maraton-2026",
+    "title": "Rockatansky Band i mali maraton",
+    "start": "2026-12-19",
+    "time": "18:00",
+    "category": "koncerti",
+    "venue": "Trg sv. Jure",
+    "location": "Vir",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://zadarskilist.novilist.hr/zadar-zupanija/od-bozicnog-sela-do-novogodisnjeg-spektakla-objavljen-raspored-adventa-u-viru-2026/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "emanuel-20261219",
+    "title": "Emanuel",
+    "start": "2026-12-19",
+    "time": "19:00",
+    "endsAt": "21:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/emanuel-2026",
+    "coords": [
+      44.115714,
+      15.224553
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "rock-repeticije-s-profesorom-prtom-20261219",
+    "title": "Rock repeticije s Profesorom Prtom",
+    "start": "2026-12-19",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/rock-repeticije-live-%E2%80%93-profesor-prte-na-bo%C5%BEi%C4%87nom-gramofonu",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-beetantone-2026",
+    "title": "BeetanTone",
+    "start": "2026-12-19",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/beetantone/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "iva-i-gloria-kerekesh-teatar-20261219",
+    "title": "Iva i Gloria · Kerekesh Teatar",
+    "start": "2026-12-19",
+    "time": "20:00",
+    "venue": "HNK Zadar",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://zadar.travel/hr/dogadaji",
+    "note": "Entrio je pri provjeri označio svoje ulaznice kao rasprodane.",
+    "soldOut": true,
+    "coords": [
+      44.114843,
+      15.226423
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Iva & Gloria"
+    ]
+  },
+  {
+    "id": "zorica-kondza-20261219",
+    "title": "Zorica Kondža",
+    "start": "2026-12-19",
+    "time": "20:30",
+    "endsAt": "23:30",
+    "venue": "Arsenal",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsenalzadar.com/zorica-kondza/",
+    "coords": [
+      44.117693,
+      15.224379
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "giuliano-i-diktatori-2026",
+    "title": "Giuliano i Diktatori",
+    "start": "2026-12-19",
+    "time": "21:00",
+    "category": "koncerti",
+    "venue": "Dom mladeži",
+    "location": "Sukošan",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "price": "10 €",
+    "note": "Rezervacije stolova preko Sukošanske mladeži. Nakon koncerta nastavlja DJ Matija.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "luky-20261219",
+    "title": "Luky",
+    "start": "2026-12-19",
+    "time": "21:00",
+    "endsAt": "23:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/luky-2026-1",
+    "coords": [
+      44.112983,
+      15.228812
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicni-turnir-u-pikadu-2026",
+    "title": "Božićni turnir u pikadu",
+    "start": "2026-12-19",
+    "category": "sport",
+    "venue": "Brajdine",
+    "location": "Gorica kod Sukošana",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "price": "20 €",
+    "note": "Pojedinačni turnir na ispadanje. Prijave na samom Adventu u Gorici ili preko organizatora.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicni-sajam-ovo-i-ono-20261220",
+    "title": "Božićni sajam Ovo i ono",
+    "start": "2026-12-20",
+    "time": "10:00",
+    "endsAt": "14:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "festa",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/bo%C5%BEi%C4%87ni-sajam-ovo-i-ono-9",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "casper-magic-show-20261220",
+    "title": "Casper Magic Show",
+    "start": "2026-12-20",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.115406,
+      15.224083
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "snjezne-kugle-i-pisma-djedu-mrazu-20261220",
+    "title": "Snježne kugle i pisma Djedu Mrazu",
+    "start": "2026-12-20",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/radionica-|-ured-djeda-mraza:-snje%C5%BEne-kugle-i-pisma-za-sjeverni-pol",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-adventurica-igre-na-otvorenom-2026",
+    "title": "Adventurica · Igre na otvorenom",
+    "start": "2026-12-20",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/adventurica-outdoor/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "djedice-na-motorima-i-dj-triton-2026",
+    "title": "Djedice na motorima i DJ Triton",
+    "start": "2026-12-20",
+    "time": "18:00",
+    "category": "obitelj",
+    "venue": "Trg Gornja vrata",
+    "location": "Sukošan",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "adventska-rapsodija-zoranic-20261220",
+    "title": "Adventska rapsodija · Zoranić",
+    "start": "2026-12-20",
+    "time": "19:00",
+    "endsAt": "20:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/adventska-rapsodija:-hpgd-zorani%C4%87",
+    "coords": [
+      44.112962,
+      15.228792
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kviz-sam-u-kuci-20261220",
+    "title": "Kviz „Sam u kući”",
+    "start": "2026-12-20",
+    "time": "19:00",
+    "endsAt": "20:30",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/kviz-|-sam-u-ku%C4%87i",
+    "note": "Okupi ekipu i provjeri ima li mjesta putem prijavnice u najavi.",
+    "coords": [
+      44.115728,
+      15.224543
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "povijest-rocka-uz-dj-denisa-20261220",
+    "title": "Povijest rocka uz DJ Denisa",
+    "start": "2026-12-20",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/povijest-rocka-uz-dj-denisa",
+    "coords": [
+      44.114916,
+      15.227904
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "barbarella-gesta-20261221",
+    "title": "Barbarella · Gesta",
+    "start": "2026-12-21",
+    "time": "18:00",
+    "venue": "HNK Zadar",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://ezadar.net.hr/dogadaji/3595319/zadarska-gesta-donosi-barbarellu-poruku-predstave-cuvaju-do-premijere/",
+    "note": "Premijera zadarske dramsko-plesne predstave.",
+    "coords": [
+      44.114843,
+      15.226423
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Barbarella"
+    ]
+  },
+  {
+    "id": "dj-na-trgu-petra-zoranica-20261221",
+    "title": "DJ na Trgu Petra Zoranića",
+    "start": "2026-12-21",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.112959,
+      15.228811
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "DJ"
+    ]
+  },
+  {
+    "id": "glazbeni-kviz-uz-dj-antu-dujica-20261221",
+    "title": "Glazbeni kviz uz DJ Antu Dujića",
+    "start": "2026-12-21",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/plesni-glazbeni-kviz-kroz-dekade-uz-dj-antu-duji%C4%87a-2",
+    "coords": [
+      44.114888,
+      15.227976
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicna-priredba-os-novigrad-20261222",
+    "title": "Božićna priredba OŠ Novigrad",
+    "start": "2026-12-22",
+    "time": "11:00",
+    "endsAt": "11:30",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/bo%C5%BEi%C4%87ni-program-u%C4%8Denika-o%C5%A1-novigrad",
+    "coords": [
+      44.115721,
+      15.224563
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sukosan-christmas-run-2026",
+    "title": "Sukošan Christmas Run",
+    "start": "2026-12-22",
+    "time": "19:00",
+    "category": "sport",
+    "venue": "Trg Gornja vrata",
+    "location": "Sukošan",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "lucija-grabovac-christmas-atmosphere-20261222",
+    "title": "Lucija Grabovac · Christmas Atmosphere",
+    "start": "2026-12-22",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/lucija-grabovac:-christmas-atmosphere",
+    "coords": [
+      44.112935,
+      15.228808
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "student-advent-dj-marko-milin-20261222",
+    "title": "Student Advent · DJ Marko Milin",
+    "start": "2026-12-22",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/student-advent:-dj-marko-milin-rkoma-na-bo%C5%BEi%C4%87nom-gramofonu",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hajka-kino-zona-20261222",
+    "title": "Hajka · Kino Zona",
+    "start": "2026-12-22",
+    "time": "20:00",
+    "venue": "Providurova palača",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://www.kino-zona.com/filmovi/hajka",
+    "note": "Božićna kriminalistička komedija. Projekcija u polivalentnoj dvorani.",
+    "coords": [
+      44.113276,
+      15.228269
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Kino zona | Hajka"
+    ]
+  },
+  {
+    "id": "klapa-munita-20261223",
+    "title": "Klapa Munita",
+    "start": "2026-12-23",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/klapa-munita-2026-2",
+    "coords": [
+      44.11296,
+      15.228826
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "songbusters-20261223",
+    "title": "Songbusters",
+    "start": "2026-12-23",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/songbusters-2026",
+    "coords": [
+      44.114881,
+      15.227922
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-hajzskul-dzuboks-2026",
+    "title": "Hajzskul džuboks",
+    "start": "2026-12-23",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/hajzskul-dzuboks/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "dina-treci-dio-kino-zona-20261223",
+    "title": "Dina, treći dio · Kino Zona",
+    "start": "2026-12-23",
+    "time": "20:30",
+    "venue": "Providurova palača",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://www.kino-zona.com/filmovi/dina-treci-dio",
+    "coords": [
+      44.11328,
+      15.228263
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Kino zona | Dina: treći dio"
+    ]
+  },
+  {
+    "id": "grupa-feral-i-dolazak-djeda-bozicnjaka-2026",
+    "title": "Grupa Feral i dolazak Djeda Božićnjaka",
+    "start": "2026-12-23",
+    "category": "obitelj",
+    "venue": "Brajdine",
+    "location": "Gorica kod Sukošana",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "badnjak-uz-grupu-forma-2026",
+    "title": "Badnjak uz grupu Forma",
+    "start": "2026-12-24",
+    "time": "09:00",
+    "category": "festa",
+    "venue": "Trg Gornja vrata",
+    "location": "Sukošan",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "endsAt": "15:00",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hrt-radio-zadar-uzivo-20261224",
+    "title": "HRT Radio Zadar uživo",
+    "start": "2026-12-24",
+    "time": "09:00",
+    "endsAt": "12:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/jedini-radio-u-gradu-hrt-radio-zadar-program-u%C5%BEivo-2026-4",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "promenada-djeda-bozicnjaka-20261224",
+    "title": "Promenada Djeda Božićnjaka",
+    "start": "2026-12-24",
+    "time": "10:30",
+    "endsAt": "12:30",
+    "venue": "Poluotok",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/promenada-djeda-bo%C5%BEi%C4%87njaka",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "badnjak-uz-dj-matu-zarkova-20261224",
+    "title": "Badnjak uz DJ Matu Žarkova",
+    "start": "2026-12-24",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/badnje-jutro-uz-dj-matu-%C5%BEarkova-na-bo%C5%BEi%C4%87nom-gramofonu",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "grupa-vista-20261224",
+    "title": "Grupa Vista",
+    "start": "2026-12-24",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/grupa-vista-2026-1",
+    "coords": [
+      44.112957,
+      15.228839
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-fenix-na-badnjak-2026",
+    "title": "Fenix na Badnjak",
+    "start": "2026-12-24",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/fenix/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozic-uz-crvenu-jabuku-2026",
+    "title": "Božić uz Crvenu jabuku",
+    "start": "2026-12-25",
+    "time": "18:00",
+    "category": "koncerti",
+    "venue": "Trg sv. Jure",
+    "location": "Vir",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://zadarskilist.novilist.hr/zadar-zupanija/od-bozicnog-sela-do-novogodisnjeg-spektakla-objavljen-raspored-adventa-u-viru-2026/",
+    "note": "U blagdanskom programu nastupaju i klapa Puntadura te Virske mažoretkinje.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozic-uz-dj-a-na-trznici-20261225",
+    "title": "Božić uz DJ-a na tržnici",
+    "start": "2026-12-25",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.114864,
+      15.227961
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "DJ"
+    ]
+  },
+  {
+    "id": "klapa-niko-20261225",
+    "title": "Klapa Niko",
+    "start": "2026-12-25",
+    "time": "20:00",
+    "endsAt": "22:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/klapa-niko-2026-1",
+    "coords": [
+      44.112944,
+      15.228833
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "tomislav-bralic-klapa-intrade-20261225",
+    "title": "Tomislav Bralić & klapa Intrade",
+    "start": "2026-12-25",
+    "time": "20:30",
+    "endsAt": "23:00",
+    "venue": "Arsenal",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsenalzadar.com/5545/",
+    "coords": [
+      44.117693,
+      15.224347
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hrt-radio-zadar-uzivo-20261226",
+    "title": "HRT Radio Zadar uživo",
+    "start": "2026-12-26",
+    "time": "10:00",
+    "endsAt": "13:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/jedini-radio-u-gradu-hrt-radio-zadar-program-u%C5%BEivo-2026-5",
+    "coords": [
+      44.112965,
+      15.228876
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "superknjiga-za-bozic-20261226",
+    "title": "Superknjiga za Božić",
+    "start": "2026-12-26",
+    "time": "10:00",
+    "endsAt": "13:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/veliki-bo%C5%BEi%C4%87ni-program-superknjige",
+    "coords": [
+      44.115501,
+      15.224385
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicna-biciklijada-zadar-vir-2026",
+    "title": "Božićna biciklijada Zadar – Vir",
+    "start": "2026-12-26",
+    "time": "11:00",
+    "category": "sport",
+    "venue": "Branimirova obala",
+    "location": "Zadar",
+    "region": "zadar",
+    "advent": true,
+    "url": "https://www.vir.hr/novosti/43-izdanje-tradicionalne-biciklijade-od-zadra-do-vira-26-prosinca",
+    "note": "Prijava od 10.15 na startu ili online. Organizator najavljuje ručak i povratak s biciklima u 14.30.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "leo-rados-nina-vujevic-20261226",
+    "title": "Leo Rados & Nina Vujević",
+    "start": "2026-12-26",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/leo-rados-&-nina-vujevi%C4%87",
+    "coords": [
+      44.112987,
+      15.228801
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-kuzma-i-shaka-zulu-2026",
+    "title": "Kuzma i Shaka Zulu",
+    "start": "2026-12-26",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/kuzma-i-shaka-zulu/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-medeni-i-pepa-oslikavanje-lica-2026",
+    "title": "Medeni i Pepa · Oslikavanje lica",
+    "start": "2026-12-26",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/medeni-i-pepa-facepaint-art/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "obiteljsko-poslijepodne-na-forumu-20261226",
+    "title": "Obiteljsko poslijepodne na Forumu",
+    "start": "2026-12-26",
+    "time": "16:00",
+    "endsAt": "18:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/blagdansko-poslijepodne:-obiteljski-advent-na-forumu",
+    "coords": [
+      44.115496,
+      15.224386
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "miroslav-skoro-20261226",
+    "title": "Miroslav Škoro",
+    "start": "2026-12-26",
+    "time": "19:00",
+    "endsAt": "21:00",
+    "venue": "Forum",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/miroslav-%C5%A1koro-2026-1",
+    "coords": [
+      44.115724,
+      15.224525
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-kost-i-koza-2026",
+    "title": "Kost i koža",
+    "start": "2026-12-26",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/kost-i-koza/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "belfast-food-urbofon-live-20261226",
+    "title": "Belfast Food · Urbofon Live",
+    "start": "2026-12-26",
+    "time": "20:30",
+    "endsAt": "22:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/belfast-food-by-urbofon-live",
+    "coords": [
+      44.114861,
+      15.227942
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "iva-ajdukovic-20261226",
+    "title": "Iva Ajduković",
+    "start": "2026-12-26",
+    "time": "21:00",
+    "endsAt": "23:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/iva-ajdukovi%C4%87",
+    "coords": [
+      44.112962,
+      15.228813
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "ledeno-kraljevstvo-radionica-za-djecu-20261227",
+    "title": "Ledeno kraljevstvo · Radionica za djecu",
+    "start": "2026-12-27",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/radionica-|-ledeno-kraljevstvo:-%C4%8Darobni-patuljci-i-kapsula-%C5%BEelja-za-2027.",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-likovna-radionica-za-djecu-2026",
+    "title": "Likovna radionica za djecu",
+    "start": "2026-12-27",
+    "time": "11:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/sarena-likovna-radionica-lana/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "zadar-christmas-run-20261227",
+    "title": "Zadar Christmas Run",
+    "start": "2026-12-27",
+    "time": "15:30",
+    "endsAt": "17:00",
+    "venue": "D-Marin Borik, Puntamika",
+    "region": "zadar",
+    "category": "sport",
+    "advent": true,
+    "url": "https://www.runzadar.com/christmasrun",
+    "note": "Utrka od 5 km završava na Muraju. Prijave do 25. prosinca ili popunjenja mjesta. Djeca rođena 2014. i poslije plaćaju 10 €.",
+    "price": "20 €",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kud-zlatna-luka-2026",
+    "title": "KUD Zlatna luka",
+    "start": "2026-12-27",
+    "time": "18:00",
+    "category": "kultura",
+    "venue": "Trg Gornja vrata",
+    "location": "Sukošan",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://sukosannet.app/dogadaji",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "povijest-rocka-uz-dj-denisa-20261227",
+    "title": "Povijest rocka uz DJ Denisa",
+    "start": "2026-12-27",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/povijest-rocka-dj-denis-na-bo%C5%BEi%C4%87nom-gramofonu-5",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-luky-2026",
+    "title": "Luky",
+    "start": "2026-12-27",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/luky/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "dj-na-trgu-petra-zoranica-20261228",
+    "title": "DJ na Trgu Petra Zoranića",
+    "start": "2026-12-28",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.112959,
+      15.228811
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "DJ"
+    ]
+  },
+  {
+    "id": "glazbeni-kviz-uz-dj-antu-dujica-20261228",
+    "title": "Glazbeni kviz uz DJ Antu Dujića",
+    "start": "2026-12-28",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/plesni-glazbeni-kviz-kroz-dekade-dj-ante-duji%C4%87-na-bo%C5%BEi%C4%87nom-gramofonu",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bozicni-koncert-ivane-i-marije-husar-20261228",
+    "title": "Božićni koncert Ivane i Marije Husar",
+    "start": "2026-12-28",
+    "time": "20:00",
+    "venue": "HNK Zadar",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://core-event.co/events/bozicni-koncert-ivana-marija-husar-hnk-zadar-15d4/",
+    "coords": [
+      44.114843,
+      15.226423
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-vesna-pisarovic-2026",
+    "title": "Vesna Pisarović",
+    "start": "2026-12-28",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/vesna-pisarovic/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "lucija-marcelic-pink-noise-20261229",
+    "title": "Lucija Marcelić & Pink Noise",
+    "start": "2026-12-29",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/lucija-marceli%C4%87-&-pink-noise-2026-1",
+    "coords": [
+      44.112953,
+      15.228765
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "student-advent-dj-antonio-saric-20261229",
+    "title": "Student Advent · DJ Antonio Šarić",
+    "start": "2026-12-29",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/student-advent:-dj-antonio-%C5%A1ari%C4%87-na-bo%C5%BEi%C4%87nom-gramofonu",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "ricard-oci-uoci-zgospod-non-20261229",
+    "title": "Ričard · Oči uoči zgospod’non",
+    "start": "2026-12-29",
+    "time": "20:00",
+    "venue": "HNK Zadar",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://shop.adriaticket.com/event-details/5288/ricard--oci-uoci-zgospodnon--zadar",
+    "coords": [
+      44.114843,
+      15.226423
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-opca-opasnost-2026",
+    "title": "Opća opasnost",
+    "start": "2026-12-29",
+    "time": "21:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/opca-opasnost/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "klapa-puntamika-20261230",
+    "title": "Klapa Puntamika",
+    "start": "2026-12-30",
+    "time": "19:30",
+    "endsAt": "21:30",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.112938,
+      15.228791
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "bluvinil-20261230",
+    "title": "BluVinil",
+    "start": "2026-12-30",
+    "time": "20:30",
+    "endsAt": "22:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/bluvinil-2026-1",
+    "coords": [
+      44.114891,
+      15.227916
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-djecji-docek-2026",
+    "title": "Dječji doček",
+    "start": "2026-12-30",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/docek-djecje-nove-godine/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hrt-radio-zadar-uzivo-20261231",
+    "title": "HRT Radio Zadar uživo",
+    "start": "2026-12-31",
+    "time": "10:00",
+    "endsAt": "13:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "kultura",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/jedini-radio-u-gradu-hrt-radio-zadar-program-u%C5%BEivo-2026-6",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "djecji-docek-nove-godine-20261231",
+    "title": "Dječji doček Nove godine",
+    "start": "2026-12-31",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/dje%C4%8Dji-do%C4%8Dek-nove-godine-2026",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "stara-godina-uz-dj-ivana-mastermixa-20261231",
+    "title": "Stara godina uz DJ Ivana Mastermixa",
+    "start": "2026-12-31",
+    "time": "11:00",
+    "endsAt": "13:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/stara-godina:-dj-ivan-mastermix-na-zadarskom-adventu",
+    "coords": [
+      44.112966,
+      15.228875
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "djecji-docek-u-bozicnom-selu-2026",
+    "title": "Dječji doček u Božićnom selu",
+    "start": "2026-12-31",
+    "time": "12:00",
+    "category": "obitelj",
+    "venue": "Božićno selo",
+    "location": "Vir",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://zadarskilist.novilist.hr/zadar-zupanija/od-bozicnog-sela-do-novogodisnjeg-spektakla-objavljen-raspored-adventa-u-viru-2026/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-oranz-2026",
+    "title": "Oranž",
+    "start": "2026-12-31",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/oranz/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "nina-badric-crodance-20261231",
+    "title": "Doček uz Ninu Badrić i Big CroDance Party",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "time": "21:00",
+    "endsAt": "03:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "festa",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/do%C4%8Dek-nove-godine-u-zadru-|-nina-badri%C4%87-&-big-crodance-party",
+    "note": "Koncert na otvorenom traje do 3 sata ujutro.",
+    "coords": [
+      44.112964,
+      15.228827
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "docek-uz-zaratino-i-psihomodo-pop-20261231",
+    "title": "Doček uz Zaratino i Psihomodo Pop",
+    "start": "2026-12-31",
+    "end": "2027-01-01",
+    "time": "21:00",
+    "endsAt": "03:00",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "festa",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/do%C4%8Dek-nove-godine-|-zaratino-&-psihomodo-pop",
+    "note": "Drugi zadarski doček na otvorenom, na pozornici Božićnog gramofona.",
+    "coords": [
+      44.114917,
+      15.227925
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-docek-uz-kruder-dorfmeister-2026",
+    "title": "Doček uz Kruder & Dorfmeister",
+    "start": "2026-12-31",
+    "time": "22:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "festa",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/docek-nove-u-sibeniku-kruder-dorfmeister/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-docek-uz-nenu-belana-2026",
+    "title": "Doček uz Nenu Belana",
+    "start": "2026-12-31",
+    "time": "22:00",
+    "region": "sibenik",
+    "venue": "Ispred katedrale sv. Jakova",
+    "category": "festa",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/docek-nove-u-sibeniku-neno-belan-ispred-katedrale/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "docek-uz-petra-dundova-20261231",
+    "title": "Doček uz Petra Dundova",
+    "start": "2026-12-31",
+    "time": "22:00",
+    "venue": "Svarog bar",
+    "region": "zadar",
+    "category": "nocni-zivot",
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.112612,
+      15.228714
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "New Years Eve pres. Petar Dundov"
+    ]
+  },
+  {
+    "id": "docek-uz-miroslava-skoru-i-prvi-plan-2026",
+    "title": "Doček uz Miroslava Škoru i Prvi plan",
+    "start": "2026-12-31",
+    "category": "festa",
+    "venue": "Trg sv. Jure",
+    "location": "Vir",
+    "region": "okolica",
+    "advent": true,
+    "url": "https://zadarskilist.novilist.hr/zadar-zupanija/od-bozicnog-sela-do-novogodisnjeg-spektakla-objavljen-raspored-adventa-u-viru-2026/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-comfort-zone-2027",
+    "title": "Comfort Zone",
+    "start": "2027-01-01",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/comfort-zone/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-godfathers-ac-dc-tribute-2027",
+    "title": "Godfathers · AC/DC tribute",
+    "start": "2027-01-01",
+    "time": "20:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/godfathers-ac-dc-tribute-band/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "023-band-20270101",
+    "title": "023 Band",
+    "start": "2027-01-01",
+    "time": "20:30",
+    "endsAt": "22:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/023-band-2027",
+    "coords": [
+      44.114918,
+      15.227924
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kanella-20270101",
+    "title": "Kanella",
+    "start": "2027-01-01",
+    "time": "21:00",
+    "endsAt": "23:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/kanella",
+    "coords": [
+      44.11296,
+      15.228803
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-jurica-paden-i-aerodrom-2027",
+    "title": "Jurica Pađen i Aerodrom",
+    "start": "2027-01-02",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/jurica-paden-i-aerodrom/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sibenik-medeni-i-pepa-baloni-i-oslikavanje-lica-2027",
+    "title": "Medeni i Pepa · Baloni i oslikavanje lica",
+    "start": "2027-01-02",
+    "time": "12:00",
+    "region": "sibenik",
+    "venue": "Perivoj Roberta Visianija",
+    "category": "obitelj",
+    "advent": true,
+    "url": "https://adventurasibenik.hr/event/medeni-pepa-facepaint-art-i-uvrnuti-baloni-2/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "detour-20270102",
+    "title": "Detour",
+    "start": "2027-01-02",
+    "time": "20:30",
+    "endsAt": "22:30",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/detour-2026",
+    "coords": [
+      44.114931,
+      15.228015
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "letu-stuke-20270102",
+    "title": "Letu Štuke",
+    "start": "2027-01-02",
+    "time": "21:00",
+    "endsAt": "23:00",
+    "venue": "Trg Petra Zoranića",
+    "region": "zadar",
+    "category": "koncerti",
+    "advent": true,
+    "url": "https://zadar.travel/hr/dogadaji/letu-%C5%A1tuke-2026",
+    "coords": [
+      44.112944,
+      15.228778
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-alen-kopunovic-legetin-2027",
+    "title": "Alen Kopunović Legetin · Večer hrvatskih skladatelja",
+    "start": "2027-01-14",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "note": "Nastup nakon svečane Večernje.",
+    "url": "https://arsorgani.eu/NajavaDetail?id=2f99f707-3e8a-48bc-bb4d-0773cc9e1d0d",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kerekesh-za-cijeli-zivot-20270115",
+    "title": "Ovo je za cijeli život · Kerekesh Teatar",
+    "start": "2027-01-15",
+    "time": "20:00",
+    "endsAt": "21:30",
+    "venue": "HNK Zadar",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.114843,
+      15.226423
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Ovo je cijeli život"
+    ]
+  },
+  {
+    "id": "kuzd-986",
+    "title": "Stradanje Ivane Orleanske",
+    "start": "2027-01-16",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "kultura",
+    "venue": "Polivalentna dvorana Providurove palače",
+    "url": "https://kuzd.hr/hr/events/21/986/",
+    "price": "15 €",
+    "note": "Nijemi film uz glazbu uživo i razgovor.",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "23-polumaraton-maslenica-2027",
+    "title": "23. polumaraton Maslenica",
+    "start": "2027-01-23",
+    "time": "12:00",
+    "category": "sport",
+    "venue": "Maslenički most",
+    "location": "Maslenica",
+    "region": "okolica",
+    "url": "https://www.utrka.com/utrke/maslenicanovigrad/2027/info/",
+    "note": "Na programu su polumaraton i utrka na 10 milja.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-987",
+    "title": "Jonathan i Foster",
+    "start": "2027-01-23",
+    "time": "20:30",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Polivalentna dvorana Providurove palače",
+    "url": "https://kuzd.hr/hr/events/21/987/",
+    "price": "15 € / 20 €",
+    "note": "Urbofon Live u Providurovoj palači.",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "prljavo-kazaliste-20270123",
+    "title": "Prljavo kazalište",
+    "start": "2027-01-23",
+    "time": "20:30",
+    "endsAt": "23:30",
+    "venue": "Arsenal",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsenalzadar.com/prljavo-kazaliste-2/",
+    "coords": [
+      44.117693,
+      15.224347
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-985",
+    "title": "Noć muzeja · Terra Danza",
+    "start": "2027-01-29",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "kultura",
+    "venue": "Veliki atrij Providurove palače",
+    "url": "https://kuzd.hr/hr/events/13/985/",
+    "price": "free",
+    "note": "Splitski mandolinski kvintet gostuje u velikom atriju.",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "alan-hrzica-vecer-slavljenja-20270206",
+    "title": "Alan Hržica · Večer slavljenja",
+    "start": "2027-02-06",
+    "time": "20:30",
+    "endsAt": "22:30",
+    "venue": "Arsenal",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsenalzadar.com/alan-hrzica/",
+    "note": "Novi termin koncerta odgođenog u studenom.",
+    "coords": [
+      44.117693,
+      15.224347
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Alan Hržica"
+    ]
+  },
+  {
+    "id": "kuzd-988",
+    "title": "Meritas i Lucija Grabovac & Band",
+    "start": "2027-02-06",
+    "time": "20:30",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Polivalentna dvorana Providurove palače",
+    "url": "https://kuzd.hr/hr/events/21/988/",
+    "price": "15 € / 20 €",
+    "note": "Dvostruki koncert u ciklusu Urbofon Live.",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-1000",
+    "title": "Edo Maajka i Jazz orkestar HRT-a",
+    "start": "2027-02-10",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Polivalentna dvorana Providurove palače",
+    "url": "https://kuzd.hr/hr/events/21/1000/",
+    "price": "free",
+    "note": "Deseta obljetnica obnove Kneževe palače slavi se u susjednoj Providurovoj.",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sergej-cetkovic-20270213",
+    "title": "Sergej Ćetković",
+    "start": "2027-02-13",
+    "time": "19:00",
+    "venue": "Dvorana Krešimira Ćosića",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://visnjik.hr/glazbena-dogadanja/sergej-cetkovic-prvi-put-nastupa-u-dvorani-kresimira-cosica-13-10-2026/",
+    "note": "Grupa Kadena otvara program u 19 sati. Nakon nje nastupa Sergej.",
+    "coords": [
+      44.119604,
+      15.245547
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-989",
+    "title": "Valentinovo u Palačama · Nola Piano",
+    "start": "2027-02-13",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Polivalentna dvorana Providurove palače",
+    "url": "https://kuzd.hr/hr/events/21/989/",
+    "price": "20 €",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-1001",
+    "title": "Tango milonga",
+    "start": "2027-02-19",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "kultura",
+    "venue": "Dvorana braće Bersa",
+    "url": "https://kuzd.hr/hr/events/22/1001/",
+    "price": "5 €",
+    "note": "Plesna večer uz Tango klub Zadar.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-990",
+    "title": "Glazbeni diptih",
+    "start": "2027-02-22",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Svečana dvorana Sveučilišta",
+    "url": "https://kuzd.hr/hr/events/8/990/",
+    "price": "15 €",
+    "note": "Zadarski komorni orkestar i solisti na violončelu i flauti.",
+    "coords": [
+      44.111049,
+      15.226157
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-991",
+    "title": "De España con amor",
+    "start": "2027-02-26",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Dvorana braće Bersa",
+    "url": "https://kuzd.hr/hr/events/2/991/",
+    "price": "15 €",
+    "note": "Emilia Rukavina i David Vuković.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kup-420-2027",
+    "title": "Europski kup u jedrenju · Klasa 420",
+    "start": "2027-02-26",
+    "end": "2027-02-28",
+    "region": "zadar",
+    "venue": "JK Uskok",
+    "category": "sport",
+    "url": "https://jkuskok.hr/2026/10/14/klasa-420-jk-uskok-u-kalendaru-europskog-kupa-2026-2027/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "zadar-wine-festival-20270226",
+    "title": "Zadar Wine Festival",
+    "start": "2027-02-26",
+    "end": "2027-02-27",
+    "venue": "Hyatt Regency Zadar",
+    "region": "zadar",
+    "category": "gastro",
+    "url": "https://zadar.travel/hr/dogadaji",
+    "note": "Najavljeni su datumi i hotel. Raspored kušanja i uvjete ulaska provjeri prije dolaska.",
+    "coords": [
+      44.120505,
+      15.225956
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "ako-sam-zena-nisam-konj-20270304",
+    "title": "Ako sam žena, nisam konj",
+    "start": "2027-03-04",
+    "time": "20:00",
+    "endsAt": "21:30",
+    "venue": "HNK Zadar",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://zadar.travel/hr/dogadaji",
+    "coords": [
+      44.114843,
+      15.226423
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-992",
+    "title": "Kanon · Zbor HRT-a",
+    "start": "2027-03-04",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Crkva sv. Nikole",
+    "url": "https://kuzd.hr/hr/events/2/992/",
+    "price": "20 €",
+    "note": "Zborom ravna Tomislav Fačini.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "okusi-pasmana-opg-katica-muscet-2027",
+    "title": "Okusi Pašmana · OPG Katica Mušćet",
+    "start": "2027-03-04",
+    "category": "gastro",
+    "venue": "Ulica Glagoljaša 5",
+    "location": "Tkon",
+    "region": "okolica",
+    "url": "https://skraping.hr/okusi.html",
+    "end": "2027-03-07",
+    "note": "Posjet otočnoj konobi uz prethodnu najavu. Dogovori termin i provjeri cijenu s domaćinima.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "matulic-pasman-2027",
+    "title": "Okusi Pašmana · OPG Matulić",
+    "start": "2027-03-04",
+    "category": "gastro",
+    "venue": "Obala tamarisa 26",
+    "location": "Pašman",
+    "region": "okolica",
+    "url": "https://skraping.hr/okusi.html",
+    "price": "free",
+    "end": "2027-03-07",
+    "note": "Besplatno kušanje otočnih proizvoda za posjetitelje Škrapinga. Najavi dolazak barem dan unaprijed. Prijevoz se plaća zasebno.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "okusi-pasmana-opg-rozalinda-2027",
+    "title": "Okusi Pašmana · OPG Rozalinda",
+    "start": "2027-03-04",
+    "category": "gastro",
+    "venue": "Kušaonica Rozalinda",
+    "location": "Kraj na Pašmanu",
+    "region": "okolica",
+    "url": "https://skraping.hr/okusi.html",
+    "price": "20 €",
+    "end": "2027-03-07",
+    "note": "Za oko sat vremena kušaš ovčji sir, riblje delicije, vina i slastice. Cijena je po osobi. Najava je obvezna.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "otkrijte-tkon-s-lokalnim-vodicem-2027",
+    "title": "Otkrijte Tkon s lokalnim vodičem",
+    "start": "2027-03-05",
+    "category": "kultura",
+    "venue": "Stara jezgra",
+    "location": "Tkon",
+    "region": "okolica",
+    "url": "https://skraping.hr/vikend.html",
+    "note": "Obilazak do dva sata uključen je u startninu Škrapinga. Obvezna je prijava.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sajam-otocnih-proizvoda-2027",
+    "title": "Sajam otočnih proizvoda",
+    "start": "2027-03-06",
+    "category": "gastro",
+    "venue": "Riva",
+    "location": "Tkon",
+    "region": "okolica",
+    "url": "https://skraping.hr/vikend.html",
+    "end": "2027-03-07",
+    "note": "Kušanje i kupnja na štandovima bez prethodne najave. Tri lokalna OPG-a izlažu u subotu.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "skraping-2027",
+    "title": "Škraping",
+    "start": "2027-03-06",
+    "category": "sport",
+    "venue": "Tkon i Ždrelac",
+    "location": "Otok Pašman",
+    "region": "okolica",
+    "url": "https://skraping.hr/",
+    "price": "35 € / 40 €",
+    "note": "Više duljina staza i različita mjesta starta. Prijave do 1. ožujka. Provjeri satnicu za svoju kategoriju.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "skraping-kids-2027",
+    "title": "Škraping Kids",
+    "start": "2027-03-07",
+    "time": "11:00",
+    "category": "obitelj",
+    "venue": "Tkon",
+    "location": "Otok Pašman",
+    "region": "okolica",
+    "url": "https://skraping.hr/kids.html",
+    "price": "15 €",
+    "note": "Za djecu od 3 do 14 godina. Udaljenost ovisi o dobi.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-993",
+    "title": "Zadarski komorni orkestar uz Dan žena",
+    "start": "2027-03-07",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Svečana dvorana Sveučilišta",
+    "url": "https://kuzd.hr/hr/events/8/993/",
+    "price": "20 €",
+    "note": "Nastupaju Ivan Repušić i pijanistica Katja Repušić.",
+    "coords": [
+      44.111049,
+      15.226157
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "fnc-38-20270313",
+    "title": "FNC 38",
+    "start": "2027-03-13",
+    "venue": "ŠC Višnjik",
+    "region": "zadar",
+    "category": "sport",
+    "url": "https://www.fnc.hr/hr/novosti/stigao-raspored-iducih-evenata-slijedi-skopje-podgorica-krajem-godine",
+    "coords": [
+      44.119604,
+      15.245547
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "FNC Zadar 2027"
+    ]
+  },
+  {
+    "id": "sanja-i-zec-hitovi-novih-fosila-20270313",
+    "title": "Sanja i Zec · Hitovi Novih fosila",
+    "start": "2027-03-13",
+    "venue": "Arsenal",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsenalzadar.com/novi-fosili-sanja-i-zec-2/",
+    "note": "Koncert je pomaknut s 19. prosinca 2026. Kupljene ulaznice vrijede za novi termin.",
+    "coords": [
+      44.117693,
+      15.224347
+    ],
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "Sanja & Zec | Najveći hitovi grupe Novi fosili"
+    ]
+  },
+  {
+    "id": "kuzd-1004",
+    "title": "Večer pasionske baštine",
+    "start": "2027-03-18",
+    "time": "19:30",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Crkva sv. Šime",
+    "url": "https://kuzd.hr/hr/events/35/1004/",
+    "price": "free",
+    "note": "Nastupa zadarski zbor Condura Croatica.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "tuna-sushi-wine-festival-20270401",
+    "title": "Tuna, Sushi & Wine Festival",
+    "start": "2027-04-01",
+    "end": "2027-04-04",
+    "venue": "Gradska tržnica",
+    "region": "zadar",
+    "category": "gastro",
+    "url": "https://zadar.travel/hr/dogadaji/tuna,-sushi-&-wine-festival-2027",
+    "note": "Zadarska tržnica domaćin je četverodnevnog festivala. Organizator još nije objavio satnicu.",
+    "coords": [
+      44.114891,
+      15.227966
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "zadar-night-run-20270403",
+    "title": "Zadar Night Run",
+    "start": "2027-04-03",
+    "time": "20:30",
+    "venue": "Kopnena vrata",
+    "region": "zadar",
+    "category": "sport",
+    "url": "https://www.zadarnight.run/",
+    "note": "Polumaraton počinje u 20.30, a utrke na 5 i 10 km u 20.45.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-994",
+    "title": "Ethno Blues Classical Trio",
+    "start": "2027-04-08",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Svečana dvorana Sveučilišta",
+    "url": "https://kuzd.hr/hr/events/21/994/",
+    "price": "15 €",
+    "note": "Klavir, gitara i tambura u istoj postavi.",
+    "coords": [
+      44.111049,
+      15.226157
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-995",
+    "title": "Glazbeni spomenar",
+    "start": "2027-04-15",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Svečana dvorana Sveučilišta",
+    "url": "https://kuzd.hr/hr/events/2/995/",
+    "price": "15 €",
+    "note": "Petra Kušan i Mia Pečnik na violončelu i klaviru.",
+    "coords": [
+      44.111049,
+      15.226157
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-996",
+    "title": "Između klasike i romantizma",
+    "start": "2027-04-19",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Crkva sv. Krševana",
+    "url": "https://kuzd.hr/hr/events/8/996/",
+    "price": "15 €",
+    "note": "Zadarski komorni orkestar i violinist Nikola Pajanović.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-1002-10",
+    "title": "Razotkrivanje glazbenih tajni",
+    "start": "2027-04-20",
+    "time": "10:00",
+    "region": "zadar",
+    "category": "obitelj",
+    "venue": "Dvorana braće Bersa",
+    "url": "https://kuzd.hr/hr/events/23/1002/",
+    "price": "15 €",
+    "note": "Edukativni koncert za djecu i mlade.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-1002-12",
+    "title": "Razotkrivanje glazbenih tajni",
+    "start": "2027-04-20",
+    "time": "12:00",
+    "region": "zadar",
+    "category": "obitelj",
+    "venue": "Dvorana braće Bersa",
+    "url": "https://kuzd.hr/hr/events/23/1002/",
+    "price": "15 €",
+    "note": "Drugi termin koncerta za djecu i mlade.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-1003",
+    "title": "Srce grada kuca u Palačama",
+    "start": "2027-04-20",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "II Palače",
+    "url": "https://kuzd.hr/hr/events/35/1003/",
+    "price": "free",
+    "note": "Proslava obnove Providurove palače uz Gradsku glazbu Zadar. Točnu lokaciju provjeri u najavi.",
+    "checkedOn": "2026-12-18",
+    "coords": [
+      44.113274,
+      15.228271
+    ]
+  },
+  {
+    "id": "co-existence-with-tourism-20270421",
+    "title": "(Co)Existence with Tourism",
+    "start": "2027-04-21",
+    "end": "2027-04-24",
+    "venue": "Hotel Iadera",
+    "region": "okolica",
+    "category": "kultura",
+    "url": "https://www.coexisting.hr/",
+    "location": "Petrčane",
+    "coords": [
+      44.195182,
+      15.145555
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-997",
+    "title": "Tango u Palačama · Beltango Quinteto",
+    "start": "2027-04-23",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Polivalentna dvorana Providurove palače",
+    "url": "https://kuzd.hr/hr/events/21/997/",
+    "price": "20 €",
+    "note": "Dvadeseti rođendan zadarskog Tango kluba.",
+    "coords": [
+      44.113273,
+      15.228273
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "spring-break-opening-weekend-1-2027",
+    "title": "Spring Break Opening · Weekend 1",
+    "start": "2027-05-06",
+    "end": "2027-05-09",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/spring-break-opening/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "wings-for-life-world-run-20270509",
+    "title": "Wings for Life World Run",
+    "start": "2027-05-09",
+    "time": "13:00",
+    "venue": "Zadar",
+    "region": "zadar",
+    "category": "sport",
+    "url": "https://www.wingsforlifeworldrun.com/en/locations/zadar",
+    "note": "Start u 13 sati po hrvatskom vremenu. Trči se do trenutka kad te sustigne presretačko vozilo.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-998",
+    "title": "Gudački kvartet Sebastian",
+    "start": "2027-05-12",
+    "time": "20:00",
+    "region": "zadar",
+    "category": "koncerti",
+    "venue": "Dvorana braće Bersa",
+    "url": "https://kuzd.hr/hr/events/2/998/",
+    "price": "15 €",
+    "note": "Na programu su Uhlik i Beethoven.",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "spring-break-opening-weekend-2-2027",
+    "title": "Spring Break Opening · Weekend 2",
+    "start": "2027-05-13",
+    "end": "2027-05-16",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/spring-break-opening-2/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "kuzd-978",
+    "title": "15. međunarodno natjecanje zborova",
+    "start": "2027-05-20",
+    "end": "2027-05-23",
+    "region": "zadar",
+    "category": "festival",
+    "venue": "Crkva sv. Krševana",
+    "url": "https://kuzd.hr/hr/events/18/978/",
+    "price": "free",
+    "note": "Organizator u programu navodi crkvu sv. Krševana. Provjeri satnice i lokacije pojedinih nastupa.",
+    "checkedOn": "2026-12-18",
+    "aliases": [
+      "15. Međunarodno natjecanje pjevačkih zborova"
+    ]
+  },
+  {
+    "id": "papaya-spring-break-2027",
+    "title": "Papaya Spring Break",
+    "start": "2027-05-20",
+    "end": "2027-05-22",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Papaya Club",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/papaya-spring-break/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "eatel-zadar-2027",
+    "title": "EATEL · Ljetna škola o tehnologiji u obrazovanju",
+    "start": "2027-05-22",
+    "end": "2027-05-30",
+    "venue": "Hotel Kolovare",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://ea-tel.eu/jtelss27",
+    "coords": [
+      44.105415,
+      15.235634
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "5-regionalni-skup-eaap-20270526",
+    "title": "5. regionalni skup EAAP",
+    "start": "2027-05-26",
+    "end": "2027-05-28",
+    "venue": "Zadar",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://eaap.org/5th-eaap-regional-meeting-zadar-26-28-may-2027/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "privacy-festival-2027",
+    "title": "Privacy Festival",
+    "start": "2027-05-26",
+    "end": "2027-05-30",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/privacy-festival/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "spring-break-europe-2027",
+    "title": "Spring Break Europe",
+    "start": "2027-05-26",
+    "end": "2027-05-30",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/spring-break-europe/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-otvorenje-2027",
+    "title": "Otvorenje festivala Orgulje sv. Stošije",
+    "start": "2027-05-29",
+    "time": "19:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "festival",
+    "note": "U 19 sati počinje misa. Nakon nje nastupa Capella Sanctae Anastasiae.",
+    "url": "https://arsorgani.eu/NajavaDetail?id=99afbfe7-c66c-46e1-ac17-e70ce7f2bbfa",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "big-beach-spring-break-2027",
+    "title": "Big Beach Spring Break",
+    "start": "2027-06-03",
+    "end": "2027-06-06",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/big-beach-spring-break/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "sunset-sports-festival-20270610",
+    "title": "Sunset Sports Festival",
+    "start": "2027-06-10",
+    "end": "2027-06-12",
+    "venue": "Zadar",
+    "region": "zadar",
+    "category": "festival",
+    "url": "https://sunsetsportsfestival.com/en/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "wild-free-spring-break-weekend-1-2027",
+    "title": "Wild & Free Spring Break · Weekend 1",
+    "start": "2027-06-10",
+    "end": "2027-06-13",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/wild-free-sb1/",
+    "aliases": [
+      "Playaland x Wild & Free Spring Break Weekend 1"
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "wild-free-spring-break-weekend-2-2027",
+    "title": "Wild & Free Spring Break · Weekend 2",
+    "start": "2027-06-17",
+    "end": "2027-06-20",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/wild-free-sb2/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "wild-free-spring-break-weekend-3-2027",
+    "title": "Wild & Free Spring Break · Weekend 3",
+    "start": "2027-06-24",
+    "end": "2027-06-27",
+    "category": "nocni-zivot",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/wild-free-sb3/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-jonathan-scott-2027",
+    "title": "Jonathan Scott · Orgulje sv. Stošije",
+    "start": "2027-06-25",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=1fd297cb-911a-4456-a3f3-d9e1e831fc58",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hideout-festival-2027",
+    "title": "Hideout Festival",
+    "start": "2027-06-29",
+    "end": "2027-07-02",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/hideout/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "hospitality-on-the-beach-2027",
+    "title": "Hospitality on the Beach",
+    "start": "2027-06-30",
+    "end": "2027-07-05",
+    "category": "festival",
+    "region": "tisno",
+    "venue": "The Garden Resort",
+    "url": "https://www.hospitalityonthebeach.com/info/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-simone-vebber-2027",
+    "title": "Simone Vebber · Orgulje sv. Stošije",
+    "start": "2027-07-02",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=b0be6117-2de5-4e49-a476-b9a2f6839bea",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "dropzone-festival-2027",
+    "title": "DropZone Festival",
+    "start": "2027-07-03",
+    "end": "2027-07-08",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.com/events/dropzone-festival-2027",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "balkan-wave-festival-2027",
+    "title": "Balkan Wave Festival",
+    "start": "2027-07-07",
+    "end": "2027-07-11",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/eventcalendar/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "love-international-2027",
+    "title": "Love International",
+    "start": "2027-07-07",
+    "end": "2027-07-13",
+    "category": "festival",
+    "region": "tisno",
+    "venue": "The Garden Resort",
+    "url": "https://www.loveinternationalfestival.com/faqs",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-vincent-dubois-2027",
+    "title": "Vincent Dubois · Orgulje sv. Stošije",
+    "start": "2027-07-09",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=2275a974-b283-4ceb-af37-c3a63e87a97b",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "czech-zrce-festival-2027",
+    "title": "Czech Zrće Festival",
+    "start": "2027-07-10",
+    "end": "2027-07-13",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://my.zrce.eu/en/events",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "verknipt-croatia-2027",
+    "title": "Verknipt Croatia",
+    "start": "2027-07-11",
+    "end": "2027-07-15",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.com/events/verknipt-croatia-2027",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-niklas-jahn-2027",
+    "title": "Niklas Jahn · Orgulje sv. Stošije",
+    "start": "2027-07-15",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=4c79746c-3c83-4b17-9151-11f02d2cdf7a",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "terminal-v-croatia-2027",
+    "title": "Terminal V Croatia",
+    "start": "2027-07-15",
+    "end": "2027-07-19",
+    "category": "festival",
+    "region": "tisno",
+    "venue": "The Garden Resort",
+    "url": "https://terminalvcroatia.com/faqs/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "austria-goes-zrce-2027",
+    "title": "Austria Goes Zrće",
+    "start": "2027-07-17",
+    "end": "2027-07-24",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/austria-goes-zrce/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "rhythm-riviera-swing-i-blues-na-izu-20270717",
+    "title": "Rhythm Riviera · Swing i blues na Ižu",
+    "start": "2027-07-17",
+    "end": "2027-07-24",
+    "venue": "Hotel Korinjak",
+    "region": "okolica",
+    "category": "festival",
+    "url": "https://zadar.travel/hr/dogadaji/rhythm-riviera-seaside-swing-&-blues-festival",
+    "location": "Veli Iž",
+    "note": "Tjedan balboe, bluesa i lindy hopa. Smještaj i dostupnost mjesta provjeri kod organizatora.",
+    "coords": [
+      44.053018,
+      15.112062
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "eusa-kosarka-2027",
+    "title": "Europsko sveučilišno prvenstvo u košarci",
+    "start": "2027-07-21",
+    "end": "2027-07-28",
+    "venue": "Zadar",
+    "region": "zadar",
+    "category": "sport",
+    "url": "https://basketball2027.eusa.eu/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "outlook-origins-2027",
+    "title": "Outlook Origins",
+    "start": "2027-07-22",
+    "end": "2027-07-26",
+    "category": "festival",
+    "region": "tisno",
+    "venue": "The Garden Resort",
+    "url": "https://www.outlookorigins.com/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-daniel-moult-2027",
+    "title": "Daniel Moult · Orgulje sv. Stošije",
+    "start": "2027-07-23",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=fb8e722d-80d5-4a4c-b723-7fa9cf85c1bb",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-james-gough-2027",
+    "title": "James Gough · Orgulje sv. Stošije",
+    "start": "2027-07-31",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=e2895780-a623-4fb9-9e94-451224f530f6",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "summer-peak-festival-2027",
+    "title": "Summer Peak Festival",
+    "start": "2027-07-31",
+    "end": "2027-08-05",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/summer-peak-2027/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "balance-croatia-2027",
+    "title": "Balance Croatia",
+    "start": "2027-08-05",
+    "end": "2027-08-09",
+    "category": "festival",
+    "region": "tisno",
+    "venue": "The Garden Resort",
+    "url": "https://www.balancecroatia.com/about",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-david-briggs-2027",
+    "title": "David Briggs · Orgulje sv. Stošije",
+    "start": "2027-08-06",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=6db15436-2896-4c64-a143-97ff61fdb832",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "barrakud-festival-2027",
+    "title": "Barrakud Festival",
+    "start": "2027-08-09",
+    "end": "2027-08-12",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.eu/en/partykalender/barrakud-festival/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-gabriel-dissenha-2027",
+    "title": "Gabriel Dissenha · Orgulje sv. Stošije",
+    "start": "2027-08-14",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=f1ee6a07-7f6f-4357-bab1-c079b8e6685c",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "night-horizon-festival-2027",
+    "title": "Night Horizon Festival",
+    "start": "2027-08-16",
+    "end": "2027-08-20",
+    "category": "festival",
+    "region": "zrce",
+    "venue": "Plaža Zrće",
+    "location": "Novalja",
+    "url": "https://zrce.com/events/night-horizon-festival-2027",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "dekmantel-selectors-2027",
+    "title": "Dekmantel Selectors",
+    "start": "2027-08-19",
+    "end": "2027-08-23",
+    "category": "festival",
+    "region": "tisno",
+    "venue": "The Garden Resort",
+    "url": "https://dekmantelselectors.com/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-rakasz-gergely-2027",
+    "title": "Rákász Gergely · Orgulje sv. Stošije",
+    "start": "2027-08-21",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=d8e72ff6-8b00-48fe-9bbd-78ed9f569152",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-olivier-latry-2027",
+    "title": "Olivier Latry · Orgulje sv. Stošije",
+    "start": "2027-08-28",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=f42ed7ff-2660-4d34-967f-67a629a0face",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-shin-young-lee-2027",
+    "title": "Shin-Young Lee · Orgulje sv. Stošije",
+    "start": "2027-08-31",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=4c60af70-48fa-449c-bdb6-6987594441bc",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-raphael-attila-vogl-2027",
+    "title": "Raphael Attila Vogl · Orgulje sv. Stošije",
+    "start": "2027-09-10",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=1aaae22e-c424-49d7-950c-c11f12fdf18a",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "infobip-shift-20270912",
+    "title": "Infobip Shift",
+    "start": "2027-09-12",
+    "end": "2027-09-14",
+    "venue": "ŠC Višnjik",
+    "region": "zadar",
+    "category": "kultura",
+    "url": "https://shift.infobip.com/",
+    "note": "Konferencija za programere i tehnološke timove na Višnjiku.",
+    "coords": [
+      44.119596,
+      15.245547
+    ],
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "orgulje-karol-mossakowski-2027",
+    "title": "Karol Mossakowski · Orgulje sv. Stošije",
+    "start": "2027-09-16",
+    "time": "20:00",
+    "venue": "Katedrala sv. Stošije",
+    "region": "zadar",
+    "category": "koncerti",
+    "url": "https://arsorgani.eu/NajavaDetail?id=8df746f5-7155-4e4d-b5c6-fbee5a860e8b",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "zadarhalf-triathlon-2027",
+    "title": "Zadarhalf Triathlon",
+    "start": "2027-09-26",
+    "category": "sport",
+    "venue": "Zaton Holiday Resort",
+    "location": "Zaton kraj Nina",
+    "region": "okolica",
+    "url": "https://zadarhalf.com/triathlon/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "21-festival-tolerancije-20271007",
+    "title": "21. Festival tolerancije",
+    "start": "2027-10-07",
+    "end": "2027-10-10",
+    "venue": "Zadar",
+    "region": "zadar",
+    "category": "festival",
+    "url": "https://www.festivalfinder.eu/find-festival-organisations/21st-festival-of-tolerance-zadar-2027-3",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "8-zadar-granfondo-20271017",
+    "title": "8. Zadar Granfondo",
+    "start": "2027-10-17",
+    "venue": "Falkensteiner Borik",
+    "region": "zadar",
+    "category": "sport",
+    "url": "https://www.zadargranfondo.com/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "biograd-boat-show-2027",
+    "title": "Biograd Boat Show",
+    "start": "2027-10-20",
+    "category": "festival",
+    "venue": "Marina Kornati",
+    "location": "Biograd na Moru",
+    "region": "okolica",
+    "url": "https://www.bbs.com.hr/hr",
+    "end": "2027-10-24",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "xterra-croatia-zadar-i-ugljan-20271022",
+    "title": "XTERRA Croatia · Zadar i Ugljan",
+    "start": "2027-10-22",
+    "end": "2027-10-24",
+    "venue": "Zadar i Ugljan",
+    "region": "zadar",
+    "category": "sport",
+    "url": "https://www.xterraplanet.com/event/xterra-croatia",
+    "note": "U petak plivanje i utrke za djecu, u subotu triatlon. Prije polaska provjeri raspored za Zadar i Ugljan.",
+    "checkedOn": "2026-12-18"
+  }
+]

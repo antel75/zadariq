@@ -23,8 +23,8 @@ Naslovnica izdvaja jedno otkriće i dva prijedloga za listanje. Ostatak se može
 ## Što radi prva verzija
 
 - /, /otkrice/:slug, /spremljeno i /cijene čitaju ugrađene podatke. Izbor stanica putuje u poveznici. Iznosi košarice ostaju u pregledniku. Oznake i ciljne cijene spremaju se lokalno.
-- Iz lokalnog pregleda WhatsApp dobiva kartu ili izvor. Nakon javne objave dobiva poveznicu na priču. Prije objave treba provjeriti izvorni HTML i prikaz kartice na stvarnom Vercel URL-u.
-- Dojava otvara nacrt e-pošte na postojeću kontaktnu adresu. Korisnik sam šalje poruku. Potvrditi sandučić prije pozivanja publike. Nema automatske objave dojava ni slanja obavijesti.
+- Dijeljenje koristi javnu adresu na www.zadariq.city i upozorava na neobjavljene stranice tijekom pregleda. Može se poslati i sama ruta. Položaj čitatelja i privatni parametri iz URL-a ostaju u pregledniku.
+- Nakon pripreme čitatelj bira slanje uredništvu kroz privatni sandučić u Lovable Cloudu ili nacrt e-pošte. Objavljivanje ostaje zasebna odluka urednika.
 - Prethodni gradski sadržaj je na /grad. Poveznice u gradskom izborniku koriste zagrebački dan. U nedjelju se nudi nedjeljni radar, a od srijede je dostupan i pregled sljedeće nedjelje.
 
 ## Provjera poslovnog modela

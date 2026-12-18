@@ -61,7 +61,7 @@ export function RadarSheet({ pins, snap, selectedId, isEn, planned, loading, onS
           : <>{isEn ? 'Results' : 'Rezultati'} <strong>{pins.length}</strong></>}
         {snap === 'full' ? <ChevronDown size={18} aria-hidden /> : <ChevronUp size={18} aria-hidden />}
       </button>
-      <div id="rd-map-list" hidden={snap === 'peek'}>
+      <div id="rd-map-list" >
         {!loading && pins.length === 0 && (
           <p className="rd-empty">
             {isEn ? 'No places for the selected filters.' : 'Nema mjesta za odabrane filtre.'}
@@ -78,6 +78,7 @@ export function RadarSheet({ pins, snap, selectedId, isEn, planned, loading, onS
                 <span>
                   <strong>{pin.name}</strong>
                   {pin.address && <span>{pin.address}</span>}
+                  {pin.lat == null && <span>{isEn ? 'Address only' : 'Samo adresa'}</span>}
                   <span>{pinLabel(pin, isEn, planned)} · {pinInfo(pin, isEn)}
                     {pin.distance != null && <> · {distanceLabel(pin.distance, isEn)}</>}
                   </span>
@@ -90,7 +91,7 @@ export function RadarSheet({ pins, snap, selectedId, isEn, planned, loading, onS
                 href={destination}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label={(isEn ? 'Directions to ' : 'Odvedi me do ') + pin.name}
+                aria-label={!destination.includes('/dir/') ? (isEn ? 'Find address ' : 'Pronađi adresu ')+pin.name : (isEn ? 'Directions to ' : 'Odvedi me do ') + pin.name}
               >
                 <Navigation size={17} aria-hidden />
               </a>}

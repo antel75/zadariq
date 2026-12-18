@@ -1,3 +1,4 @@
+import { toast } from 'sonner';
 import { useEffect, useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { usePushNotifications } from '@/hooks/usePushNotifications';
@@ -32,9 +33,9 @@ export function PushOptInBanner() {
   const supportsNotifications =
     typeof window !== 'undefined' &&
     'serviceWorker' in navigator &&
-    'PushManager' in window;
+    'PushManager' in window && 'Notification' in window;
 
-  if (!supportsNotifications || isSubscribed || permission === 'denied' || dismissed) {
+  if (!supportsNotifications || ((isSubscribed || permission === 'denied' || dismissed) && !open)) {
     return null;
   }
 
@@ -52,9 +53,11 @@ export function PushOptInBanner() {
   const handleEnable = async () => {
     setBusy(true);
     try {
-      await subscribe();
+      if (!await subscribe()) throw new Error();
       setDone(true);
       setTimeout(() => setOpen(false), 1400);
+    } catch {
+      toast.error(hr?'Obavijesti nisu potvrđene. Provjeri postavke preglednika.':'Notifications could not be enabled. Check browser permissions.');
     } finally {
       setBusy(false);
     }
@@ -118,8 +121,8 @@ export function PushOptInBanner() {
             </DialogTitle>
             <DialogDescription className="text-center text-xs">
               {hr
-                ? 'Najviše jedna poruka dnevno. Bez reklama, bez osobnih podataka.'
-                : 'At most one message a day. No ads, no personal data.'}
+                ? 'Spremamo pretplatu ovog preglednika. Dozvolu možeš isključiti u postavkama preglednika.'
+                : 'We save a subscription for this browser. You can turn it off in browser settings.'}
             </DialogDescription>
           </DialogHeader>
 

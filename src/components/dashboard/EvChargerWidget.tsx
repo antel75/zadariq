@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { Zap, CheckCircle2, Clock, XCircle, ChevronRight } from 'lucide-react';
-import { useEvChargers, getChargerStatusLabel } from '@/hooks/useEvChargers';
+import { useEvChargers } from '@/hooks/useEvChargers';
 
 export function EvChargerWidget() {
   const navigate = useNavigate();
@@ -12,21 +12,11 @@ export function EvChargerWidget() {
   const busy = chargers.filter(c => c.status === 'busy').length;
   const broken = chargers.filter(c => c.status === 'broken').length;
   const unknown = chargers.filter(c => c.status === 'unknown').length;
-  const total = chargers.length;
 
-  // Summary text
-  let summaryText: string;
-  let summaryColor: string;
-  if (available > 0) {
-    summaryText = `${available} slobodn${available === 1 ? 'o' : 'ih'} punjač${available === 1 ? '' : 'a'}`;
-    summaryColor = 'text-status-open';
-  } else if (unknown === total) {
-    summaryText = 'Nema podataka uživo';
-    summaryColor = 'text-muted-foreground';
-  } else {
-    summaryText = 'Svi zauzeti ili ne rade';
-    summaryColor = 'text-destructive';
-  }
+  const summaryText = available>0 ? 'Dojavljeno slobodnih · '+available :
+    unknown===chargers.length ? 'Još nema dojava u zadnjih 30 min' :
+    unknown ? 'Nema potvrđenih slobodnih · '+unknown+' bez statusa' : 'Prema dojavama svi su zauzeti ili izvan funkcije';
+  const summaryColor = available>0?'text-status-open':'text-muted-foreground';
 
   return (
     <button
@@ -63,7 +53,7 @@ export function EvChargerWidget() {
             <XCircle className="h-2.5 w-2.5" /> {broken}
           </span>
         )}
-        <span>{total} ukupno</span>
+        <span>{chargers.length} ukupno</span>
       </div>
     </button>
   );

@@ -1,0 +1,734 @@
+{
+  "generatedAt": "2026-12-18T01:28:25.193Z",
+  "rows": [
+    {
+      "key": "bipa-bleiburskih-zrtava-17",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "20:00",
+      "evidence": "official",
+      "sources": [
+        "bipa",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "bipa-siroka-ulica-3",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "20:00",
+      "evidence": "official",
+      "sources": [
+        "bipa",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "bipa-ulica-bana-josipa-jelacica-20",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "18:00",
+      "evidence": "official",
+      "sources": [
+        "bipa",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "bipa-ulica-benka-benkovica-17",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "20:00",
+      "evidence": "official",
+      "sources": [
+        "bipa",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "city-park",
+      "sunday": "2026-12-20",
+      "opens": "09:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "park",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "dm-andrije-hebranga-2",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "20:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "dm-bleiburskih-zrtava-18",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "20:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "dm-ulica-akcije-maslenica-1",
+      "sunday": "2026-12-20",
+      "opens": "09:00",
+      "closes": "21:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "emmezeta",
+      "sunday": "2026-12-20",
+      "opens": "10:00",
+      "closes": "20:00",
+      "evidence": "official",
+      "sources": [
+        "emmezeta",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "eurospin-ulica-4-gardijske-brigade-1",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "matched",
+      "sources": [
+        "nedjelja",
+        "skrticaEuro"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "eurospin-ulica-matije-gupca-59",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja",
+        "skrticaEuro"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "hey-park",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "hey",
+        "radne"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "interspar-ante-starcevica-5a",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "20:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "interspar-bleiburskih-zrtava-18",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "20:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "jysk-ulica-matije-gupca-59",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "jysk",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "kaufland-andrije-hebranga-2",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "kaufland1",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "kaufland-ulica-4-gardijske-brigade-69",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "kaufland2",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "konzum-put-pudarice-34",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "20:00",
+      "evidence": "official",
+      "sources": [
+        "konzum",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "konzum-ulica-bleiburskih-zrtava-17",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "konzum",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "lidl-benka-benkovica-17",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "lidl1",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "lidl-benkovacka-cesta-2",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "lidl3",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "lidl-put-murvice-18",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "lidl2",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "muller-galleria",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "14:00",
+      "evidence": "official",
+      "sources": [
+        "cg"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "pevex-ul-159-brigade-hv-6",
+      "sunday": "2026-12-20",
+      "opens": "09:00",
+      "closes": "17:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "pivac-gazenica",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "12:00",
+      "evidence": "official",
+      "sources": [
+        "pivac",
+        "skrticaPivac"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "pivac-murvicka",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "12:00",
+      "evidence": "official",
+      "sources": [
+        "pivac",
+        "skrticaPivac"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "plodine-biogradska-cesta-68",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "22:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-put-pudarice-11",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-put-simunova-2",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-ulica-andrije-hebranga-10a",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-ulica-ivana-lucica-18",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-ulica-krste-odaka-5a",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-ulica-matije-gupca-22a",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-ulica-miroslava-krleze-1a",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-ulica-zrinsko-frankopanska-18",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "ribola-vukovarska-ulica-6a",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "ribola",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "spar-ulica-akcije-maslenica-1",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "sport-vision-ulica-matije-gupca-59",
+      "sunday": "2026-12-20",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "matched",
+      "sources": [
+        "radne",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "studenac-ul-mihovila-pavlinovica-49",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "studenac",
+        "radne",
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "supernova",
+      "sunday": "2026-12-20",
+      "opens": "09:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "supernova",
+        "nedjelja"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "tommy-ulica-marka-marulica-7",
+      "sunday": "2026-12-20",
+      "opens": "07:00",
+      "closes": "21:00",
+      "evidence": "matched",
+      "sources": [
+        "nedjelja",
+        "portal"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "lidl-put-murvice-18",
+      "sunday": "2026-12-27",
+      "opens": "08:00",
+      "closes": "21:00",
+      "evidence": "official",
+      "sources": [
+        "lidl2"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "muller-galleria",
+      "sunday": "2026-12-27",
+      "opens": "08:00",
+      "closes": "14:00",
+      "evidence": "official",
+      "sources": [
+        "cg"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    },
+    {
+      "key": "spar-galleria",
+      "sunday": "2026-12-27",
+      "opens": "07:00",
+      "closes": "14:00",
+      "evidence": "official",
+      "sources": [
+        "cgspar"
+      ],
+      "fetchedAt": "2026-12-18T01:28:25.193Z"
+    }
+  ],
+  "blocked": [
+    {
+      "key": "sport-vision-ulica-akcije-maslenica-1",
+      "sunday": "2026-12-20"
+    },
+    {
+      "key": "tommy-boze-pericica-5",
+      "sunday": "2026-12-20"
+    },
+    {
+      "key": "tommy-kresimirova-obala-1",
+      "sunday": "2026-12-20"
+    },
+    {
+      "key": "tommy-kresimirova-obala-47",
+      "sunday": "2026-12-20"
+    },
+    {
+      "key": "tommy-put-bokanjca-37",
+      "sunday": "2026-12-20"
+    },
+    {
+      "key": "tommy-put-dikla-60",
+      "sunday": "2026-12-20"
+    }
+  ],
+  "sources": {
+    "radne": {
+      "name": "Radne-nedjelje.com",
+      "url": "https://radne-nedjelje.com/?location=zadar",
+      "official": false
+    },
+    "nedjelja": {
+      "name": "Nedjelja.hr",
+      "url": "https://nedjelja.hr/zadar",
+      "official": false
+    },
+    "portal": {
+      "name": "Portal.hr",
+      "url": "https://www.portal.hr/trgovine/zadar/",
+      "official": false
+    },
+    "supernova": {
+      "name": "Supernova Zadar",
+      "url": "https://www.supernova-zadar.hr/radno-vrijeme/",
+      "official": true
+    },
+    "hey": {
+      "name": "Hey Park Zadar",
+      "url": "https://heyparks.hr/lokacije/zadar/",
+      "official": true
+    },
+    "cg": {
+      "name": "City Galleria · Müller",
+      "url": "https://citygalleria.hr/trgovine/muller/",
+      "official": true
+    },
+    "cgspar": {
+      "name": "City Galleria · SPAR",
+      "url": "https://citygalleria.hr/trgovine/spar/",
+      "official": true
+    },
+    "park": {
+      "name": "City Park Zadar",
+      "url": "https://www.cityparkzadar.hr/hr/radne-nedjelje",
+      "official": true
+    },
+    "ribola": {
+      "name": "Ribola",
+      "url": "https://ribola.hr/radno-vrijeme-nedjeljom/",
+      "official": true
+    },
+    "konzum": {
+      "name": "Konzum",
+      "url": "https://www.konzum.hr/trgovine",
+      "official": true
+    },
+    "lidl1": {
+      "name": "Lidl",
+      "url": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/benka-benkovica-17/",
+      "official": true
+    },
+    "lidl2": {
+      "name": "Lidl",
+      "url": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/put-murvice-18/",
+      "official": true
+    },
+    "lidl3": {
+      "name": "Lidl",
+      "url": "https://www.lidl.hr/s/hr-HR/trazilica-trgovina/zadar/benkovacka-cesta-2/",
+      "official": true
+    },
+    "kaufland1": {
+      "name": "Kaufland",
+      "url": "https://www.kaufland.hr/usluge/poslovnica/zadar-2030.html",
+      "official": true
+    },
+    "kaufland2": {
+      "name": "Kaufland",
+      "url": "https://www.kaufland.hr/usluge/poslovnica/zadar-sinjoretovo-6130.html",
+      "official": true
+    },
+    "studenac": {
+      "name": "Studenac",
+      "url": "https://www.studenac.hr/trgovine/597/kusaj-domace",
+      "official": true
+    },
+    "bipa": {
+      "name": "Bipa",
+      "url": "https://bipa.hr/poslovnice/",
+      "official": true
+    },
+    "emmezeta": {
+      "name": "Emmezeta",
+      "url": "https://www.emmezeta.hr/cms/page/view/page_id/8",
+      "official": true
+    },
+    "jysk": {
+      "name": "JYSK",
+      "url": "https://jysk.hr/trgovine/zadar/ulica-matije-gupca",
+      "official": true
+    },
+    "pivac": {
+      "name": "Pivac",
+      "url": "https://pivac.hr/hr/prodajna-mjesta",
+      "official": true
+    },
+    "skrticaPivac": {
+      "name": "Škrtica.hr",
+      "url": "https://www.skrtica.hr/trgovine/pivac/zadar",
+      "official": false
+    },
+    "skrticaEuro": {
+      "name": "Škrtica.hr",
+      "url": "https://www.skrtica.hr/trgovine/eurospin/zadar",
+      "official": false
+    }
+  },
+  "checked": [
+    "radne",
+    "nedjelja",
+    "portal",
+    "supernova",
+    "hey",
+    "cg",
+    "cgspar",
+    "park",
+    "ribola",
+    "konzum",
+    "lidl1",
+    "lidl2",
+    "lidl3",
+    "kaufland1",
+    "kaufland2",
+    "studenac",
+    "bipa",
+    "emmezeta",
+    "jysk",
+    "pivac",
+    "skrticaPivac",
+    "skrticaEuro"
+  ]
+}
