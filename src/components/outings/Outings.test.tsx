@@ -3,7 +3,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { LanguageProvider } from '@/contexts/LanguageContext';
 import Cinema from '@/pages/Cinema';
 import KinoZona from '@/pages/KinoZona';
@@ -35,15 +35,20 @@ function client() {
 }
 
 describe('City guide filters', () => {
+  afterEach(() => { vi.useRealTimers(); });
   it.each(['cinestar', 'zona'])('groups times by day for %s and expands details', (cinema) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-01-03T11:00Z'));
     const cache = client();
     const { today, tomorrow } = outingDates(new Date());
     cache.setQueryData(['outing-movies', cinema], [{ id: 'm', title: 'Film', description: 'Opis filma' }]);
     cache.setQueryData(['outing-screenings', cinema, today], [
       { id: '1', movie_id: 'm', screening_date: today, screening_time: '18:30:00' },
+      { id: '3', movie_id: 'm', screening_date: today, screening_time: '10:00:00' },
       { id: '2', movie_id: 'm', screening_date: tomorrow, screening_time: '21:00:00' },
     ]);
     page(cinema === 'cinestar' ? <Cinema /> : <KinoZona />, cache);
+    expect(screen.queryByText('10:00')).toBeNull();
     expect(screen.getByText('18:30')).toBeVisible();
     expect(screen.queryByText('21:00')).toBeNull();
     fireEvent.click(screen.getByText('Sutra'));

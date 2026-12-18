@@ -2,9 +2,11 @@
 
 ## Operativno stanje 18. prosinca 2026.
 
-Ovaj odjeljak ima prednost pred starijim bilješkama ispod. Dana 18. prosinca 2026. na GitHub su poslane grana `codex/otkrica` i produkcijska grana `main` s [izdanjem d4bb585](https://github.com/antel75/zadariq/commit/d4bb585f53a539f575b0e5d9afb88e8152f73a76). Zadržati privatne izvještaje u ignoriranoj mapi `.otkrica/`.
+Ovaj odjeljak ima prednost pred starijim bilješkama ispod. Dana 18. prosinca 2026. na GitHub su poslane grana `codex/otkrica` i produkcijska grana `main` s [izdanjem 5162e08](https://github.com/antel75/zadariq/commit/5162e08198afaf011b840e2ddbd4805e93c55d6e). Zadržati privatne izvještaje u ignoriranoj mapi `.otkrica/`.
 
 ### Objave
+
+- U 07:52 po Zagrebu objavljeni su naslovi na [www.zadariq.city](https://www.zadariq.city/). Vercel je potvrdio [izdanje 5162e08](https://vercel.com/antlucin-4679s-projects/zadariq/2LZJaMVecQjRotLeVejvR5gRuLGK) na obje domene. Provjereni su javni JSON obaju prijevoznika, DHMZ, pet izdvojenih tema te dijeljenje i povratak na događanje na mobitelu i računalu. U slučaju povrata na prethodni redizajn odabrati `d4bb585`. Sljedeća lokalna izmjena [Gledaj](GLEDAJ.md) ima zasebnu provjeru.
 
 - Vercelov API i CLI prepoznaju projekt `zadariq`, ID `prj_HElLogQLIhDJWXQBTMH5HT2Mif9j` u timu `antlucin-4679s-projects`. Git repozitorij je `antel75/zadariq`, produkcijska grana `main`, Vite i Node 24. Tri varijable VITE_SUPABASE postoje za sva tri okruženja. Vrijednosti nisu čitane. Preview zahtijeva Vercelovu prijavu. Oba javna naziva potvrđena su u istom projektu.
 - Na zahtjev za objavu ponovno je uključen promet. Vercel je nakon probne verzije izgradio `main`. U 07:25 po Zagrebu [produkcija](https://www.zadariq.city/) je na izdanju `d4bb585`, [objava dpl_AMF2SZ3ioDqQuTS3S6JdxvDndFxE](https://vercel.com/antlucin-4679s-projects/zadariq/AMF2SZ3ioDqQuTS3S6JdxvDndFxE) ima stanje READY. Domena bez www preusmjerava na www. Za eventualni povrat prethodni kod je `c520783`. Dvije uzastopne produkcijske izgradnje imaju isti novi SHA pa prije povrata provjeriti kod izdanja.

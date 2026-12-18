@@ -38,6 +38,7 @@ const cities = [
   ['/danas', 'Zadar danas'],
   ['/prognoza', 'Prognoza po satima'],
   ['/events', 'Događanja'],
+  ['/gledaj', 'Filmovi, serije i kino'],
   ['/izleti', 'Gdje na izlet'],
   ['/marenda', 'Gdje na marendu'],
   ['/puls', 'Puls grada'],

@@ -90,6 +90,14 @@
 .film-times time {font-weight:700;margin-right:5px}
 .film-times b {font-weight:800;color:hsl(var(--foreground));background:hsl(var(--muted));padding:5px 10px;border-radius:8px;font-size:15px}
 .film-times small {display:block;font-weight:600}
+.film-extra {margin:20px 0 24px;background:var(--outing-panel);padding:18px 22px 10px;border:1px solid var(--line);border-radius:20px}
+.film-extra h2 {font-size:18px;font-weight:800;margin-bottom:12px}
+.film-extra a {display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;border-top:1px solid var(--line);padding:14px 0}
+.film-extra a:hover strong {text-decoration:underline}
+.film-extra time {color:var(--pine);font-weight:780;font-size:14px;min-width:135px}
+.film-extra span {flex:1 1 215px}
+.film-extra small {color:var(--faint);display:block;font-size:12px}
+.film-extra svg {color:var(--pine);margin-left:auto}
 .film-more .film-times b {background:var(--outing-tint)}
 .film-more .film-times time {width:100%}
 

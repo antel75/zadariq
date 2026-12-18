@@ -290,7 +290,8 @@ export default function Events() {
               {filtering && <button className="outing-link" onClick={reset}>
                 <X size={15} />{tx(['Ukloni filtre', 'Reset filters', 'Filter löschen', 'Elimina filtri'])}
               </button>}
-              <Link className="outing-link" to="/cinema"><Film size={16} />{tx(['Kinoprogram', 'Cinema', 'Kino', 'Cinema'])}</Link>
+              <Link className="outing-link" to="/gledaj"><Film size={16} />{tx(['Filmovi, serije i kino', 'What to watch', 'Film und Serien', 'Film e serie'])}</Link>
+              <Link className="outing-link" to="/cinema">{tx(['Kinoprogram', 'Cinema', 'Kino', 'Cinema'])}</Link>
             </div>
             {displayed.length ? (
               <>

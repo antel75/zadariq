@@ -9,6 +9,10 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 import { OutingHeading, OutingStatus, SourceLink } from './OutingGuide';
 import { displayDay, useOutingDates } from './calendar';
+import { cinemaPicks } from '@/lib/watch/cinema';
+import { useForecastClock } from '@/hooks/useWeather';
+import { cityTime } from '@/lib/cityCalendar';
+import { normalize } from '@/lib/events/calendar';
 
 const cinemas = {
   cinestar: {
@@ -17,7 +21,7 @@ const cinemas = {
     movies: 'cinema_movies', screenings: 'cinema_screenings',
   },
   zona: {
-    title: 'Kino Zona', venue: 'Kneževa palača', path: '/kino-zona',
+    title: 'Kino Zona', venue: 'Zadar', path: '/kino-zona',
     site: 'https://www.kino-zona.com/',
     movies: 'kino_zona_movies', screenings: 'kino_zona_screenings',
   },
@@ -95,6 +99,8 @@ export function FilmProgramme({ cinema }: { cinema: Cinema }) {
   const [filter, setFilter] = useState<DayFilter>('today');
   const [expanded, setExpanded] = useState<string | null>(null);
   const { today, tomorrow, weekEnd } = useOutingDates();
+  const now = new Date(useForecastClock());
+  const { hm } = cityTime(now);
   const movies = useQuery({
     queryKey: ['outing-movies', cinema],
     queryFn: async () => {
@@ -123,8 +129,16 @@ export function FilmProgramme({ cinema }: { cinema: Cinema }) {
   const programme = (movies.data ?? []).map(movie => ({
     movie,
     shows: (screenings.data ?? []).filter(s =>
-      s.movie_id === movie.id && s.screening_date >= start && s.screening_date <= end),
+      s.movie_id === movie.id && s.screening_date >= start && s.screening_date <= end &&
+      (s.screening_date !== today || s.screening_time.slice(0, 5) > hm)),
   })).filter(film => film.shows.length);
+  const curated = cinemaPicks(now, true).filter(p => p.platform === current.title && p.until <= weekEnd);
+  const missing = curated.filter(p => p.until >= start && p.until <= end &&
+    !programme.some(({ movie, shows }) => normalize(movie.title) === normalize(p.title) &&
+      shows.some(s => s.screening_date === p.until && s.screening_time.slice(0, 5) === p.showing.slice(11, 16))));
+  const fallback = !programme.length && !missing.length && filter !== 'week'
+    ? curated.find(p => p.until > end) : null;
+  const selected = fallback ? [fallback] : missing;
   const loading = movies.isLoading || screenings.isLoading;
   const failed = movies.isError || screenings.isError;
   const filtered = (value: DayFilter) => { setExpanded(null); setFilter(value); };
@@ -144,6 +158,10 @@ export function FilmProgramme({ cinema }: { cinema: Cinema }) {
           </nav>
         </OutingHeading>
         <div className="outing-row">
+          <Link className="outing-link" to="/gledaj"><Film size={17} />{hr ? 'Što gledati večeras?' : 'What to watch tonight'}</Link>
+          <SourceLink href={current.site}>{hr ? 'Provjeri cijeli program i lokaciju' : 'Full programme and venue'}</SourceLink>
+        </div>
+        <div className="outing-row">
           <div className="outing-filters" role="group" aria-label={hr ? 'Dan projekcije' : 'Screening day'}>
             {(Object.keys(period) as DayFilter[]).map(day => (
               <button key={day} onClick={() => filtered(day)} aria-pressed={day === filter}>{period[day].label}</button>
@@ -154,10 +172,21 @@ export function FilmProgramme({ cinema }: { cinema: Cinema }) {
             {start !== end && ' – ' + displayDay(end, language)}
           </p>
         </div>
-        {loading || failed || !programme.length ? (
+        {!loading && !!selected.length && <section className="film-extra">
+          <h2>{fallback ? (hr ? 'Prva sljedeća preporuka' : 'Our next pick')
+            : (hr ? 'Iz programa kina' : 'From the cinema programme')}</h2>
+          {selected.map(p => <a href={p.url} key={p.id} target="_blank" rel="noopener noreferrer">
+            <time dateTime={p.showing}>{displayDay(p.until, language)} · {p.showing.slice(11, 16)}</time>
+            <span><strong>{p.title}</strong><small>{p.note}</small></span><Ticket size={17} aria-hidden />
+          </a>)}
+        </section>}
+        {fallback && !failed && !loading && <button className="outing-link" onClick={() => filtered('week')}>
+          {hr ? 'Pogledaj cijeli tjedan' : 'View the full week'}
+        </button>}
+        {loading || failed || (!programme.length && !selected.length) ? (
           <OutingStatus loading={loading} icon={Ticket}
             retry={failed ? () => { void movies.refetch(); void screenings.refetch(); } : undefined}
-            title={hr ? 'Za odabrano razdoblje nema upisanih projekcija.' : 'No screenings listed for this period.'}>
+            title={hr ? 'Za odabrano razdoblje nema više upisanih projekcija.' : 'No further screenings listed for this period.'}>
             {filter !== 'week' && <button className="outing-cta" onClick={() => filtered('week')}>
               {hr ? 'Pogledaj cijeli tjedan' : 'View the full week'}
             </button>}

@@ -25,6 +25,7 @@ const staticEntries: Entry[] = [
   { path: "/transport", changefreq: "daily", priority: "0.9" },
   { path: "/parking", changefreq: "weekly", priority: "0.8" },
   { path: "/cinema", changefreq: "daily", priority: "0.8" },
+  { path: "/gledaj", changefreq: "daily", priority: "0.9" },
   { path: "/kino-zona", changefreq: "daily", priority: "0.6" },
   { path: "/puls", changefreq: "hourly", priority: "0.9" },
   { path: "/izleti", changefreq: "weekly", priority: "0.9" },

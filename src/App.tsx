@@ -18,6 +18,7 @@ const ForBusiness = lazy(() => import("./pages/ForBusiness"));
 const Transport = lazy(() => import("./pages/Transport"));
 const Parking = lazy(() => import("./pages/Parking"));
 const Cinema = lazy(() => import("./pages/Cinema"));
+const Watch = lazy(() => import("./pages/Watch"));
 const KinoZona = lazy(() => import("./pages/KinoZona"));
 const PublicServices = lazy(() => import("./pages/PublicServices"));
 const PublicServicesMenu = lazy(() => import("./pages/PublicServicesMenu"));
@@ -83,6 +84,7 @@ const App = () => (
                   <Route path="/transport" element={<Transport />} />
                   <Route path="/parking" element={<Parking />} />
                   <Route path="/cinema" element={<Cinema />} />
+                  <Route path="/gledaj/:id?" element={<Watch />} />
                   <Route path="/kino-zona" element={<KinoZona />} />
                   <Route path="/public-services" element={<PublicServicesMenu />} />
                   <Route path="/public-services/:orgId" element={<PublicServices />} />

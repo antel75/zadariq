@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { radarLinks } from '@/lib/discover/guide';
-import { Activity, Radar, ChevronRight, CalendarDays, CloudSun, Compass, Utensils } from 'lucide-react';
+import { Activity, Radar, ChevronRight, CalendarDays, CloudSun, Compass, Utensils, Clapperboard } from 'lucide-react';
 import './GuideNav.css';
 
 const links = [
@@ -9,6 +9,7 @@ const links = [
   ['/events',CalendarDays,'Događanja','Kalendar'],
   ['/marenda',Utensils,'Marenda','Gdje jesti'],
   ['/izleti',Compass,'Izleti','Tri za ovaj tjedan'],
+  ['/gledaj',Clapperboard,'Gledaj','Filmovi i serije'],
   ['/puls',Activity,'Puls grada','Javi gužvu'],
 ] as const;
 

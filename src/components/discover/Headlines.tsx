@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
-  ArrowUpRight, ArrowRight, BusFront, ChevronRight, CalendarHeart, Sun, Trophy, Ship, CloudSun, X,
+  ArrowUpRight, ArrowRight, BusFront, ChevronRight, CalendarHeart, Sun, Trophy, Ship, CloudSun, X, Clapperboard,
 } from 'lucide-react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { ShareAction } from '@/components/ShareAction';
@@ -13,6 +13,7 @@ import { loadSailings, sailingHeadlines } from '@/lib/headlines/sailings';
 import { loadSports, sportHeadlines } from '@/lib/headlines/sport';
 import { sunHeadlines } from '@/lib/headlines/sun';
 import { weatherHeadlines } from '@/lib/headlines/weather';
+import { watchHeadlines } from '@/lib/watch/guide';
 import { freeEvent, nightHeadlines, selectHeadlines } from '@/lib/headlines/select';
 import type { Headline } from '@/lib/headlines/types';
 import './Headlines.css';
@@ -24,6 +25,7 @@ const topics = {
   event: [CalendarHeart, 'Događanja', 'Otvori događanje'],
   sun: [Sun, 'Sunce nad Zadrom', 'Izlazak i zalazak'],
   city: [BusFront, 'Po gradu', 'Pogledaj polaske'],
+  watch: [Clapperboard, 'Za večeras', 'Pogledaj preporuku'],
 } as const;
 const date = new Intl.DateTimeFormat('hr-HR', { timeZone: 'Europe/Zagreb', weekday: 'long', month: 'long', day: 'numeric' });
 const time = new Intl.DateTimeFormat('hr-HR', { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
@@ -46,7 +48,7 @@ function useSelection() {
   const advent = adventHeadlines(now);
   const { top, all } = selectHeadlines([
     ...sailingHeadlines(ships.data, now), ...weatherHeadlines({ forecast, ...warnings }, now),
-    ...sportHeadlines(sport.data, now), ...sunHeadlines(now), ...nightHeadlines(now),
+    ...sportHeadlines(sport.data, now), ...sunHeadlines(now), ...nightHeadlines(now), ...watchHeadlines(now),
     ...(advent.length ? advent : freeEvent(checkedEvents, now)),
   ], now);
   return { top, all, now, loading: ships.isLoading || sport.isLoading || loading || warnings.loading };

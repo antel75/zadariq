@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="420" viewBox="0 0 580 420">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#0a222c"/><stop offset="1" stop-color="#3e9287"/>
+    </linearGradient>
+    <linearGradient id="light" x1="0" x2="1" y2=".6">
+      <stop stop-color="#fff5c8"/><stop offset="1" stop-color="#f9bf5b" stop-opacity=".02"/>
+    </linearGradient>
+    <g id="reel">
+      <circle r="50" fill="#192d31" stroke="#fdd77a" stroke-width="4"/><circle r="37" fill="#ecd897"/>
+      <g fill="#18383a"><circle cy="-23" r="10"/><circle cx="22" cy="-7" r="10"/><circle cx="-22" cy="-7" r="10"/><circle cx="13" cy="18" r="10"/><circle cx="-13" cy="18" r="10"/><circle r="4"/></g>
+    </g>
+    <path id="star" d="M0-10 2-2 9 0 2 2 0 10-2 2-9 0-2-2Z"/>
+    <path id="chair" d="M0 64V26Q0 0 24 0H63Q86 0 86 26V64" stroke="#e68950" stroke-width="3"/>
+  </defs>
+  <rect width="580" height="420" fill="url(#sky)"/>
+  <g fill="#ffe490"><use href="#star" x="170" y="46"/><use href="#star" x="482" y="106"/><use href="#star" x="250" y="109"/><circle cx="516" cy="36" r="3"/><circle cx="300" cy="36" r="2"/><circle cx="415" cy="91" r="2"/><circle cx="199" cy="81" r="2"/><circle cx="350" cy="121" r="3"/></g>
+  <circle cx="429" cy="201" r="84" fill="#ffd568"/>
+  <path fill="#62998a" d="m0 207 43-10 88 16 84-22 52 11 68-14 40 14 56-8 39 5 33-14 77-7v102H0Z"/>
+  <path fill="#15474b" d="m0 220 160 1 124-14 101 19 75-15 58-21 62 4v95H0Z"/>
+  <g fill="#0d3036">
+    <path d="M215 263v-31l23-9 25 9v8h28v-22l25-13 25 13v13h19v-63h6v-8l13-29 12 29v8h6v86h73v-25l21-12 21 12v13h15v-22l19-9 23 9v21h11v35H215Z"/>
+    <path d="M374 269v-41q39-29 94-3v40M389 222v-21q27-18 59-2v23M411 197v-13h12v13"/>
+  </g>
+  <path stroke="#ffe597" stroke-width="5" stroke-dasharray="7 7" d="M370 178v47m10-47v47m8 14h72m-185 10h29m190-12h14"/>
+  <path stroke="#eacd7b" stroke-width="3" d="M242 280h338m-211 10h94m-121 10h94m-68 9h110m-142 12h83m79-20h40m-59 18h37"/>
+  <path fill="url(#light)" d="m177 227 403-162v263l-403-83Z"/>
+  <use href="#reel" x="45" y="147"/><use href="#reel" x="135" y="135" transform="rotate(18 135 135)"/>
+  <path d="M-8 193h145q18 0 18 18v12l27-14v54l-27-13v23q0 12-15 12H-8Z" fill="#10292f" stroke="#fbd370" stroke-width="4"/>
+  <path d="M64 286 36 370m40-84 39 84" stroke="#10292f" stroke-width="18"/>
+  <rect x="22" y="214" width="69" height="9" rx="4" fill="#456d63"/><circle cx="120" cy="237" r="6" fill="#ff8956"/>
+  <g fill="#9d4739" transform="translate(-19 339)"><use href="#chair"/><use href="#chair" x="94"/><use href="#chair" x="188"/><use href="#chair" x="282"/><use href="#chair" x="376"/><use href="#chair" x="470"/><use href="#chair" x="564"/></g>
+  <g fill="#422e31" transform="translate(24 366)"><use href="#chair" x="-94"/><use href="#chair"/><use href="#chair" x="94"/><use href="#chair" x="188"/><use href="#chair" x="282"/><use href="#chair" x="376"/><use href="#chair" x="470"/></g>
+</svg>

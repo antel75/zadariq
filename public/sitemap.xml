@@ -21,6 +21,7 @@
   <url><loc>https://www.zadariq.city/transport</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/parking</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.zadariq.city/cinema</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.zadariq.city/gledaj</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/kino-zona</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
   <url><loc>https://www.zadariq.city/puls</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.zadariq.city/izleti</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
