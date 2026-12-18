@@ -4,6 +4,9 @@ import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Discover from '@/pages/Discover';
 
+// Network-backed headlines have their own integration suite.
+vi.mock('./Headlines', () => ({ default: () => null }));
+
 function show(page = '/') {
   render(
     <HelmetProvider>

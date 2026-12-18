@@ -447,6 +447,20 @@
     "checkedOn": "2026-12-18"
   },
   {
+    "id": "knin-aerodrom-20261219",
+    "title": "Aerodrom i Jurica Pađen",
+    "start": "2026-12-19",
+    "time": "19:30",
+    "region": "okolica",
+    "venue": "Starčevićev trg",
+    "location": "Knin",
+    "category": "koncerti",
+    "advent": true,
+    "note": "Na istom trgu možeš i na led. Ulaz na klizalište je besplatan. Prije puta provjeri termine klizanja i eventualne promjene programa.",
+    "url": "https://advent.knin.hr/program/",
+    "checkedOn": "2026-12-18"
+  },
+  {
     "id": "sibenik-beetantone-2026",
     "title": "BeetanTone",
     "start": "2026-12-19",
@@ -1127,6 +1141,20 @@
     "category": "obitelj",
     "advent": true,
     "url": "https://adventurasibenik.hr/event/medeni-i-pepa-facepaint-art/",
+    "checkedOn": "2026-12-18"
+  },
+  {
+    "id": "knin-vatra-20261226",
+    "title": "Vatra na Kraljevskom adventu",
+    "start": "2026-12-26",
+    "time": "19:30",
+    "region": "okolica",
+    "venue": "Starčevićev trg",
+    "location": "Knin",
+    "category": "koncerti",
+    "advent": true,
+    "note": "Na blagdan svetog Stjepana spoji koncert Vatre i klizanje na trgu. Ulaz na klizalište je besplatan. Provjeri blagdansku satnicu prije puta.",
+    "url": "https://advent.knin.hr/program/",
     "checkedOn": "2026-12-18"
   },
   {

@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { addDays } from '@/lib/radar/calendar';
 import { currentForecast, dateAt, forecastUrl, parseForecast } from '@/lib/weather/forecast';
 import { localWarnings, parseWarnings, seaMeasurement } from '@/lib/weather/dhmz';
-import { useLanguage } from '@/contexts/LanguageContext';
+import { useLanguage, type Language } from '@/contexts/LanguageContext';
 
 const REFRESH = 10 * 60_000;
 const policy = {
@@ -71,15 +71,19 @@ function useWarningFeed(date: string, file: string) {
   });
 }
 
-export function useLocalWarnings() {
+export function useLocalWarnings(preferredLanguage?: Language) {
   const now = useForecastClock();
   const { language } = useLanguage();
   const date = dateAt(now);
   const today = useWarningFeed(date, 'danas');
   const tomorrow = useWarningFeed(addDays(date, 1), 'sutra');
+  const feeds = [today, tomorrow];
+  const warnings = localWarnings(feeds.flatMap(feed => feed.data ?? []), preferredLanguage ?? language, now);
   return {
-    warnings: localWarnings([...(today.data ?? []), ...(tomorrow.data ?? [])], language, now),
-    complete: [today, tomorrow].every(feed => feed.isSuccess && now - feed.dataUpdatedAt < REFRESH * 2),
+    // Keep each warning's own fetch time. A failed refresh for tomorrow must
+    // neither suppress nor renew today's warning on the front page.
+    warnings: warnings.map(w => ({ ...w, checkedAt: feeds.find(feed => feed.data?.includes(w))?.dataUpdatedAt })),
+    complete: feeds.every(feed => feed.isSuccess && now - feed.dataUpdatedAt < REFRESH * 2),
     loading: today.isFetching || tomorrow.isFetching,
     refresh: () => Promise.all([today.refetch(), tomorrow.refetch()]),
   };

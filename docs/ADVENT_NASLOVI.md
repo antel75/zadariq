@@ -1,0 +1,9 @@
+# Advent na naslovnici
+
+[Dnevni izbor](../src/lib/headlines/advent.ts) vrijedi od 18. prosinca 2026. do 2. siječnja 2027. Urednik bira ideju i naslov, a satnica, mjesto, cijela najava i izvor dolaze iz [provjerenog kalendara](DOGADANJA.md). Naslov se otvara izravno na kartici događanja.
+
+Svako jutro bira se prvi raspoloživ prijedlog tog dana. Na početku programa zamjenjuje ga sljedeći izbor za isti dan ili najava za sutra. Vikendom i za blagdane može se prikazati i izlet, uključujući najavu dan ranije. Prijedlozi izvan Zadra nestaju 90 minuta prije početka kako bi ostalo vremena za put. Podatak o vremenu putovanja treba provjeriti zasebno. Rasprodani, neprovjereni i nedatirani termini ne ulaze u izbor. Dostupnost ulaznica i izmjene programa provjeravaju se kod organizatora.
+
+Za prvi vikend provjerene su [najava Pipsa na tržnici](https://zadar.travel/hr/dogadaji/pips,-chips-&-videoclips-2026), [humanitarna subota u Poratu](https://zadar.travel/hr/dogadaji/subota-dobrih-djela-u-poratu), [Luky](https://zadar.travel/hr/dogadaji/luky-2026-1) i [filmski kviz na Forumu](https://zadar.travel/hr/dogadaji/kviz-%7C-sam-u-ku%C4%87i). U Kninu [program na trgu](https://advent.knin.hr/program/) navodi koncerte 19. i 26. prosinca. [Besplatan ulaz](https://advent.knin.hr/za-medije/) odnosi se na klizalište. Za subotu 2. siječnja u [Šibeniku](https://adventurasibenik.hr/event/jurica-paden-i-aerodrom/) je predviđen koncert u podne.
+
+Pri izmjeni programa ažurirati odgovarajući zapis u kalendaru i tekst naslova, provjeriti izvor, prijave i status rasprodanosti. Funkcija ne provjerava otkazivanja u stvarnom vremenu. Izbor se gasi završetkom programa. Za sljedeću godinu pripremiti nove najave. Provjera pokriva svih 16 jutara i prijelaz godine naredbom `./node_modules/.bin/vitest run src/lib/headlines/advent.test.ts`.

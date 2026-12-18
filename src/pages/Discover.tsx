@@ -37,6 +37,7 @@ import '@/components/discover/Discover.css';
 const Prices = lazy(() =>
   import('@/components/discover/PriceExplorer').then((m) => ({ default: m.PriceExplorer })),
 );
+const Headlines = lazy(() => import('@/components/discover/Headlines'));
 const sectionIcons = [null, Utensils, ShoppingBag, Compass, Hammer, Car];
 
 type Actions = { saved: string[]; toggle: (item: Story) => void; share: (item: Story) => void };
@@ -188,7 +189,10 @@ function Feed({ actions, savedOnly }: { actions: Actions; savedOnly: boolean }) 
   }
   return (
     <>
-      {!savedOnly && <Feature actions={actions} index={index} setIndex={setIndex} />}
+      {!savedOnly && <div className="iq-front">
+        <Feature actions={actions} index={index} setIndex={setIndex} />
+        <Suspense fallback={null}><Headlines /></Suspense>
+      </div>}
       {!savedOnly && <GuideNav radar />}
       <section className="iq-feed">
         <div className="iq-feed-head">

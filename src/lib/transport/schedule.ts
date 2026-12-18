@@ -50,6 +50,18 @@ export function nightBus(day: string) {
   return day >= '2026-11-28' && day <= '2026-12-27' && weekday(day) >= 6;
 }
 
+// Departures after midnight belong to the following calendar day. On Saturday
+// evening the early Saturday services are gone, but Sunday's are still ahead.
+export function nextNightBus(day: string, today: string, hm: string) {
+  const days = day === today ? [day, addDays(day, 1)] : [day];
+  for (const date of days) {
+    if (!nightBus(date)) continue;
+    const times = ['00:15', '02:15'].filter(time => date !== today || hm < time);
+    if (times.length) return { date, times };
+  }
+  return null;
+}
+
 export function eligible(row: RecordRow, day: string, now: Date, extra?: string) {
   const age = now.getTime() - Date.parse(row.updated_at);
   return row.enabled && (row.source === 'official' || row.source === 'website') &&
@@ -91,7 +103,7 @@ export function todayAndTomorrow(now: Date, rows: RecordRow[], todayHoliday?: st
 }
 
 // Zagreb uses CET and CEST. An ambiguous time needs confirmation from the carrier.
-export function minutesUntil(day: string, hm: string, now: Date): number | null {
+export function zagrebInstant(day: string, hm: string): number | null {
   if (!iso.test(day) || !time.test(hm)) return null;
   const clock = hm.slice(0, 5);
   const target = Date.parse(day + 'T' + clock + ':00Z');
@@ -100,7 +112,12 @@ export function minutesUntil(day: string, hm: string, now: Date): number | null 
     const local = cityTime(new Date(at));
     return local.day === day && local.hm === clock;
   });
-  return choices.length === 1 ? Math.ceil((choices[0] - now.getTime()) / 60_000) : null;
+  return choices.length === 1 ? choices[0] : null;
+}
+
+export function minutesUntil(day: string, hm: string, now: Date): number | null {
+  const target = zagrebInstant(day, hm);
+  return target == null ? null : Math.ceil((target - now.getTime()) / 60_000);
 }
 
 export function getTimeRemaining(hm: string, now = new Date(), day = cityTime(now).day) {

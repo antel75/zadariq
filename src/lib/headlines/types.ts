@@ -1,0 +1,13 @@
+/** Instants are epoch milliseconds. checkedAt is optional for calendar calculations. */
+export type Headline = {
+  id: string;
+  topic: 'sea' | 'weather' | 'sun' | 'city' | 'event' | 'sport';
+  title: string;
+  detail: string;
+  source: string;
+  url: string;
+  path: string;
+  priority: number;
+  expiresAt: number;
+  checkedAt?: number;
+};

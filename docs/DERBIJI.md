@@ -1,0 +1,10 @@
+# Derbiji i finala na naslovnici
+
+[Odabir](../src/lib/headlines/sport.ts) čita postojeću tablicu `sports_events` i radi bez upisa u Lovable. Uvrštava nogometni derbi Hajduka i Dinama, košarkaške utakmice Zadra sa Splitom, Cibonom, Partizanom i Crvenom zvezdom te potvrđena finala u kojima nastupaju Hajduk ili KK Zadar. Redoslijed domaćina i gosta ostaje onaj iz izvora.
+
+- Najave vrijede danas i iduća tri datuma u zoni Europe/Zagreb. Potreban je zapis s `is_stale = false`, izvorom `api` ili `manual`, pouzdanošću od najmanje 70 i vremenom preuzimanja unutar 24 sata. Preskaču se termini u ponoć jer ih klubovi koriste i za još nepoznate satnice.
+- Najava se uklanja na početku utakmice. Za prikaz uživo potreban je status `live` s podatkom preuzetim poslije početka, mlađim od pet minuta, do najviše tri sata od početka. Kad izvor kasni, naslov se uklanja. Rezultati i ulaznice ostaju izvan naslova. Istek ručnog unosa ima prednost.
+- Finale traži izričitu oznaku u polju `round` ili, kad ono nedostaje, na kraju naziva natjecanja. Broj kola nije dokaz finala. Mlađe kategorije, prijateljske utakmice i otkazivanja preskaču se. Utakmica velikih suparnika može se pojaviti i u ranijem kolu kao derbi.
+- Izravna poveznica za derbi 20. prosinca 2026. u 15 sati vodi na [objavu domaćina](https://www.gnkdinamo.hr/hr/vijesti/ulaznice-za-utakmicu-dinamo-hajduk-2). Prikazuje se samo ako postojeći svjež zapis odgovara tim klubovima, terminu i domaćinu. U ostalim slučajevima poveznice vode na [Hajdukov raspored](https://hajduk.hr/utakmice/nastupi) ili [raspored KK Zadra](https://kkzadar.hr/). To čitatelju pruža mogućnost provjere, bez tvrdnje da sustav automatski uspoređuje bazu s webom kluba.
+
+Pri provjeri 18. prosinca 2026. javni izvor imao je 21 redak s dva buduća termina. Za derbi je satnica odgovarala objavama oba kluba. Drugi termin, KK Zadar i Škrljevo 27. prosinca, izostavljen je. Izbor ovisi o dostupnosti utakmica u bazi, uključujući pokrivenost ABA lige i oznake finala. Testovi se pokreću naredbom `./node_modules/.bin/vitest run src/lib/headlines/sport.test.ts`.

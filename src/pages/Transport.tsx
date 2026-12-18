@@ -10,7 +10,7 @@ import { displayDay } from '@/components/outings/calendar';
 import { useTransportSchedules } from '@/hooks/useTransportSchedules';
 import { trafficDay } from '@/lib/cityCalendar';
 import { cityLabels } from '@/lib/transport/labels';
-import { busReviewed, ferryReviewed, getTimeRemaining, nightBus } from '@/lib/transport/schedule';
+import { busReviewed, ferryReviewed, getTimeRemaining, nextNightBus } from '@/lib/transport/schedule';
 import { busKeys, cityLines, cityPdfs } from '@/data/transport/city';
 import sources from '@/data/transport/sources.json';
 import routes from '@/data/transport/sailing.json';
@@ -53,8 +53,7 @@ export default function Transport() {
   const reviewed = sea ? ferryReviewed(day) : busReviewed(day);
   const extra = rows.filter(row => row.source === 'db' && (row.type === mode || (sea && row.type === 'catamaran')) &&
     (!isToday || row.departure_time > hm) && (!outer || normalise(row.destination ?? row.line_name).includes(normalise(search))));
-  const night = nightBus(day) ? day : isToday && nightBus(tomorrow) ? tomorrow : null;
-  const nights = ['00:15', '02:15'].filter(time => night && (night !== today || hm < time));
+  const night = nextNightBus(day, today, hm);
   const filtered = suburbs.filter(({ label }) => normalise(label).includes(normalise(search)));
   const parameters = (category: string, dan: string, id: string) =>
     category === 'city_bus' ? { category, dan, id } : { category, dan };
@@ -142,8 +141,8 @@ export default function Transport() {
             9403 · Zadar → Ist · 17:00
           </Outside></div>}
         </>}
-        {!outer && !!nights.length && <div className="tr-callout">
-          <Outside href={sources.night}><MoonStar size={20} /><span><b>{l('night')} · {displayDay(night, language)} · {nights.join(' / ')}</b>
+        {!outer && night && <div className="tr-callout">
+          <Outside href={sources.night}><MoonStar size={20} /><span><b>{l('night')} · {displayDay(night.date, language)} · {night.times.join(' / ')}</b>
             <br />Poluotok (Stari kolodvor) · 12 → Ploča, Novi Bokanjac · 13 → Plovanija, Diklo, Puntamika</span></Outside>
         </div>}
         {!!extra.length && <>

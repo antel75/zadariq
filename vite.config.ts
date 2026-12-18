@@ -24,17 +24,18 @@ function dhmz(url: string): ProxyOptions {
 }
 
 // Use the very same handler in Vite as in production. Resolve it at request time
-// so builds and test runs never contact a retailer or bundle server code in the SPA.
-function sundayApi(): Plugin {
-  const handler = new URL("./api/sunday.mjs", import.meta.url).href;
+// so builds never contact a retailer or carrier, or bundle server code in the SPA.
+function publicApi(name: 'sunday' | 'sailings'): Plugin {
+  const route = '/api/' + name;
+  const handler = new URL('.' + route + '.mjs', import.meta.url).href;
   const install = (server: Pick<ViteDevServer, "middlewares"> & Partial<Pick<ViteDevServer, "ssrLoadModule">>) => {
     server.middlewares.use((req, res, next) => {
-      if (req.url?.split("?")[0] !== "/api/sunday") return next();
-      const code = server.ssrLoadModule ? server.ssrLoadModule("/api/sunday.mjs") : import(handler);
+      if (req.url?.split("?")[0] !== route) return next();
+      const code = server.ssrLoadModule ? server.ssrLoadModule(route + '.mjs') : import(handler);
       code.then(({ default: serve }) => serve(req, res)).catch(next);
     });
   };
-  return { name: "sunday-api", configureServer: install, configurePreviewServer: install };
+  return { name: name + '-api', configureServer: install, configurePreviewServer: install };
 }
 
 // https://vitejs.dev/config/
@@ -54,7 +55,7 @@ export default defineConfig(({ mode }) => ({
       overlay: false,
     },
   },
-  plugins: [react(), { name: 'ziq-sitemap', apply: 'build' as const, buildStart: buildSitemap }, sundayApi(), mode === "development" && componentTagger(), mcpPlugin(), storyCards()].filter(Boolean),
+  plugins: [react(), { name: 'ziq-sitemap', apply: 'build' as const, buildStart: buildSitemap }, publicApi('sunday'), publicApi('sailings'), mode === "development" && componentTagger(), mcpPlugin(), storyCards()].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
