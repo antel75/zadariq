@@ -98,7 +98,7 @@ export default function OAuthConsent() {
   };
 
   return (
-    <main className="min-h-screen flex items-center justify-center px-4 py-10 bg-background">
+    <main className="city-auth">
       <Card className="w-full max-w-md p-6 space-y-5">
         <div className="flex justify-center">
           <ZadarIQLogo />

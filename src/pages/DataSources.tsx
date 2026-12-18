@@ -1,6 +1,6 @@
-import { useNavigate } from 'react-router-dom';
+import { CityHeading } from '@/components/CityShell';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { ArrowLeft, Database, Building2, Trophy, Film } from 'lucide-react';
+import { Database, Building2, Trophy, Film } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 
 const sections = {
@@ -77,25 +77,14 @@ const sections = {
 };
 
 export default function DataSources() {
-  const navigate = useNavigate();
   const { language } = useLanguage();
   const lang = language === 'hr' ? 'hr' : 'en';
   const data = sections[lang];
 
   return (
-    <div className="min-h-screen bg-background pb-8">
-      <div className="bg-primary text-primary-foreground px-4 pt-12 pb-6">
-        <div className="flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-full hover:bg-white/10 transition-colors">
-            <ArrowLeft className="w-5 h-5" />
-          </button>
-          <h1 className="text-xl font-bold">
-            {lang === 'hr' ? '📋 Izvori podataka' : '📋 Data Sources'}
-          </h1>
-        </div>
-      </div>
-
-      <div className="px-4 mt-4 space-y-4 max-w-lg mx-auto">
+    <div className="city-page medium">
+      <CityHeading title={lang === 'hr' ? 'Izvori podataka' : 'Data sources'} back="/" section="ZadarIQ" />
+      <main className="city-content city-grid">
         {data.map((section) => {
           const Icon = section.icon;
           return (
@@ -115,12 +104,12 @@ export default function DataSources() {
           );
         })}
 
-        <p className="text-[11px] text-muted-foreground/60 text-center mt-6">
+        <p className="city-full text-sm text-muted-foreground">
           {lang === 'hr'
             ? 'Ova aplikacija ne predstavlja službenu stranicu nijedne institucije.'
             : 'This application does not represent the official website of any institution.'}
         </p>
-      </div>
+      </main>
       <Footer />
     </div>
   );

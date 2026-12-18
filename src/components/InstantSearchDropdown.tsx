@@ -1,10 +1,13 @@
 import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Search, MapPin, Clock, ArrowRight } from 'lucide-react';
+import {
+  Anchor, ArrowRight, Building2, Bus, CalendarDays, Coffee, Fuel, MapPin, Pill, Search,
+  ShoppingBag, Siren, SquareParking, Stethoscope, UtensilsCrossed, type LucideIcon,
+} from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { searchBusinesses, isBusinessOpen, categories } from '@/data/mockData';
 import { useApprovedPlaces } from '@/hooks/useApprovedPlaces';
-import { Business, CategoryId } from '@/data/types';
+import type { CategoryId } from '@/data/types';
 import { ScrollArea } from '@/components/ui/scroll-area';
 
 interface InstantSearchDropdownProps {
@@ -12,12 +15,21 @@ interface InstantSearchDropdownProps {
   onSelect: () => void;
 }
 
-const CATEGORY_ICONS: Record<string, string> = {
-  pharmacy: '💊', doctor: '🩺', dentist: '🦷', medicine: '🩺',
-  shops: '🛍️', restaurants: '🍽️', cafes: '☕', gas: '⛽',
-  parking: '🅿️', transport: '🚌', emergency: '🚨', events: '📅',
-  publicServices: '🏛️',
+const CATEGORY_ICONS: Record<CategoryId, LucideIcon> = {
+  pharmacy: Pill, doctor: Stethoscope, dentist: Stethoscope, medicine: Stethoscope,
+  shops: ShoppingBag, restaurants: UtensilsCrossed, cafes: Coffee, gas: Fuel, nauticalGas: Anchor,
+  parking: SquareParking, transport: Bus, emergency: Siren, events: CalendarDays, publicServices: Building2,
 };
+
+const CATEGORY_ROUTES: Partial<Record<CategoryId, string>> = {
+  parking: '/parking', transport: '/transport', emergency: '/emergency',
+  events: '/events', publicServices: '/public-services',
+};
+
+function CategoryIcon({ id }: { id: CategoryId }) {
+  const Icon = CATEGORY_ICONS[id] || MapPin;
+  return <Icon size={19} aria-hidden className="shrink-0 text-accent" />;
+}
 
 export function InstantSearchDropdown({ query, onSelect }: InstantSearchDropdownProps) {
   const navigate = useNavigate();
@@ -71,12 +83,11 @@ export function InstantSearchDropdown({ query, onSelect }: InstantSearchDropdown
                 key={cat.id}
                 onClick={() => {
                   onSelect();
-                  if (cat.id === 'emergency') navigate('/emergency');
-                  else navigate(`/category/${cat.id}`);
+                  navigate(CATEGORY_ROUTES[cat.id] ?? `/category/${cat.id}`);
                 }}
                 className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-accent/10 transition-colors text-left group"
               >
-                <span className="text-lg">{CATEGORY_ICONS[cat.id] || '📂'}</span>
+                <CategoryIcon id={cat.id} />
                 <span className="flex-1 text-sm font-medium text-foreground">{t(cat.labelKey)}</span>
                 <ArrowRight className="h-3.5 w-3.5 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
               </button>
@@ -101,7 +112,7 @@ export function InstantSearchDropdown({ query, onSelect }: InstantSearchDropdown
                   }}
                   className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-accent/10 transition-colors text-left group"
                 >
-                  <span className="text-lg">{CATEGORY_ICONS[b.category] || '📍'}</span>
+                  <CategoryIcon id={b.category} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium text-foreground truncate">{b.name}</span>

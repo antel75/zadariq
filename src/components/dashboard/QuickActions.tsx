@@ -1,71 +1,61 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Pill, TriangleAlert, Ship, SquareParking, Wifi } from 'lucide-react';
+import type { UserMode } from '@/hooks/useUserMode';
+import {
+  Anchor, Building2, CalendarDays, Clapperboard, Coffee, Film, Fuel, Landmark, Map,
+  Pill, PlugZap, Ship, ShoppingBag, Siren, SquareParking, Stethoscope, UtensilsCrossed,
+  Waves, Wifi, type LucideIcon,
+} from 'lucide-react';
 
-export function QuickActions() {
-  const { t } = useLanguage();
-  const navigate = useNavigate();
+const routes = {
+  pharmacy: [Pill, 'quick.pharmacyNow', '/category/pharmacy?open=1'],
+  parking: [SquareParking, 'category.parking', '/parking'],
+  bus: [Ship, 'quick.transport', '/transport'],
+  shops: [ShoppingBag, 'category.shops', '/category/shops'],
+  events: [CalendarDays, 'category.events', '/events'],
+  emergency: [Siren, 'quick.emergency', '/emergency'],
+  beach: [Waves, 'tourist.beaches', '/place'],
+  sights: [Landmark, 'tourist.sights', '/znamenitosti'],
+  food: [UtensilsCrossed, 'category.restaurants', '/category/restaurants'],
+  cafes: [Coffee, 'category.cafes', '/category/cafes'],
+  quest: [Map, 'tourist.quest', '/quest'],
+  doctor: [Stethoscope, 'category.doctor', '/category/doctor'],
+  dentist: [Stethoscope, 'category.dentist', '/category/dentist'],
+  gas: [Fuel, 'category.gas', '/category/gas'],
+  marine: [Anchor, 'category.nauticalGas', '/category/nauticalGas'],
+  services: [Building2, 'category.publicServices', '/public-services'],
+  digital: [Wifi, 'quick.digital', '/digital-zadar'],
+  charging: [PlugZap, '', '/ev-chargers'],
+  cinema: [Clapperboard, '', '/cinema'],
+  movies: [Film, '', '/kino-zona'],
+} satisfies Record<string, [LucideIcon, string, string]>;
 
-  const actions = [
-    {
-      icon: Pill,
-      labelKey: 'quick.pharmacyNow',
-      action: () => navigate('/category/pharmacy?open=1'),
-      bg: 'bg-emerald-500/15',
-      iconColor: 'text-emerald-500',
-    },
-    {
-      icon: TriangleAlert,
-      labelKey: 'quick.emergency',
-      action: () => navigate('/emergency'),
-      bg: 'bg-red-500/15',
-      iconColor: 'text-red-500',
-    },
-    {
-      icon: Ship,
-      labelKey: 'quick.transport',
-      action: () => navigate('/transport'),
-      bg: 'bg-blue-500/15',
-      iconColor: 'text-blue-500',
-    },
-    {
-      icon: SquareParking,
-      labelKey: 'quick.freeParking',
-      action: () => navigate('/parking'),
-      bg: 'bg-violet-500/15',
-      iconColor: 'text-violet-500',
-    },
-    {
-      icon: Wifi,
-      labelKey: 'quick.digital',
-      action: () => navigate('/digital-zadar'),
-      bg: 'bg-orange-500/15',
-      iconColor: 'text-orange-500',
-    },
-  ];
+const shortcuts: Record<UserMode, (keyof typeof routes)[]> = {
+  resident: ['pharmacy', 'shops', 'parking', 'bus', 'events', 'emergency'],
+  tourist: ['beach', 'sights', 'food', 'parking', 'bus', 'emergency'],
+};
+const charging = { hr: 'EV punionice', en: 'EV charging', de: 'Ladestationen', it: 'Ricarica auto' };
+
+export function QuickActions({ mode }: { mode: UserMode }) {
+  const { t, language } = useLanguage();
+  const featured = shortcuts[mode];
+  const remaining = (Object.keys(routes) as (keyof typeof routes)[]).filter(key => !featured.includes(key));
+  const names = { charging: charging[language], cinema: 'CineStar', movies: 'Kino Zona' };
+
+  function shortcut(key: keyof typeof routes) {
+    const [Icon, label, href] = routes[key];
+    return (
+      <Link key={key} to={href} className={key === 'emergency' ? 'city-urgent' : undefined}>
+        <Icon aria-hidden="true" />
+        {label ? t(label) : names[key as keyof typeof names]}
+      </Link>
+    );
+  }
 
   return (
-    <div>
-      <h2 className="text-sm font-semibold text-foreground mb-2">{t('dashboard.quickActions')}</h2>
-      <div className="grid grid-cols-5 gap-2">
-        {actions.map((a) => {
-          const Icon = a.icon;
-          return (
-            <button
-              key={a.labelKey}
-              onClick={a.action}
-              className="flex flex-col items-center gap-2 p-3 rounded-2xl bg-card border border-border hover:border-accent/40 hover:shadow-sm transition-all active:scale-95"
-            >
-              <div className={`p-2.5 rounded-xl ${a.bg}`}>
-                <Icon className={`h-5 w-5 ${a.iconColor}`} />
-              </div>
-              <span className="text-[10px] font-semibold text-foreground text-center leading-tight">
-                {t(a.labelKey)}
-              </span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
+    <nav aria-label={t('dashboard.quickActions')}>
+      <div className="city-tiles">{featured.map(shortcut)}</div>
+      <div className="city-chips">{remaining.map(shortcut)}</div>
+    </nav>
   );
 }

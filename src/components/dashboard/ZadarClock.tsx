@@ -1,36 +1,26 @@
 import { useState, useEffect } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Clock } from 'lucide-react';
+import { Clock3 } from 'lucide-react';
 
 export function ZadarClock() {
   const { t } = useLanguage();
-  const [time, setTime] = useState(() => getZadarTime());
+  const [time, setTime] = useState(() => new Date());
 
   useEffect(() => {
-    const interval = setInterval(() => setTime(getZadarTime()), 1000);
-    return () => clearInterval(interval);
+    const refresh = () => setTime(new Date());
+    const interval = setInterval(refresh, 1000);
+    document.addEventListener('visibilitychange', refresh);
+    return () => {
+      clearInterval(interval);
+      document.removeEventListener('visibilitychange', refresh);
+    };
   }, []);
 
   return (
-    <div className="flex items-center justify-center gap-2 py-2">
-      <Clock className="h-3.5 w-3.5 text-muted-foreground" />
-      <span className="text-sm font-mono font-semibold text-foreground tracking-wider tabular-nums">
-        {time}
-      </span>
-      <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-        {t('clock.zadarTime')}
-      </span>
-    </div>
+    <time className="city-clock" dateTime={time.toISOString()}>
+      <Clock3 size={15} />
+      {t('clock.zadarTime')}
+      <strong>{time.toLocaleTimeString('hr-HR', { timeZone: 'Europe/Zagreb', hour12: false })}</strong>
+    </time>
   );
-}
-
-function getZadarTime(): string {
-  const now = new Date();
-  return now.toLocaleTimeString('hr-HR', {
-    timeZone: 'Europe/Zagreb',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hour12: false,
-  });
 }

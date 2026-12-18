@@ -1,7 +1,8 @@
+import { zagrebDate } from '@/lib/radar/calendar';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
-import { ExternalLink, Thermometer, Droplets, Wind, Cloud, Sun, Waves, Users, Car } from 'lucide-react';
+import { ExternalLink, Thermometer, Droplets, Wind, Cloud, Sun, Users } from 'lucide-react';
 
 interface WeatherDetailProps {
   open: boolean;
@@ -72,8 +73,9 @@ interface CrowdDetailProps {
 
 export function CrowdDetailModal({ open, onClose, crowdKey, hour }: CrowdDetailProps) {
   const { t } = useLanguage();
-  const isWeekend = [0, 6].includes(new Date().getDay());
-  const month = new Date().getMonth();
+  const date = new Date(zagrebDate() + 'T12:00Z');
+  const isWeekend = [0, 6].includes(date.getUTCDay());
+  const month = date.getUTCMonth();
   const isSummer = month >= 5 && month <= 8;
 
   return (
@@ -104,43 +106,6 @@ export function CrowdDetailModal({ open, onClose, crowdKey, hour }: CrowdDetailP
           </div>
           <p className="text-xs text-muted-foreground pt-2 border-t border-border">
             {t('detail.crowdExplain')}
-          </p>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
-interface SeaDetailProps {
-  open: boolean;
-  onClose: () => void;
-  seaTempC: number;
-  seaKey: string;
-}
-
-export function SeaDetailModal({ open, onClose, seaTempC, seaKey }: SeaDetailProps) {
-  const { t } = useLanguage();
-
-  return (
-    <Dialog open={open} onOpenChange={onClose}>
-      <DialogContent className="max-w-sm">
-        <DialogHeader>
-          <DialogTitle className="flex items-center gap-2">
-            <Waves className="h-5 w-5 text-primary" />
-            {t('detail.seaTitle')}
-          </DialogTitle>
-        </DialogHeader>
-        <div className="space-y-3 text-sm">
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">{t('detail.seaTemp')}</span>
-            <span className="font-medium">{seaTempC}°C</span>
-          </div>
-          <div className="flex justify-between">
-            <span className="text-muted-foreground">{t('detail.seaFeeling')}</span>
-            <span className="font-medium">{t(`today.sea.${seaKey}`)}</span>
-          </div>
-          <p className="text-xs text-muted-foreground pt-2 border-t border-border">
-            {seaTempC < 18 ? t('detail.seaColdAdvice') : seaTempC < 23 ? t('detail.seaFreshAdvice') : t('detail.seaWarmAdvice')}
           </p>
         </div>
       </DialogContent>

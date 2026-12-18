@@ -1,59 +1,25 @@
-import { useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { motion } from 'framer-motion';
 import { supabase } from '@/integrations/supabase/client';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useWeather } from '@/hooks/useWeather';
-import { LanguageSelector } from '@/components/LanguageSelector';
 import { Footer } from '@/components/Footer';
+import { PageSEO } from '@/components/PageSEO';
 import { PushOptInBanner } from '@/components/PushOptInBanner';
 import { OutdoorAdviceBanner } from '@/components/dashboard/OutdoorAdviceBanner';
 import { TodayAlerts } from '@/components/dashboard/TodayAlerts';
 import { DailyPollCard } from '@/components/dashboard/DailyPollCard';
+import { OutingHeading, SourceLink } from '@/components/outings/OutingGuide';
+import { displayDay, useOutingDates } from '@/components/outings/calendar';
 import {
-  ArrowLeft, Sunrise, Pill, CalendarDays, ShoppingCart, Phone,
-  MapPin, ChevronRight, Thermometer,
+  ArrowRight, Sunrise, Sunset, Pill, CalendarDays, ShoppingCart, Phone, MapPin, Thermometer, Wind,
 } from 'lucide-react';
 
-// ── helpers ──
-
-function zagrebToday(): string {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: 'Europe/Zagreb', year: 'numeric', month: '2-digit', day: '2-digit',
-  }).format(new Date());
-}
-
-function zagrebParts() {
-  const fmt = new Intl.DateTimeFormat('hr-HR', {
-    timeZone: 'Europe/Zagreb', weekday: 'long', day: 'numeric', month: 'long',
-  });
-  const hour = Number(
-    new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', hour: '2-digit', hour12: false }).format(new Date())
-  );
-  return { label: fmt.format(new Date()), hour };
-}
-
-function upcomingSunday(): string {
-  const today = zagrebToday();
-  const d = new Date(`${today}T12:00:00Z`);
-  const dow = d.getUTCDay();
-  d.setUTCDate(d.getUTCDate() + (dow === 0 ? 0 : 7 - dow));
-  return d.toISOString().split('T')[0];
-}
-
-const G = (hr: string, en: string) => ({ hr, en });
-
-// ── data ──
-
-function useBriefData() {
-  const today = zagrebToday();
-  const sunday = upcomingSunday();
-
+function useBriefData(today: string, sunday: string) {
   const pharmacy = useQuery({
     queryKey: ['danas-pharmacy', today],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('duty_services')
         .select('name, phone, address, notes, type')
         .eq('enabled', true)
@@ -61,6 +27,7 @@ function useBriefData() {
         .gte('valid_until', today)
         .eq('type', 'pharmacy')
         .limit(1);
+      if (error) throw error;
       return data?.[0] ?? null;
     },
     staleTime: 10 * 60 * 1000,
@@ -69,13 +36,14 @@ function useBriefData() {
   const events = useQuery({
     queryKey: ['danas-events', today],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('city_events')
         .select('id, title, venue, location, category, website_url, event_date_from, event_date_to')
         .lte('event_date_from', today)
-        .gte('event_date_to', today)
+        .or(`event_date_to.gte.${today},and(event_date_to.is.null,event_date_from.eq.${today})`)
         .eq('region', 'zadar')
         .limit(4);
+      if (error) throw error;
       return data ?? [];
     },
     staleTime: 10 * 60 * 1000,
@@ -84,11 +52,12 @@ function useBriefData() {
   const sundayShops = useQuery({
     queryKey: ['danas-sunday', sunday],
     queryFn: async () => {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('shop_sunday_schedule')
-        .select('id, fetched_at')
+        .select('business_id')
         .eq('sunday_date', sunday);
-      return { count: data?.length ?? 0, sunday };
+      if (error) throw error;
+      return new Set(data.map(row => row.business_id)).size;
     },
     staleTime: 30 * 60 * 1000,
   });
@@ -96,172 +65,113 @@ function useBriefData() {
   return { pharmacy, events, sundayShops };
 }
 
-// ── UI ──
-
-function Card({ children, onClick }: { children: React.ReactNode; onClick?: () => void }) {
-  const Tag: any = onClick ? 'button' : 'div';
-  return (
-    <Tag
-      onClick={onClick}
-      className={`w-full text-left rounded-2xl border border-border bg-card/80 backdrop-blur-sm p-4 ${
-        onClick ? 'hover:border-accent/40 transition-colors' : ''
-      }`}
-    >
-      {children}
-    </Tag>
-  );
-}
-
-function Row({ icon, title, children, action }: {
-  icon: React.ReactNode; title: string; children?: React.ReactNode; action?: boolean;
-}) {
-  return (
-    <div className="flex items-start gap-3">
-      <div className="mt-0.5 text-accent shrink-0">{icon}</div>
-      <div className="flex-1 min-w-0">
-        <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-1">{title}</p>
-        {children}
-      </div>
-      {action && <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0 mt-1" />}
-    </div>
-  );
-}
 
 export default function ZadarDanas() {
-  const navigate = useNavigate();
   const { language } = useLanguage();
-  const lang = language === 'hr' ? 'hr' : 'en';
+  const hr = language === 'hr';
   const weather = useWeather();
-  const { pharmacy, events, sundayShops } = useBriefData();
-  const { label: dateLabel, hour } = zagrebParts();
-
-  const greeting =
-    hour < 11 ? G('Dobro jutro', 'Good morning')
-    : hour < 18 ? G('Dobar dan', 'Good afternoon')
-    : G('Dobra večer', 'Good evening');
-
-  const sundayCount = sundayShops.data?.count ?? 0;
+  const { today, sunday, hour } = useOutingDates();
+  const { pharmacy, events, sundayShops } = useBriefData(today, sunday);
+  const dateLabel = displayDay(today, language, { weekday: 'long', day: 'numeric', month: 'long' });
+  const greeting = hour < 11 ? (hr ? 'Dobro jutro' : 'Good morning')
+    : hour < 18 ? (hr ? 'Dobar dan' : 'Good afternoon') : (hr ? 'Dobra večer' : 'Good evening');
+  const loading = hr ? 'Učitavanje…' : 'Loading…';
+  const unavailable = hr ? 'Podaci trenutačno nisu dostupni.' : 'Data currently unavailable.';
 
   return (
-    <div className="min-h-screen bg-background pb-24">
-      <Helmet>
-        <title>Zadar danas — vrijeme, dežurna ljekarna, događanja | ZadarIQ</title>
-        <meta
-          name="description"
-          content="Svako jutro sve što trebaš znati o Zadru: vrijeme i savjet za van, dežurna ljekarna, današnja događanja i što radi nedjeljom."
-        />
-      </Helmet>
-
-      {/* Header */}
-      <header className="sticky top-0 z-30 bg-background/90 backdrop-blur-md border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate('/')} className="p-1.5 rounded-lg hover:bg-muted transition-colors" aria-label="Natrag">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-base font-bold text-foreground leading-tight">Zadar danas</h1>
-            <p className="text-[11px] text-muted-foreground capitalize truncate">{dateLabel}</p>
-          </div>
-          <LanguageSelector />
-        </div>
-      </header>
-
-      <main className="max-w-lg mx-auto px-4 pt-4 space-y-4">
-        {/* Greeting + temperature */}
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-          <Card>
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="flex items-center gap-2 mb-1">
-                  <Sunrise className="h-4 w-4 text-accent" />
-                  <span className="text-sm font-semibold text-foreground">{greeting[lang]}</span>
-                </div>
-                <p className="text-xs text-muted-foreground">
-                  {lang === 'hr' ? 'Sve što ti danas treba, na jednom mjestu.' : 'Everything you need today, in one place.'}
-                </p>
+    <>
+      <PageSEO title="Zadar danas — vrijeme, ljekarna, događanja | ZadarIQ" path="/danas"
+        description="Vrijeme i savjet za boravak na otvorenom, dežurna ljekarna, današnja događanja i raspored za nedjelju u Zadru." />
+      <main className="iq-wrap outing">
+        <OutingHeading title={hr ? 'Zadar danas' : 'Zadar today'} motif="city" caption={
+          <><CalendarDays size={17} /><time dateTime={today} className="first-letter:uppercase">{dateLabel}</time></>
+        } />
+        <div className="outing-stack">
+          <div className="outing-grid outing-grid-wide">
+            <section className="outing-card outing-body brief-weather">
+              <div className="outing-row">
+                <h2 className="outing-title">{greeting}, {hr ? 'Zadre' : 'Zadar'}!</h2>
+                {weather.data && <strong><Thermometer size={21} />{weather.data.tempC}°C</strong>}
               </div>
-              {weather.data && (
-                <div className="flex items-center gap-1.5 text-foreground">
-                  <Thermometer className="h-4 w-4 text-accent" />
-                  <span className="text-2xl font-bold tabular-nums">{weather.data.tempC}°</span>
+              {weather.data ? (
+                <div className="outing-details">
+                  <span><Wind size={17} />{weather.data.windKmh} km/h</span>
+                  <span><Sunrise size={17} /><span className="sr-only">{hr ? 'Izlazak sunca' : 'Sunrise'}</span>{weather.data.sunrise}</span>
+                  <span><Sunset size={17} /><span className="sr-only">{hr ? 'Zalazak sunca' : 'Sunset'}</span>{weather.data.sunset}</span>
                 </div>
+              ) : <p>{weather.loading ? loading : unavailable}</p>}
+              <OutdoorAdviceBanner />
+            </section>
+            <section className="outing-card outing-body">
+              <div className="outing-row">
+                <h2 className="outing-title">{hr ? 'Dežurna ljekarna' : 'Duty pharmacy'}</h2>
+                <span className="outing-icon"><Pill size={22} /></span>
+              </div>
+              {pharmacy.data ? (
+                <>
+                  <strong>{pharmacy.data.name}</strong>
+                  {pharmacy.data.address &&
+                    <div className="outing-details"><MapPin size={16} />{pharmacy.data.address}</div>}
+                  {pharmacy.data.phone &&
+                    <a href={'tel:' + pharmacy.data.phone} className="outing-cta"><Phone size={16} />{pharmacy.data.phone}</a>}
+                </>
+              ) : (
+                <>
+                  <p>{pharmacy.isLoading ? loading : pharmacy.isError ? unavailable :
+                    (hr ? 'Za danas nema podatka o dežurstvu.' : 'No duty pharmacy listed for today.')}</p>
+                  <Link className="outing-link" to="/category/pharmacy?open=1">{hr ? 'Pogledaj otvorene ljekarne' : 'See open pharmacies'}<ArrowRight size={17} /></Link>
+                </>
               )}
+            </section>
+          </div>
+          <TodayAlerts />
+          <div className="outing-grid outing-grid-wide">
+            <section className="outing-card outing-body">
+              <div className="outing-row">
+                <h2 className="outing-title">{hr ? 'Danas u gradu' : 'Today in town'}</h2>
+                <span className="outing-icon"><CalendarDays size={22} /></span>
+              </div>
+              {events.data?.length ? (
+                <ul className="brief-events">
+                  {events.data.map(e => (
+                    <li key={e.id}>
+                      {e.website_url && /^https?:\/\//i.test(e.website_url)
+                        ? <SourceLink href={e.website_url}>{e.title}</SourceLink>
+                        : <strong>{e.title}</strong>}
+                      {(e.venue || e.location) && <div className="outing-details">{e.venue || e.location}</div>}
+                    </li>
+                  ))}
+                </ul>
+              ) : <p>{events.isLoading ? loading : events.isError ? unavailable :
+                (hr ? 'Za danas nema upisanih događanja.' : 'No events listed for today.')}</p>}
+              <div className="outing-foot">
+                <Link className="outing-link" to="/events">{hr ? 'Sva događanja' : 'All events'}<ArrowRight size={17} /></Link>
+                <Link className="outing-link" to="/cinema">{hr ? 'Kino program' : 'Cinema listings'}<ArrowRight size={17} /></Link>
+              </div>
+            </section>
+            <div className="outing-stack">
+              <section className="outing-card outing-body">
+                <div className="outing-row">
+                  <h2 className="outing-title">{hr ? 'Radna nedjelja' : 'Sunday shopping'}</h2>
+                  <span className="outing-icon"><ShoppingCart size={22} /></span>
+                </div>
+                <p>
+                  <time dateTime={sunday}>{displayDay(sunday, language, { day: 'numeric', month: 'long' })}</time> · {' '}
+                  {sundayShops.isLoading ? loading : sundayShops.isError ? unavailable : sundayShops.data
+                    ? (hr ? 'Broj trgovina u rasporedu' : 'Shops on the schedule') + ' ' + sundayShops.data
+                    : (hr ? 'Još nema upisanih trgovina.' : 'No shops listed yet.')}
+                </p>
+                <Link className="outing-link" to="/radar?layer=sunday">
+                  {hr ? 'Otvori nedjeljni radar' : 'Open Sunday radar'}<ArrowRight size={17} />
+                </Link>
+              </section>
+              <DailyPollCard />
             </div>
-          </Card>
-        </motion.div>
-
-        {/* Outdoor advice */}
-        <OutdoorAdviceBanner />
-
-        {/* City alerts */}
-        <TodayAlerts />
-
-        {/* Duty pharmacy */}
-        <Card>
-          <Row icon={<Pill className="h-4 w-4" />} title={lang === 'hr' ? 'Dežurna ljekarna' : 'Duty pharmacy'}>
-            {pharmacy.data ? (
-              <>
-                <p className="text-sm font-semibold text-foreground">{pharmacy.data.name}</p>
-                {pharmacy.data.address && (
-                  <p className="text-xs text-muted-foreground flex items-center gap-1 mt-0.5">
-                    <MapPin className="h-3 w-3" /> {pharmacy.data.address}
-                  </p>
-                )}
-                {pharmacy.data.phone && (
-                  <a href={`tel:${pharmacy.data.phone}`} className="text-xs text-accent flex items-center gap-1 mt-1">
-                    <Phone className="h-3 w-3" /> {pharmacy.data.phone}
-                  </a>
-                )}
-              </>
-            ) : (
-              <button onClick={() => navigate('/category/pharmacy?open=1')} className="text-sm text-accent">
-                {lang === 'hr' ? 'Pogledaj otvorene ljekarne →' : 'See open pharmacies →'}
-              </button>
-            )}
-          </Row>
-        </Card>
-
-        {/* Today's events */}
-        <Card onClick={() => navigate('/events')}>
-          <Row icon={<CalendarDays className="h-4 w-4" />} title={lang === 'hr' ? 'Danas u gradu' : 'Today in town'} action>
-            {events.data && events.data.length > 0 ? (
-              <ul className="space-y-1">
-                {events.data.map(e => (
-                  <li key={e.id} className="text-sm text-foreground truncate">
-                    • {e.title}
-                    {e.venue && <span className="text-muted-foreground"> — {e.venue}</span>}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-muted-foreground">
-                {lang === 'hr' ? 'Nema zabilježenih događanja za danas.' : 'No events listed for today.'}
-              </p>
-            )}
-          </Row>
-        </Card>
-
-        {/* Sunday */}
-        <Card onClick={() => navigate('/radar?layer=sunday')}>
-          <Row icon={<ShoppingCart className="h-4 w-4" />} title={lang === 'hr' ? 'Radna nedjelja' : 'Sunday shopping'} action>
-            <p className="text-sm text-foreground">
-              {sundayCount > 0
-                ? lang === 'hr'
-                  ? `${sundayCount} trgovina radi u nedjelju`
-                  : `${sundayCount} shops open on Sunday`
-                : lang === 'hr'
-                  ? 'Popis za nedjelju još nije objavljen'
-                  : 'Sunday list not published yet'}
-            </p>
-          </Row>
-        </Card>
-
-        {/* Daily poll */}
-        <DailyPollCard />
+          </div>
+        </div>
       </main>
-
       <PushOptInBanner />
       <Footer />
-    </div>
+    </>
   );
 }

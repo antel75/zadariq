@@ -50,16 +50,16 @@ const AdminLogin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="city-auth">
       <Card className="w-full max-w-sm">
-        <CardHeader className="text-center">
-          <button onClick={() => navigate('/')} className="absolute top-4 left-4 p-2 text-muted-foreground hover:text-foreground">
+        <CardHeader className="text-center relative">
+          <button onClick={() => navigate('/')} aria-label="Natrag" className="absolute top-4 left-4 p-2 text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-2">
             <Shield className="h-6 w-6 text-primary" />
           </div>
-          <CardTitle className="text-lg">ZadarIQ Admin</CardTitle>
+          <CardTitle className="text-lg">Administracija</CardTitle>
         </CardHeader>
         <CardContent>
           {resetSent ? (
@@ -75,7 +75,7 @@ const AdminLogin = () => {
             <form onSubmit={handleForgotPassword} className="space-y-4">
               <p className="text-sm text-muted-foreground">Upiši email adresu i poslat ćemo ti link za oporavak lozinke.</p>
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">E-pošta</Label>
                 <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
@@ -88,22 +88,22 @@ const AdminLogin = () => {
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">Email</Label>
+                <Label htmlFor="email">E-pošta</Label>
                 <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
               </div>
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="password">Password</Label>
+                  <Label htmlFor="password">Lozinka</Label>
                   <button type="button" onClick={() => setForgotMode(true)} className="text-xs text-primary hover:underline">Zaboravljena lozinka?</button>
                 </div>
                 <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} required autoComplete="current-password" />
               </div>
               <Button type="submit" className="w-full" disabled={loading}>
-                {loading ? 'Signing in...' : 'Sign in'}
+                {loading ? 'Prijava…' : 'Prijavite se'}
               </Button>
               <p className="text-center text-sm text-muted-foreground">
-                Don't have an account?{' '}
-                <button type="button" onClick={() => navigate('/admin/signup')} className="text-primary hover:underline">Sign up</button>
+                Nemate račun?{' '}
+                <button type="button" onClick={() => navigate('/admin/signup')} className="text-primary hover:underline">Registrirajte se</button>
               </p>
             </form>
           )}

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { addDays, upcomingSunday, validSunday, zagrebDate } from './calendar';
+import { addDays, upcomingSunday, validSunday, zagrebDate, zagrebWallClock } from './calendar';
 
 describe('Zagreb Sunday calendar', () => {
   it('uses Sunday in Zagreb even while UTC is still Saturday', () => {
@@ -20,5 +20,18 @@ describe('Zagreb Sunday calendar', () => {
     expect(validSunday('2026-09-28')).toBe(false);
     expect(validSunday('2026-02-30')).toBe(false);
     expect(validSunday(null)).toBe(false);
+  });
+});
+
+describe('Zadar local clock', () => {
+  it('switches weekday and year at Zagreb midnight', () => {
+    const at = zagrebWallClock(new Date('2026-12-31T23:10:00Z'));
+    expect([at.getFullYear(), at.getMonth(), at.getDate(), at.getDay(), at.getHours(), at.getMinutes()])
+      .toEqual([2027, 0, 1, 5, 0, 10]);
+  });
+  it('accounts for summer time and the autumn transition', () => {
+    expect(zagrebWallClock(new Date('2026-07-01T22:30:00Z')).getHours()).toBe(0);
+    expect(zagrebWallClock(new Date('2026-10-25T00:30:00Z')).getHours()).toBe(2);
+    expect(zagrebWallClock(new Date('2026-10-25T01:30:00Z')).getHours()).toBe(2);
   });
 });

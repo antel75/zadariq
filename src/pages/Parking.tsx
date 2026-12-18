@@ -1,7 +1,9 @@
-import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { zagrebWallClock } from '@/lib/radar/calendar';
+import { CityHeading } from '@/components/CityShell';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { ArrowLeft, Car, MessageSquare, ExternalLink } from 'lucide-react';
+import { Car, MessageSquare, ExternalLink } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { PageSEO } from '@/components/PageSEO';
 import { useIsHoliday } from '@/hooks/useIsHoliday';
@@ -82,36 +84,28 @@ const statusLabel: Record<ZoneStatus, Record<string, string>> = {
 
 const Parking = () => {
   const { language } = useLanguage();
-  const navigate = useNavigate();
-  const now = new Date();
+  const [now, setNow] = useState(() => zagrebWallClock());
+  useEffect(() => {
+    const refresh = () => setNow(zagrebWallClock());
+    const timer = window.setInterval(refresh, 30000);
+    window.addEventListener('focus', refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); };
+  }, []);
   const regime = getCurrentRegime(now);
   const regimeLabel = getRegimeLabel(regime);
   const { data: holidayInfo } = useIsHoliday();
   const isHoliday = holidayInfo?.isHoliday ?? false;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="city-page">
       <PageSEO
         title="Parking u Zadru — zone, cijene, radno vrijeme | ZadarIQ"
         description="Parkirne zone u Zadru, cijene, radno vrijeme i besplatni period. Ljetni i zimski raspored, SMS plaćanje."
         path="/parking"
       />
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-secondary transition-colors">
-              <ArrowLeft className="h-5 w-5 text-foreground" />
-            </button>
-            <div>
-              <h1 className="text-lg font-bold text-foreground">Parking Zadar</h1>
-              <p className="text-[11px] text-muted-foreground">{regimeLabel[language] || regimeLabel.hr}</p>
-            </div>
-          </div>
-          <LanguageSelector />
-        </div>
-      </header>
+      <CityHeading title="Parking Zadar" subtitle={regimeLabel[language] || regimeLabel.hr} actions={<LanguageSelector />} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-parking">
         {/* Legend */}
         <section className="mt-4 mb-4 flex gap-3 text-xs text-muted-foreground">
           <span className="flex items-center gap-1"><span className="w-2 h-2 rounded-full bg-green-500 inline-block"/> {language === 'hr' ? 'Besplatno' : 'Free'}</span>
@@ -124,7 +118,7 @@ const Parking = () => {
           <h2 className="text-sm font-semibold text-foreground mb-3">
             {language === 'hr' ? 'Zone i cijene' : 'Zones & prices'}
           </h2>
-          <div className="flex flex-col gap-2">
+          <div className="city-grid">
             {parkingZones.map(zone => {
               const zoneStatus = getZoneStatus(zone.id, regime, now, zone[regime], isHoliday);
               const colors = statusColors[zoneStatus];
@@ -132,8 +126,8 @@ const Parking = () => {
               const until = getUntilLabel(zone.id, regime, now, language, isHoliday);
 
               return (
-                <div key={zone.id} className={`rounded-xl border p-3 ${colors.bg} ${colors.border}`}>
-                  <div className="flex items-center justify-between mb-1">
+                <div key={zone.id} className={`zone-card bg-card border border-border`}>
+                  <div className="zone-head">
                     <div className="flex items-center gap-2">
                       <span className={`w-2.5 h-2.5 rounded-full shrink-0 ${colors.dot}`} />
                       <span className="text-sm font-bold text-foreground">{zone.name}</span>
@@ -153,7 +147,7 @@ const Parking = () => {
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-center justify-between text-xs text-muted-foreground mt-1">
+                  {(zoneStatus !== 'free' || until.toLocaleLowerCase() !== statusLabel.free[language]?.toLocaleLowerCase()) && <div className="zone-details">
                     <div className="flex gap-3">
                       {zoneStatus !== 'free' && (
                         <>
@@ -163,7 +157,7 @@ const Parking = () => {
                       )}
                     </div>
                     <span className="text-[11px]">{until}</span>
-                  </div>
+                  </div>}
                 </div>
               );
             })}
@@ -178,7 +172,7 @@ const Parking = () => {
           <h2 className="text-sm font-semibold text-foreground mb-3">
             {language === 'hr' ? 'Korisni linkovi' : 'Useful links'}
           </h2>
-          <div className="flex flex-col gap-2">
+          <div className="city-grid">
             <a href="https://oil.hr/parking/" target="_blank" rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-xl bg-card border border-border p-3 text-sm text-foreground hover:bg-secondary/50 transition-colors">
               <ExternalLink className="h-4 w-4 text-primary" />

@@ -1,7 +1,8 @@
+import { CityHeading } from '@/components/CityShell';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { publicServiceOrgs } from '@/data/publicServicesData';
-import { ArrowLeft, Phone, ExternalLink, Building2, ChevronDown, ChevronRight, Mail, User } from 'lucide-react';
+import { Phone, ExternalLink, Building2, ChevronDown, ChevronRight, Mail, User } from 'lucide-react';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Footer } from '@/components/Footer';
@@ -28,21 +29,11 @@ export default function PublicServices() {
   }
 
   return (
-    <div className="min-h-screen gradient-bg">
+    <div className="city-page">
       {/* Header */}
-      <header className="sticky top-0 z-30 glass border-b border-border/50">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-secondary transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div>
-            <h1 className="text-base font-bold text-foreground">{t('publicServices.title')}</h1>
-            <p className="text-xs text-muted-foreground">{t('publicServices.subtitle')}</p>
-          </div>
-        </div>
-      </header>
+      <CityHeading title={org.name} subtitle={t('publicServices.subtitle')} back="/public-services" section={t('publicServices.title')} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-services">
         {/* Org header */}
         <motion.div
           className="mt-4 p-4 rounded-2xl bg-card border border-border"
@@ -57,7 +48,7 @@ export default function PublicServices() {
               <p className="text-xs text-muted-foreground">{org.address}</p>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             {org.centralPhone && (
               <a
                 href={`tel:${org.centralPhone.replace(/\s/g, '')}`}

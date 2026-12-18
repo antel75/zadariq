@@ -68,23 +68,23 @@ export default function OwnerDashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
+    <div className="city-workspace owner-overview">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
           <div>
-            <h1 className="font-bold text-foreground">🏙️ ZadarIQ</h1>
+            <h1 className="font-bold text-foreground">Moji objekti</h1>
             <p className="text-[10px] text-muted-foreground">Upravljanje profilom</p>
           </div>
           <div className="flex items-center gap-2">
             <LanguageSelector />
-            <button onClick={handleLogout} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground">
+            <button aria-label="Odjava" onClick={handleLogout} className="p-1.5 rounded-lg hover:bg-secondary text-muted-foreground">
               <LogOut className="h-4 w-4" />
             </button>
           </div>
         </div>
       </header>
 
-      <main className="max-w-lg mx-auto px-4 py-6 space-y-6">
+      <main className="workspace-body space-y-6">
         {/* Welcome */}
         <div className="p-4 rounded-2xl bg-card border border-border">
           <div className="flex items-center gap-3">

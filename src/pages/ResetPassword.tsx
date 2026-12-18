@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { KeyRound, ArrowLeft, CheckCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 
-const ResetPassword = () => {
+const ResetPassword = ({ loginPath = '/admin/login' }: { loginPath?: '/admin/login' | '/owner/login' }) => {
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [loading, setLoading] = useState(false);
@@ -58,13 +58,13 @@ const ResetPassword = () => {
 
   if (success) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="city-auth">
         <Card className="w-full max-w-sm text-center">
           <CardContent className="pt-8 pb-6 space-y-4">
             <CheckCircle className="h-12 w-12 text-primary mx-auto" />
             <h2 className="text-lg font-semibold">Lozinka promijenjena!</h2>
             <p className="text-sm text-muted-foreground">Možeš se sada prijaviti s novom lozinkom.</p>
-            <Button onClick={() => navigate('/admin/login')} className="w-full">
+            <Button onClick={() => navigate(loginPath)} className="w-full">
               Prijavi se
             </Button>
           </CardContent>
@@ -75,13 +75,13 @@ const ResetPassword = () => {
 
   if (!isRecovery) {
     return (
-      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+      <div className="city-auth">
         <Card className="w-full max-w-sm text-center">
           <CardContent className="pt-8 pb-6 space-y-4">
             <p className="text-sm text-muted-foreground">
               Ova stranica je dostupna samo putem linka za oporavak lozinke iz emaila.
             </p>
-            <Button variant="outline" onClick={() => navigate('/admin/login')}>
+            <Button variant="outline" onClick={() => navigate(loginPath)}>
               <ArrowLeft className="h-4 w-4 mr-2" /> Natrag na prijavu
             </Button>
           </CardContent>
@@ -91,7 +91,7 @@ const ResetPassword = () => {
   }
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="city-auth">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center">
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-2">

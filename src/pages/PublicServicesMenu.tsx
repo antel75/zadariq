@@ -1,6 +1,7 @@
+import { CityHeading } from '@/components/CityShell';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { ArrowLeft, Landmark, Building2, Wrench } from 'lucide-react';
+import { ArrowUpRight, Landmark, Building2, Wrench } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Footer } from '@/components/Footer';
 
@@ -23,35 +24,29 @@ export default function PublicServicesMenu() {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen gradient-bg">
-      <header className="sticky top-0 z-30 glass border-b border-border/50">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-secondary transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <h1 className="text-base font-bold text-foreground">{t('publicServices.title')}</h1>
-        </div>
-      </header>
+    <div className="city-page">
+      <CityHeading title={t('publicServices.title')} />
 
-      <main className="max-w-lg mx-auto px-4 py-6">
-        <div className="flex flex-col gap-3">
+      <main className="city-content">
+        <div className="city-grid">
           {menuItems.map((item, i) => {
             const Icon = item.icon;
             return (
               <motion.button
                 key={item.id}
                 onClick={() => navigate(item.route)}
-                className="flex items-center gap-4 p-4 rounded-2xl bg-card border border-border hover:border-accent/50 hover:bg-accent/5 transition-all text-left active:scale-[0.98]"
+                className="city-directory-item bg-card border border-border text-left"
                 variants={fadeUp}
                 initial="hidden"
                 animate="visible"
                 custom={i}
               >
-                <div className="p-3 rounded-xl bg-primary/10 shrink-0">
-                  <Icon className="h-5 w-5 text-primary" />
+                <div className="city-icon">
+                  <Icon size={23} />
                 </div>
+                <ArrowUpRight size={20} />
                 <div className="min-w-0">
-                  <p className="font-semibold text-foreground">{t(item.labelKey)}</p>
+                  <h2>{t(item.labelKey)}</h2>
                   <p className="text-xs text-muted-foreground mt-0.5">{item.desc}</p>
                 </div>
               </motion.button>

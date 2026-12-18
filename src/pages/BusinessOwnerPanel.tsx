@@ -1,11 +1,11 @@
+import { CityHeading } from '@/components/CityShell';
 import { useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { businesses, getTodayHours } from '@/data/mockData';
 import { OccupancyLevel } from '@/data/types';
-import { TrustBadge } from '@/components/TrustBadge';
 import {
-  ArrowLeft, Save, Eye, Phone, Navigation, Clock, Megaphone,
+  Save, Eye, Phone, Navigation, Clock, Megaphone,
   Users, Tag, Activity, BarChart3, CheckCircle2,
 } from 'lucide-react';
 import { Footer } from '@/components/Footer';
@@ -13,7 +13,6 @@ import { Footer } from '@/components/Footer';
 export default function BusinessOwnerPanel() {
   const { id } = useParams();
   const { t } = useLanguage();
-  const navigate = useNavigate();
 
   const business = businesses.find(b => b.id === id);
 
@@ -50,21 +49,11 @@ export default function BusinessOwnerPanel() {
   ];
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-muted transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div className="flex-1 min-w-0">
-            <h1 className="text-base font-semibold text-foreground truncate">{t('biz.panel')}</h1>
-            <p className="text-xs text-muted-foreground truncate">{business.name}</p>
-          </div>
-          <TrustBadge status={business.verificationStatus} size="md" />
-        </div>
-      </header>
+    <div className="city-page medium">
+      <CityHeading title={t('biz.panel')} subtitle={business.name} back={`/business/${business.id}`} section={business.name} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-form">
+        <p className="mb-5 text-muted-foreground">Ogledni prikaz. Izmjene na ovoj stranici ne spremaju se u profil.</p>
         {/* Analytics */}
         <section className="mt-6 mb-6 p-4 rounded-2xl bg-card border border-border">
           <div className="flex items-center gap-2 mb-4">
@@ -167,7 +156,7 @@ export default function BusinessOwnerPanel() {
                 <span className="text-sm text-muted-foreground font-medium w-10">{d.label}</span>
                 <input
                   type="text"
-                  value={(hours as any)[d.key]}
+                  value={hours[d.key as keyof typeof hours]}
                   onChange={e => setHours({ ...hours, [d.key]: e.target.value })}
                   className="flex-1 h-9 px-3 rounded-lg bg-muted border border-border text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                 />
@@ -206,7 +195,7 @@ export default function BusinessOwnerPanel() {
           }`}
         >
           {saved ? <CheckCircle2 className="h-4 w-4" /> : <Save className="h-4 w-4" />}
-          {saved ? t('biz.saved') : t('biz.saveChanges')}
+          {saved ? 'Ogledni prikaz · bez spremanja' : 'Isprobaj izmjene'}
         </button>
 
         {/* Trust explanation */}

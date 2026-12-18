@@ -7,7 +7,6 @@ import {
   Bookmark,
   Car,
   Check,
-  ChevronDown,
   ChevronLeft,
   ChevronRight,
   Compass,
@@ -15,11 +14,9 @@ import {
   Hammer,
   Info,
   MapPin,
-  Menu,
   Plus,
   Radar,
   Route,
-  Search,
   Send,
   ShoppingBag,
   Shuffle,
@@ -32,68 +29,14 @@ import { SAVE_KEY, savedStories, mapsLink, storyPath } from '@/lib/discover/guid
 import { savedTripQuery, storeTripQuery } from '@/lib/discover/bookmarks';
 import { Panels, type Panel } from '@/components/discover/Panels';
 import { TripPlan } from '@/components/discover/TripPlan';
+import { Masthead } from '@/components/discover/Masthead';
+import { Footer } from '@/components/Footer';
 import '@/components/discover/Discover.css';
 
 const Prices = lazy(() =>
   import('@/components/discover/PriceExplorer').then((m) => ({ default: m.PriceExplorer })),
 );
 const sectionIcons = [null, Utensils, ShoppingBag, Compass, Hammer, Car];
-
-function Wordmark() {
-  return (
-    <Link className="iq-brand" to="/" aria-label="ZadarIQ početna">
-      <svg viewBox="0 0 42 42" width="38" height="38" fill="none" aria-hidden>
-        <circle cx="21" cy="21" r="20" fill="#ffce34" />
-        <path d="M32.1 9.9 24.7 25l-15 7.3 7.5-15.1Z" fill="#172322" />
-        <circle cx="21" cy="21" r="2.85" fill="#ffce34" />
-      </svg>
-      <span>
-        Zadar<span>IQ</span>
-      </span>
-    </Link>
-  );
-}
-
-function Masthead({ open, count }: { open: (panel: Panel) => void; count: number }) {
-  const { pathname } = useLocation();
-  return (
-    <header className="iq-top">
-      <div className="iq-wrap iq-header">
-        <Wordmark />
-        <nav className="iq-nav" aria-label="Glavni izbornik">
-          <Link
-            aria-current={pathname === '/' || pathname.startsWith('/otkrice/') ? 'page' : undefined}
-            to="/"
-          >
-            Otkrića
-          </Link>
-          <Link aria-current={pathname === '/cijene' ? 'page' : undefined} to="/cijene">
-            Usporedi cijene
-          </Link>
-          <button onClick={() => open('city')}>
-            Grad i radar <ChevronDown size={16} />
-          </button>
-        </nav>
-        <div className="iq-quick">
-          <button className="iq-round" aria-label="Pretraži" onClick={() => open('search')}>
-            <Search />
-          </button>
-          <Link className="iq-round" aria-label={'Spremljeno (' + count + ')'} to="/spremljeno">
-            <Bookmark fill={pathname === '/spremljeno' ? 'currentColor' : 'none'} />
-            {count > 0 && <span className="iq-count">{count}</span>}
-          </Link>
-          <button className="iq-btn iq-yellow iq-tip" onClick={() => open('tip')}>
-            <Plus size={19} />
-            Dojavi otkriće
-          </button>
-          <button className="iq-round iq-menu" aria-label="Izbornik" onClick={() => open('menu')}>
-            <Menu />
-          </button>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 type Actions = { saved: string[]; toggle: (item: Story) => void; share: (item: Story) => void };
 
@@ -556,21 +499,7 @@ export default function Discover() {
           </div>
         )}
       </main>
-      <footer className="iq-footer">
-        <div className="iq-wrap">
-          <Wordmark />
-          <div className="iq-footer-links">
-            <Link to="/grad">Gradski vodič</Link>
-            <Link to="/radar">Radar</Link>
-            <Link to="/pravne-informacije">Pravne informacije</Link>
-            <Link to="/privacy">Privatnost</Link>
-          </div>
-          <p>
-            Izvori su uz svako otkriće. Cijene, dostupnost i radno vrijeme mogu se promijeniti. Fotografije su
-            AI ilustracije.
-          </p>
-        </div>
-      </footer>
+      <Footer />
       {panel && <Panels panel={panel} close={() => setPanel(null)} open={setPanel} />}
       {notice && (
         <div className="iq-toast" role="status">

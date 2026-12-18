@@ -1,7 +1,13 @@
 import { useState } from 'react';
+import { LanguageSelector } from '@/components/LanguageSelector';
+import { useTheme } from '@/contexts/ThemeContext';
 import { Link } from 'react-router-dom';
 import {
   Bookmark,
+  Building2,
+  MapPin,
+  Moon,
+  Sun,
   CalendarDays,
   Check,
   ChevronRight,
@@ -30,10 +36,12 @@ type Props = {
 
 const cities = [
   ['/grad', 'Gradski vodič'],
+  ['/danas', 'Zadar danas'],
   ['/events', 'Događanja'],
   ['/transport', 'Prijevoz'],
   ['/parking', 'Parking'],
   ['/ev-chargers', 'Punjači'],
+  ['/public-services', 'Javne službe'],
   ['/emergency', 'Hitne službe'],
 ];
 
@@ -187,6 +195,18 @@ function Tip() {
   );
 }
 
+function GuideSettings() {
+  const { theme, toggleTheme } = useTheme();
+  return (
+    <div className="iq-guide-settings">
+      <LanguageSelector />
+      <button onClick={toggleTheme} title="Tema gradskog vodiča" aria-label="Tamni prikaz gradskog vodiča" aria-pressed={theme === 'dark'}>
+        {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+      </button>
+    </div>
+  );
+}
+
 function StorySearch({ close }: Pick<Props, 'close'>) {
   const [q, setQ] = useState('');
   const results = findStories(stories, 'Sve', q);
@@ -197,11 +217,14 @@ function StorySearch({ close }: Pick<Props, 'close'>) {
         <input
           autoFocus
           aria-label="Traži otkrića"
-          placeholder="Kava, Italija, škampi…"
+          placeholder="Kava, ljekarna, Italija…"
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
       </label>
+      <Link to={'/search' + (q.trim() ? '?q=' + encodeURIComponent(q.trim()) : '')} onClick={close} className="iq-row-link">
+        <MapPin /> {q.trim() ? 'Pronađi u gradskom vodiču' : 'Pretraži mjesta u Zadru'} <ChevronRight />
+      </Link>
       <div aria-live="polite">
         {!results.length && (
           <p className="iq-fine">
@@ -235,7 +258,7 @@ export function Panels({ panel, close, open }: Props) {
   const title =
     typeof panel !== 'string'
       ? 'Pošalji ekipi'
-      : { tip: 'Dojavi otkriće', search: 'Pretraži otkrića', city: 'Zadar na dlanu', menu: 'Izbornik' }[
+      : { tip: 'Dojavi otkriće', search: 'Pretraži ZadarIQ', city: 'Zadar na dlanu', menu: 'Izbornik' }[
           panel
         ];
   return (
@@ -282,6 +305,8 @@ export function Panels({ panel, close, open }: Props) {
               </div>
             )}
             <div>
+              <p className="iq-fine mb-2">Postavke gradskog vodiča</p>
+              <GuideSettings />
               <Link className="iq-row-link" to={radar.path} onClick={close}>
                 <Radar />
                 {radar.label}
@@ -300,6 +325,9 @@ export function Panels({ panel, close, open }: Props) {
                   <ChevronRight />
                 </Link>
               ))}
+              <Link className="iq-row-link" to="/for-business" onClick={close}>
+                <Building2 /> Za tvrtke <ChevronRight />
+              </Link>
             </div>
           </>
         )}

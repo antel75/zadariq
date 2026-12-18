@@ -1,3 +1,4 @@
+import { CityHeading } from '@/components/CityShell';
 import { useState, useMemo, useEffect } from 'react';
 import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -5,7 +6,7 @@ import { businesses, isBusinessOpen, categories } from '@/data/mockData';
 import { BusinessCard } from '@/components/BusinessCard';
 import { ReportModal } from '@/components/ReportModal';
 import { Business, CategoryId } from '@/data/types';
-import { ArrowLeft, Filter, Plus, MapPin, AlertTriangle } from 'lucide-react';
+import { Filter, Plus, MapPin, AlertTriangle } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { useApprovedPlaces } from '@/hooks/useApprovedPlaces';
 import { useHealthPlaces, healthPlaceToBusiness } from '@/hooks/useHealthPlaces';
@@ -131,23 +132,14 @@ export default function CategoryBrowse() {
   }, [categoryId, openOnly, approvedPlaces, healthPlaces, userLocation, useProximity, healthSub]);
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-muted transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <h1 className="text-base font-semibold text-foreground">
-            {category ? t(category.labelKey) : categoryId}
-          </h1>
-        </div>
-      </header>
+    <div className="city-page">
+      <CityHeading title={category ? t(category.labelKey) : categoryId} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-results">
         {isHealth && (
           <>
             {/* Sub-filter chips for Health umbrella */}
-            <div className="flex gap-2 overflow-x-auto no-scrollbar mt-4 -mx-1 px-1">
+            <div className="city-pills">
               {([
                 { key: 'all', label: t('health.subAll') },
                 { key: 'general', label: t('health.subGeneral') },
@@ -158,7 +150,7 @@ export default function CategoryBrowse() {
                 const active = healthSub === tab.key;
                 return (
                   <button
-                    key={tab.key}
+                    key={tab.key} aria-pressed={active}
                     onClick={() => setHealthSub(tab.key)}
                     className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                       active
@@ -188,8 +180,8 @@ export default function CategoryBrowse() {
             <p className="text-xs text-muted-foreground">Uključi lokaciju za sortiranje po udaljenosti</p>
           </div>
         )}
-        <div className="flex items-center justify-between mt-4 mb-4">
-          <span className="text-sm text-muted-foreground">{results.length} results</span>
+        <div className="city-quick">
+          <span className="text-sm text-muted-foreground">{t('search.results')} · {results.length}</span>
           <div className="flex items-center gap-2">
             {categoryId === 'cafes' && (
               <button
@@ -201,7 +193,7 @@ export default function CategoryBrowse() {
               </button>
             )}
             <button
-              onClick={() => setOpenOnly(!openOnly)}
+              aria-pressed={openOnly} onClick={() => setOpenOnly(!openOnly)}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                 openOnly ? 'bg-status-open text-status-open-foreground' : 'bg-secondary text-secondary-foreground'
               }`}
@@ -212,12 +204,12 @@ export default function CategoryBrowse() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="city-grid">
           {results.map((b) => (
             <BusinessCard key={b.id} business={b} onReport={setReportTarget} />
           ))}
           {results.length === 0 && (
-            <p className="text-center text-muted-foreground py-12 text-sm">No businesses found</p>
+            <p className="text-center text-muted-foreground py-12 text-sm">{t('search.noResults')}</p>
           )}
         </div>
       </main>

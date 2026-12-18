@@ -1,7 +1,7 @@
-import { useNavigate } from 'react-router-dom';
+import { CityHeading } from '@/components/CityShell';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { utilityCompanies } from '@/data/utilityCompaniesData';
-import { ArrowLeft, Phone, ExternalLink, Building2, Wrench, AlertTriangle, Mail, Clock, MapPin, MessageSquareWarning, Link } from 'lucide-react';
+import { Phone, ExternalLink, Building2, Wrench, AlertTriangle, Mail, Clock, MapPin, MessageSquareWarning, Link } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { Footer } from '@/components/Footer';
 
@@ -15,31 +15,20 @@ const fadeUp = {
 
 export default function UtilityCompanies() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen gradient-bg">
-      <header className="sticky top-0 z-30 glass border-b border-border/50">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-secondary transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div>
-            <h1 className="text-base font-bold text-foreground">{t('utilities.title')}</h1>
-            <p className="text-xs text-muted-foreground">{t('utilities.subtitle')}</p>
-          </div>
-        </div>
-      </header>
+    <div className="city-page">
+      <CityHeading title={t('utilities.title')} subtitle={t('utilities.subtitle')} back="/public-services" section={t('publicServices.title')} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-grid city-utilities">
         {utilityCompanies.map((company, idx) => (
           <motion.div
             key={company.id}
-            className="mt-4 rounded-2xl bg-card border border-border overflow-hidden"
+            className="rounded-2xl bg-card border border-border overflow-hidden"
             variants={fadeUp} initial="hidden" animate="visible" custom={idx}
           >
             {/* Company header */}
-            <div className="p-4">
+            <div className="p-0">
               <div className="flex items-center gap-3 mb-3">
                 <div className="p-2.5 rounded-xl bg-primary/10">
                   <Building2 className="h-5 w-5 text-primary" />

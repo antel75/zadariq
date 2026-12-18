@@ -1,24 +1,27 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
+import { Wordmark } from '@/components/discover/Masthead';
+import { radarLinks, isDiscovery } from '@/lib/discover/guide';
 
-export const Footer = () => (
-  <footer className="border-t border-border/50 bg-secondary/30 mt-8">
-    <div className="max-w-2xl mx-auto px-4 py-5 flex flex-col gap-1.5 text-xs">
-      <Link
-        to="/pravne-informacije"
-        className="text-accent font-medium underline underline-offset-2 hover:text-accent/80 transition-colors"
-      >
-        Pravne informacije
-      </Link>
-      <Link
-        to="/data-sources"
-        className="text-accent font-medium underline underline-offset-2 hover:text-accent/80 transition-colors"
-      >
-        Izvori podataka
-      </Link>
-      <p className="text-[10px] text-muted-foreground/60 leading-relaxed mt-1">
-        ZadarIQ je nezavisni informativni projekt čiji je cilj objediniti javno dostupne gradske informacije na jednom mjestu radi lakšeg snalaženja građana i posjetitelja.
-      </p>
-      <span className="text-muted-foreground">© {new Date().getFullYear()} ZadarIQ</span>
-    </div>
-  </footer>
-);
+export function Footer() {
+  const { pathname } = useLocation();
+  return (
+    <footer className="iq-footer">
+      <div className="iq-wrap">
+        <Wordmark />
+        <div className="iq-footer-links">
+          <Link to="/grad">Gradski vodič</Link>
+          <Link to={radarLinks().path}>Radar</Link>
+          <Link to="/for-business">Za tvrtke</Link>
+          <Link to="/data-sources">Izvori podataka</Link>
+          <Link to="/pravne-informacije">Pravne informacije</Link>
+          <Link to="/privacy">Privatnost</Link>
+        </div>
+        <p>
+          {isDiscovery(pathname)
+            ? 'Izvori su uz svako otkriće. Cijene, dostupnost i radno vrijeme mogu se promijeniti. Fotografije su AI ilustracije.'
+            : 'ZadarIQ je nezavisni gradski vodič. Podaci iz javnih izvora i zajednice mogu se promijeniti. Provjeri ih prije polaska. Panorama Zadra je AI ilustracija.'}
+        </p>
+      </div>
+    </footer>
+  );
+}

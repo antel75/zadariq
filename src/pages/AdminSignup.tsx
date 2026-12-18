@@ -33,33 +33,33 @@ const AdminSignup = () => {
   };
 
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center p-4">
+    <div className="city-auth">
       <Card className="w-full max-w-sm">
         <CardHeader className="text-center relative">
-          <button onClick={() => navigate('/admin/login')} className="absolute top-4 left-4 p-2 text-muted-foreground hover:text-foreground">
+          <button onClick={() => navigate('/admin/login')} aria-label="Natrag" className="absolute top-4 left-4 p-2 text-muted-foreground hover:text-foreground">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="mx-auto w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mb-2">
             <Shield className="h-6 w-6 text-primary" />
           </div>
-          <CardTitle className="text-lg">Create Admin Account</CardTitle>
+          <CardTitle className="text-lg">Registracija računa</CardTitle>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="email">Email</Label>
+              <Label htmlFor="email">E-pošta</Label>
               <Input id="email" type="email" value={email} onChange={e => setEmail(e.target.value)} required autoComplete="email" />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">Password</Label>
+              <Label htmlFor="password">Lozinka</Label>
               <Input id="password" type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} autoComplete="new-password" />
             </div>
             <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? 'Creating account...' : 'Sign up'}
+              {loading ? 'Otvaranje računa…' : 'Registrirajte se'}
             </Button>
             <p className="text-center text-sm text-muted-foreground">
-              Already have an account?{' '}
-              <button type="button" onClick={() => navigate('/admin/login')} className="text-primary hover:underline">Sign in</button>
+              Već imate račun?{' '}
+              <button type="button" onClick={() => navigate('/admin/login')} className="text-primary hover:underline">Prijavite se</button>
             </p>
           </form>
         </CardContent>

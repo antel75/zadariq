@@ -1,8 +1,8 @@
-import { useNavigate } from 'react-router-dom';
+import { CityHeading } from '@/components/CityShell';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { digitalServiceCategories } from '@/data/digitalServicesData';
 import {
-  ArrowLeft, ExternalLink, Lightbulb,
+  ExternalLink, Lightbulb,
   Recycle, Zap, Receipt, Droplets, Truck,
   Car, Smartphone,
   Landmark, FileText, Map, MapPin, Building2,
@@ -42,29 +42,14 @@ const categoryLabelMap: Record<string, Record<string, string>> = {
 
 export default function DigitalZadar() {
   const { language } = useLanguage();
-  const navigate = useNavigate();
 
   const getCatLabel = (key: string) => categoryLabelMap[key]?.[language] || categoryLabelMap[key]?.hr || key;
 
   return (
-    <div className="min-h-screen gradient-bg">
-      <header className="sticky top-0 z-30 glass border-b border-border/50">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-secondary transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div>
-            <h1 className="text-base font-bold text-foreground">
-              {language === 'en' ? 'My Digital Zadar' : 'Moj digitalni Zadar'}
-            </h1>
-            <p className="text-xs text-muted-foreground">
-              {language === 'en' ? 'All city services in one place' : 'Svi gradski servisi na jednom mjestu'}
-            </p>
-          </div>
-        </div>
-      </header>
+    <div className="city-page">
+      <CityHeading title={language === 'en' ? 'My Digital Zadar' : 'Moj digitalni Zadar'} subtitle={language === 'en' ? 'All city services in one place' : 'Svi gradski servisi na jednom mjestu'} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-digital">
         {/* Intro banner */}
         <motion.div
           className="mt-4 p-4 rounded-2xl bg-primary/5 border border-primary/20"
@@ -98,7 +83,7 @@ export default function DigitalZadar() {
               </span>
             </h2>
 
-            <div className="flex flex-col gap-2">
+            <div className="city-grid">
               {cat.services.map((svc) => {
                 const Icon = iconMap[svc.icon] || ExternalLink;
                 return (

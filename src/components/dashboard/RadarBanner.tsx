@@ -1,5 +1,5 @@
-import { useNavigate } from 'react-router-dom';
-import { MapPin, ChevronRight, CalendarDays } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight, Radar, CalendarDays } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 const COPY: Record<string, { title: string; sub: string }> = {
@@ -17,35 +17,21 @@ const SUNDAY_COPY: Record<string, string> = {
 };
 
 export function RadarBanner({ showSundayLink = false }: { showSundayLink?: boolean }) {
-  const navigate = useNavigate();
   const { language } = useLanguage();
   const copy = COPY[language] || COPY.hr;
 
   return (
-    <div className="overflow-hidden rounded-2xl bg-card border border-border">
-    <button
-      onClick={() => navigate('/radar')}
-      className="w-full flex items-center gap-3 p-4 hover:bg-accent/5 transition-all active:scale-[0.99] text-left"
-    >
-      <span className="shrink-0 p-2.5 rounded-xl bg-primary/15">
-        <MapPin className="h-5 w-5 text-primary" />
-      </span>
-      <span className="flex-1 min-w-0">
-        <span className="block text-sm font-bold text-foreground">{copy.title}</span>
-        <span className="block text-xs text-muted-foreground truncate">{copy.sub}</span>
-      </span>
-      <ChevronRight className="h-4 w-4 text-muted-foreground shrink-0" />
-    </button>
-    {showSundayLink && (
-      <button
-        onClick={() => navigate('/radar?layer=sunday')}
-        className="w-full flex items-center gap-2 border-t border-border px-4 py-3 text-sm font-medium text-primary hover:bg-primary/5 transition-colors text-left"
-      >
-        <CalendarDays className="h-4 w-4 shrink-0" />
-        <span className="flex-1">{SUNDAY_COPY[language] || SUNDAY_COPY.hr}</span>
-        <ChevronRight className="h-4 w-4 shrink-0" />
-      </button>
-    )}
+    <div className="city-radar">
+      <Link to="/radar" className="city-lead">
+        <span className="city-symbol"><Radar /></span>
+        <span><strong>{copy.title}</strong><small>{copy.sub}</small></span>
+        <ArrowUpRight size={22} />
+      </Link>
+      {showSundayLink && (
+        <Link to="/radar?layer=sunday" className="city-sunday">
+          <CalendarDays size={16} />{SUNDAY_COPY[language] || SUNDAY_COPY.hr}
+        </Link>
+      )}
     </div>
   );
 }

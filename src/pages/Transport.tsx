@@ -1,10 +1,10 @@
+import { CityHeading } from '@/components/CityShell';
 import { useState, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { Input } from '@/components/ui/input';
 import {
-  Ship, Anchor, Bus, MapPin, Clock, ArrowLeft, Users,
+  Ship, Anchor, Bus, MapPin, Clock, Users,
   AlertTriangle, CheckCircle2, XCircle, Timer, Navigation, Loader2,
 } from 'lucide-react';
 import { Footer } from '@/components/Footer';
@@ -88,7 +88,6 @@ function LoadingState() {
 
 export default function Transport() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
   const [intercitySearch, setIntercitySearch] = useState('');
   const [selectedBusLine, setSelectedBusLine] = useState<string | null>(null);
 
@@ -155,26 +154,16 @@ export default function Transport() {
   const nextCatIdx = catamarans.findIndex(d => getBoardingStatus(d.departure_time) !== 'closed');
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="city-page medium">
       <PageSEO
         title="Prijevoz u Zadru — autobus, trajekt, taxi | ZadarIQ"
         description="Verificirani raspored autobusa i trajekata u Zadru i okolici. Liburnija, Jadrolinija, G&V Line — sve na jednom mjestu."
         path="/transport"
       />
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate('/')} className="p-2 rounded-xl hover:bg-secondary transition-colors">
-            <ArrowLeft className="h-4 w-4 text-foreground" />
-          </button>
-          <div>
-            <h1 className="text-lg font-bold text-foreground">{t('transport.title')}</h1>
-            <p className="text-[11px] text-muted-foreground">{t('transport.subtitle')}</p>
-          </div>
-        </div>
-      </header>
+      <CityHeading title={t('transport.title')} subtitle={t('transport.subtitle')} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
-        <Tabs defaultValue="ferries" className="mt-4">
+      <main className="city-content city-transport">
+        <Tabs defaultValue="ferries" className="mt-0">
           <TabsList className="w-full grid grid-cols-4">
             <TabsTrigger value="ferries" className="text-xs">{t('transport.ferries')}</TabsTrigger>
             <TabsTrigger value="catamarans" className="text-xs">{t('transport.catamarans')}</TabsTrigger>

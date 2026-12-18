@@ -1,23 +1,13 @@
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { CityHeading } from '@/components/CityShell';
 import { Footer } from '@/components/Footer';
 
 const PravneInformacije = () => {
-  const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen gradient-bg gradient-mesh">
-      <header className="sticky top-0 z-30 glass border-b border-border/50">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 rounded-xl hover:bg-secondary/80 transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <h1 className="text-lg font-bold text-foreground">Pravne informacije</h1>
-        </div>
-      </header>
+    <div className="city-page reading">
+      <CityHeading title="Pravne informacije" back="/" section="ZadarIQ" />
 
-      <main className="max-w-2xl mx-auto px-4 py-8 prose prose-sm dark:prose-invert">
-        <h1 className="text-2xl font-bold text-foreground mb-6">Pravne informacije – ZadarIQ</h1>
+      <main className="city-content reading-copy">
 
         <h2 className="text-lg font-semibold text-foreground mt-8 mb-3">1. Opće informacije</h2>
         <p className="text-muted-foreground leading-relaxed">

@@ -55,3 +55,7 @@ export function createShare(item: Story, current: URL) {
 export function mapsLink(address: string) {
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address);
 }
+
+export function isDiscovery(path: string) {
+  return ['/', '/cijene', '/spremljeno'].includes(path) || path.startsWith('/otkrice/');
+}

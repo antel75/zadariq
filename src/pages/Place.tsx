@@ -1,8 +1,8 @@
+import { CityHeading } from '@/components/CityShell';
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
-import { ArrowLeft, Navigation, Waves, MapPin } from 'lucide-react';
+import { Navigation, Waves, MapPin } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 
 interface Beach {
@@ -54,31 +54,30 @@ const BEACHES: Beach[] = [
 ];
 
 const TAG_LABELS: Record<string, Record<string, string>> = {
-  pijesak: { hr: '🏖️ Pijesak', en: '🏖️ Sandy', de: '🏖️ Sand', it: '🏖️ Sabbia' },
-  mirna: { hr: '🌊 Mirna', en: '🌊 Quiet', de: '🌊 Ruhig', it: '🌊 Tranquilla' },
-  obitelj: { hr: '👨‍👩‍👧 Obitelj', en: '👨‍👩‍👧 Family', de: '👨‍👩‍👧 Familie', it: '👨‍👩‍👧 Famiglia' },
-  sadržaji: { hr: '🏄 Sadržaji', en: '🏄 Facilities', de: '🏄 Einrichtungen', it: '🏄 Servizi' },
-  psi: { hr: '🐕 Psi OK', en: '🐕 Dogs OK', de: '🐕 Hunde OK', it: '🐕 Cani OK' },
-  djeca: { hr: '👶 Za djecu', en: '👶 Kids', de: '👶 Kinder', it: '👶 Bambini' },
-  bar: { hr: '🍹 Bar', en: '🍹 Bar', de: '🍹 Bar', it: '🍹 Bar' },
-  grad: { hr: '🏙️ Gradska', en: '🏙️ City', de: '🏙️ Stadt', it: '🏙️ Città' },
-  popularna: { hr: '⭐ Popularna', en: '⭐ Popular', de: '🌿 Beliebt', it: '⭐ Popolare' },
-  divlja: { hr: '🌿 Divlja', en: '🌿 Wild', de: '🌿 Wild', it: '🌿 Selvaggia' },
-  plitko: { hr: '🏊 Plitko', en: '🏊 Shallow', de: '🏊 Flach', it: '🏊 Poco profondo' },
+  pijesak: { hr: 'Pijesak', en: 'Sandy', de: 'Sand', it: 'Sabbia' },
+  mirna: { hr: 'Mirna', en: 'Quiet', de: 'Ruhig', it: 'Tranquilla' },
+  obitelj: { hr: 'Obitelj', en: 'Family', de: 'Familie', it: 'Famiglia' },
+  sadržaji: { hr: 'Sadržaji', en: 'Facilities', de: 'Einrichtungen', it: 'Servizi' },
+  psi: { hr: 'Psi OK', en: 'Dogs OK', de: 'Hunde OK', it: 'Cani OK' },
+  djeca: { hr: 'Za djecu', en: 'Kids', de: 'Kinder', it: 'Bambini' },
+  bar: { hr: 'Bar', en: 'Bar', de: 'Bar', it: 'Bar' },
+  grad: { hr: 'Gradska', en: 'City', de: 'Stadt', it: 'Città' },
+  popularna: { hr: 'Popularna', en: 'Popular', de: 'Beliebt', it: 'Popolare' },
+  divlja: { hr: 'Divlja', en: 'Wild', de: 'Wild', it: 'Selvaggia' },
+  plitko: { hr: 'Plitko', en: 'Shallow', de: 'Flach', it: 'Poco profondo' },
 };
 
 const FILTERS = [
   { key: 'all', label: { hr: 'Sve', en: 'All', de: 'Alle', it: 'Tutte' } },
-  { key: 'pijesak', label: { hr: '🏖️ Pijesak', en: '🏖️ Sandy', de: '🏖️ Sand', it: '🏖️ Sabbia' } },
-  { key: 'obitelj', label: { hr: '👨‍👩‍👧 Obitelj', en: '👨‍👩‍👧 Family', de: '👨‍👩‍👧 Familie', it: '👨‍👩‍👧 Famiglia' } },
-  { key: 'mirna', label: { hr: '🌊 Mirna', en: '🌊 Quiet', de: '🌊 Ruhig', it: '🌊 Tranquilla' } },
-  { key: 'psi', label: { hr: '🐕 Psi', en: '🐕 Dogs', de: '🐕 Hunde', it: '🐕 Cani' } },
-  { key: 'divlja', label: { hr: '🌿 Divlje', en: '🌿 Wild', de: '🌿 Wild', it: '🌿 Selvagge' } },
+  { key: 'pijesak', label: { hr: 'Pijesak', en: 'Sandy', de: 'Sand', it: 'Sabbia' } },
+  { key: 'obitelj', label: { hr: 'Obitelj', en: 'Family', de: 'Familie', it: 'Famiglia' } },
+  { key: 'mirna', label: { hr: 'Mirna', en: 'Quiet', de: 'Ruhig', it: 'Tranquilla' } },
+  { key: 'psi', label: { hr: 'Psi', en: 'Dogs', de: 'Hunde', it: 'Cani' } },
+  { key: 'divlja', label: { hr: 'Divlje', en: 'Wild', de: 'Wild', it: 'Selvagge' } },
 ];
 
 export default function Place() {
-  const { language } = useLanguage();
-  const navigate = useNavigate();
+  const { language, t } = useLanguage();
   const lang = language as string;
   const [activeFilter, setActiveFilter] = useState('all');
   const [userLocation, setUserLocation] = useState<{lat: number; lng: number} | null>(null);
@@ -109,59 +108,43 @@ export default function Place() {
     ? beachesWithDist
     : beachesWithDist.filter(b => b.tags.includes(activeFilter) || b.type.includes(activeFilter));
 
-  const getTypeLabel = (types: string[]) => {
-    const map: Record<string, string> = { pijesak: '🏖️', šljunak: '🪨', kamen: '🪨', beton: '🏗️' };
-    return types.map(t => map[t] || t).join(' ');
-  };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-secondary transition-colors">
-              <ArrowLeft className="h-5 w-5 text-foreground" />
-            </button>
-            <div>
-              <h1 className="text-lg font-bold text-foreground">🏖️ Plaže Zadra</h1>
-              <p className="text-[11px] text-muted-foreground">{filtered.length} plaža · Petrčane → Sukošan</p>
-            </div>
-          </div>
-          <LanguageSelector />
-        </div>
-        <div className="max-w-lg mx-auto px-4 pb-3 flex gap-2 overflow-x-auto scrollbar-hide">
+    <div className="city-page">
+      <CityHeading title={{hr:'Plaže Zadra',en:'Beaches of Zadar',it:'Spiagge di Zara',de:'Strände von Zadar'}[language]} subtitle={filtered.length + " · Petrčane → Sukošan"} actions={<LanguageSelector />} />
+
+      <main className="city-content city-beaches">
+        <div className="city-pills">
           {FILTERS.map(f => (
-            <button key={f.key} onClick={() => setActiveFilter(f.key)}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${activeFilter === f.key ? 'bg-accent text-white' : 'bg-secondary text-muted-foreground'}`}>
+            <button key={f.key} aria-pressed={activeFilter === f.key} onClick={() => setActiveFilter(f.key)}
+              className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all ${activeFilter === f.key ? 'bg-primary text-primary-foreground' : 'bg-secondary text-muted-foreground'}`}>
               {f.label[lang] || f.label.hr}
             </button>
           ))}
         </div>
-      </header>
-
-      <main className="max-w-lg mx-auto px-4 pb-8 pt-4 space-y-3">
+        <div className="city-grid">
         {filtered.map((beach, idx) => (
           <div key={beach.id} className="rounded-2xl bg-card border border-border overflow-hidden">
-            <div className="p-4">
-              <div className="flex items-start justify-between gap-3">
+            <div className="p-0">
+              <div className="beach-card">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-xs text-muted-foreground font-mono">{idx + 1}.</span>
-                    <h3 className="font-semibold text-foreground text-sm truncate">
+                    <h3 className="font-semibold text-foreground text-sm">
                       {beach.name[lang] || beach.name.hr}
                     </h3>
                   </div>
                   <div className="flex flex-wrap gap-1 mt-2">
-                    <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">
-                      {getTypeLabel(beach.type)} {beach.type.join(' / ')}
+                    <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-primary border border-blue-500/20">
+                      {beach.type.join(' / ')}
                     </span>
-                    {(beach as any).distance !== null && (
+                    {beach.distance !== null && (
                       <span className="text-xs px-2 py-0.5 rounded-full bg-secondary text-muted-foreground">
-                        📍 {(beach as any).distance < 1000 ? `${(beach as any).distance}m` : `${((beach as any).distance / 1000).toFixed(1)}km`}
+                        {beach.distance < 1000 ? `${beach.distance}m` : `${(beach.distance / 1000).toFixed(1)}km`}
                       </span>
                     )}
                     {beach.free && (
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-green-400 border border-green-500/20">
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-green-500/10 text-status-open border border-green-500/20">
                         ✓ {lang === 'hr' ? 'Besplatna' : lang === 'de' ? 'Kostenlos' : lang === 'it' ? 'Gratuita' : 'Free'}
                       </span>
                     )}
@@ -179,12 +162,13 @@ export default function Place() {
                   className="shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl bg-primary/10 text-primary text-xs font-medium hover:bg-primary/20 transition-colors"
                   >
                   <Navigation className="h-3.5 w-3.5" />
-                  Navigate
+                  {t('action.navigate')}
                   </a>
               </div>
             </div>
           </div>
         ))}
+        </div>
       </main>
       <Footer />
     </div>

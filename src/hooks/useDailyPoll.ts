@@ -41,8 +41,10 @@ export function useDailyPoll() {
 
   const fetchPoll = useCallback(async () => {
     try {
-      // First try to generate if needed
-      await supabase.functions.invoke('generate-daily-poll');
+      // Local and preview builds share the live database. Opening them must not generate a poll.
+      if (import.meta.env.PROD && ['www.zadariq.city', 'zadariq.city'].includes(window.location.hostname)) {
+        await supabase.functions.invoke('generate-daily-poll');
+      }
 
       // Then fetch active poll via query param
       const { data } = await supabase.functions.invoke('daily-poll', {

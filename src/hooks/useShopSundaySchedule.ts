@@ -1,3 +1,4 @@
+import { zagrebDate } from '@/lib/radar/calendar';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -14,7 +15,7 @@ export function useShopSundaySchedule() {
   return useQuery({
     queryKey: ['shop-sunday-schedule'],
     queryFn: async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = zagrebDate();
       const { data } = await supabase
         .from('shop_sunday_schedule')
         .select('*')
@@ -28,5 +29,6 @@ export function useShopSundaySchedule() {
 }
 
 export function getNextSunday(entries: SundayEntry[], businessId: string): SundayEntry | null {
-  return entries.find(e => e.business_id === businessId) || null;
+  const today = zagrebDate();
+  return entries.find(e => e.business_id === businessId && e.sunday_date >= today) || null;
 }

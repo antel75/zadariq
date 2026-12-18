@@ -1,6 +1,7 @@
+import { CityHeading } from '@/components/CityShell';
+import { Footer } from '@/components/Footer';
 import { useState, useMemo, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Zap, MapPin } from 'lucide-react';
+import { Zap, MapPin } from 'lucide-react';
 import { useEvChargers, distanceKm } from '@/hooks/useEvChargers';
 import { EvChargerCard } from '@/components/ev/EvChargerCard';
 import { EvChargersMap } from '@/components/ev/EvChargersMap';
@@ -8,7 +9,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { PageSEO } from '@/components/PageSEO';
 
 export default function EvChargers() {
-  const navigate = useNavigate();
   const { data: chargers, isLoading } = useEvChargers();
   const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
   const [reportCounts, setReportCounts] = useState<Record<string, number>>({});
@@ -62,25 +62,15 @@ export default function EvChargers() {
   }, [chargers, userLocation]);
 
   return (
-    <div className="min-h-screen gradient-bg">
+    <div className="city-page">
       <PageSEO
-        title="EV punionice u Zadru — stanje uživo | ZadarIQ"
+        title="EV punionice u Zadru | ZadarIQ"
         description="Pregled javnih punionica za električne automobile u Zadru i okolici. Status, lokacija, snaga i operator."
         path="/ev-chargers"
       />
-      <header className="sticky top-0 z-30 glass border-b border-border/50">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-1">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div className="flex items-center gap-2">
-            <Zap className="h-5 w-5 text-primary" />
-            <h1 className="text-base font-bold text-foreground">Punjenje auta</h1>
-          </div>
-        </div>
-      </header>
+      <CityHeading title="Punjenje auta" />
 
-      <main className="max-w-lg mx-auto px-4 py-4">
+      <main className="city-content city-ev">
         {!userLocation && (
           <div className="flex items-center gap-2 p-3 rounded-xl bg-primary/5 border border-primary/10 mb-4">
             <MapPin className="h-4 w-4 text-primary flex-shrink-0" />
@@ -100,12 +90,12 @@ export default function EvChargers() {
           <div className="text-center py-12">
             <Zap className="h-10 w-10 text-muted-foreground mx-auto mb-3" />
             <p className="text-sm text-muted-foreground">
-              Nema punjača u bazi. Pokreni import iz OSM-a u admin panelu.
+              Trenutačno nema podataka o punionicama.
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
-            <p className="text-xs text-muted-foreground">{sorted.length} punjača</p>
+          <div className="city-grid">
+            <p className="city-full text-sm text-muted-foreground">{sorted.length} punjača</p>
             {sorted.map((charger) => (
               <EvChargerCard
                 key={charger.id}
@@ -118,6 +108,7 @@ export default function EvChargers() {
           </div>
         )}
       </main>
+      <Footer />
     </div>
   );
 }

@@ -1,6 +1,7 @@
+import { zagrebDate } from '@/lib/radar/calendar';
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { AlertTriangle, Pill, Construction, PartyPopper, Wind, Zap, Droplets, Car, Trophy, Megaphone, ExternalLink, Activity } from 'lucide-react';
+import { AlertTriangle, Construction, PartyPopper, Wind, Zap, Droplets, Car, Trophy, Megaphone, ExternalLink, Activity } from 'lucide-react';
 import { LucideIcon } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -54,7 +55,7 @@ function useTodayOutages() {
   return useQuery({
     queryKey: ['power-outages-today'],
     queryFn: async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = zagrebDate();
       const { data, error } = await supabase
         .from('power_outages')
         .select('*')
@@ -70,7 +71,7 @@ function useTodayWaterOutages() {
   return useQuery({
     queryKey: ['water-outages-today'],
     queryFn: async () => {
-      const today = new Date().toISOString().split('T')[0];
+      const today = zagrebDate();
       const { data, error } = await supabase
         .from('water_outages')
         .select('*')
@@ -141,17 +142,6 @@ export function TodayAlerts() {
       });
     }
   }
-
-  // Duty pharmacy - always
-  alerts.push({
-    id: 'duty-pharmacy',
-    icon: Pill,
-    iconColor: 'text-[hsl(var(--status-open))]',
-    title: t('alert.dutyPharmacy'),
-    desc: t('alert.dutyPharmacyDesc'),
-    link: 'https://maps.app.goo.gl/MzSeHLC1RCqsJ45b6?g_st=ic',
-    priority: 50,
-  });
 
   // Power outages
   if (outages && outages.length > 0) {

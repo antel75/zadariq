@@ -1,31 +1,29 @@
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useQuery } from '@tanstack/react-query';
+import { ArrowRight, Drama, MoonStar, Tent, PartyPopper, Bike, Mic2, Utensils, Palette } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
+import { zagrebDate } from '@/lib/radar/calendar';
 
-const CATEGORIES = [
-  { key: 'kultura',      emoji: '🎭', label: { hr: 'Kultura',      en: 'Culture',     de: 'Kultur',      it: 'Cultura'   }, bg: 'bg-purple-500/15', border: 'border-purple-500/30', text: 'text-purple-400' },
-  { key: 'nocni-zivot', emoji: '🎉', label: { hr: 'Noćni život',  en: 'Nightlife',   de: 'Nachtleben',  it: 'Vita nott.'}, bg: 'bg-pink-500/15',   border: 'border-pink-500/30',   text: 'text-pink-400'   },
-  { key: 'festival',    emoji: '🎪', label: { hr: 'Festivali',    en: 'Festivals',   de: 'Festivals',   it: 'Festival'  }, bg: 'bg-orange-500/15', border: 'border-orange-500/30', text: 'text-orange-400' },
-  { key: 'festa',       emoji: '🎊', label: { hr: 'Fešte',        en: 'Feasts',      de: 'Feste',       it: 'Feste'     }, bg: 'bg-yellow-500/15', border: 'border-yellow-500/30', text: 'text-yellow-400' },
-  { key: 'sport',       emoji: '🏃', label: { hr: 'Sport',        en: 'Sport',       de: 'Sport',       it: 'Sport'     }, bg: 'bg-green-500/15',  border: 'border-green-500/30',  text: 'text-green-400'  },
-  { key: 'koncerti',    emoji: '🎵', label: { hr: 'Koncerti',     en: 'Concerts',    de: 'Konzerte',    it: 'Concerti'  }, bg: 'bg-blue-500/15',   border: 'border-blue-500/30',   text: 'text-blue-400'   },
-  { key: 'gastro',      emoji: '🍷', label: { hr: 'Gastro',       en: 'Gastro',      de: 'Gastro',      it: 'Gastro'    }, bg: 'bg-red-500/15',    border: 'border-red-500/30',    text: 'text-red-400'    },
-  { key: 'izlozbe',     emoji: '🎨', label: { hr: 'Izložbe',      en: 'Exhibitions', de: 'Ausstellungen',it: 'Mostre'   }, bg: 'bg-teal-500/15',   border: 'border-teal-500/30',   text: 'text-teal-400'   },
+const categories = [
+  { key: 'kultura', Icon: Drama, hr: 'Kultura', en: 'Culture', de: 'Kultur', it: 'Cultura' },
+  { key: 'nocni-zivot', Icon: MoonStar, hr: 'Noćni život', en: 'Nightlife', de: 'Nachtleben', it: 'Vita notturna' },
+  { key: 'festival', Icon: Tent, hr: 'Festivali', en: 'Festivals', de: 'Festivals', it: 'Festival' },
+  { key: 'festa', Icon: PartyPopper, hr: 'Fešte', en: 'Feasts', de: 'Feste', it: 'Feste' },
+  { key: 'sport', Icon: Bike, hr: 'Sport', en: 'Sport', de: 'Sport', it: 'Sport' },
+  { key: 'koncerti', Icon: Mic2, hr: 'Koncerti', en: 'Concerts', de: 'Konzerte', it: 'Concerti' },
+  { key: 'gastro', Icon: Utensils, hr: 'Gastro', en: 'Food', de: 'Gastronomie', it: 'Cucina' },
+  { key: 'izlozbe', Icon: Palette, hr: 'Izložbe', en: 'Exhibitions', de: 'Ausstellungen', it: 'Mostre' },
 ];
 
 export function EventsWidget() {
-  const navigate = useNavigate();
-  const { language } = useLanguage();
-
+  const { language, t } = useLanguage();
+  const today = zagrebDate();
   const { data: counts } = useQuery({
-    queryKey: ['events-category-counts'],
+    queryKey: ['events-category-counts', today],
     queryFn: async () => {
-      const today = new Date().toISOString().split('T')[0];
-      const { data } = await supabase
-        .from('city_events')
-        .select('category')
-        .gte('event_date_to', today);
+      const { data, error } = await supabase.from('city_events').select('category').gte('event_date_to', today);
+      if (error) throw error;
       const map: Record<string, number> = {};
       for (const row of data || []) {
         if (row.category) map[row.category] = (map[row.category] || 0) + 1;
@@ -36,37 +34,19 @@ export function EventsWidget() {
   });
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-3">
-        <h2 className="text-sm font-semibold text-foreground">📅 Događanja</h2>
-        <button
-          onClick={() => navigate('/events')}
-          className="text-xs text-accent font-medium hover:underline"
-        >
-          Svi eventi →
-        </button>
+    <div className="city-events">
+      <div className="city-row">
+        <h2>{t('category.events')}</h2>
+        <Link to="/events">{{ hr: 'Pogledaj sve', en: 'See all', de: 'Alle anzeigen', it: 'Vedi tutti' }[language]} <ArrowRight size={16} /></Link>
       </div>
-      <div className="grid grid-cols-4 gap-2">
-        {CATEGORIES.map(cat => {
-          const count = counts?.[cat.key] || 0;
-          return (
-            <button
-              key={cat.key}
-              onClick={() => navigate(`/events?category=${cat.key}`)}
-              className={`flex flex-col items-center gap-1.5 p-3 rounded-2xl border ${cat.bg} ${cat.border} hover:scale-105 active:scale-95 transition-all duration-150`}
-            >
-              <span className="text-2xl">{cat.emoji}</span>
-              <span className={`text-[10px] font-semibold text-center leading-tight ${cat.text}`}>
-                {cat.label[language as keyof typeof cat.label] || cat.label.hr}
-              </span>
-              {count > 0 && (
-                <span className={`text-[9px] font-bold ${cat.text} opacity-70`}>
-                  {count}
-                </span>
-              )}
-            </button>
-          );
-        })}
+      <div>
+        {categories.map(({ key, Icon, ...label }) => (
+          <Link key={key} to={'/events?category=' + key}>
+            <Icon size={19} aria-hidden="true" />
+            <span>{label[language]}</span>
+            {counts?.[key] && <small>{counts[key]}</small>}
+          </Link>
+        ))}
       </div>
     </div>
   );

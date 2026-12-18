@@ -160,10 +160,10 @@ export default function OwnerCreate() {
 
   // STEP 1: INFO
   if (step === 'info') return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => navigate('/owner/dashboard')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => navigate('/owner/dashboard')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -173,7 +173,7 @@ export default function OwnerCreate() {
           <LanguageSelector />
         </div>
       </header>
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
+      <div className="workspace-body space-y-4">
         {[
           { key: 'name', label: 'Naziv objekta *', placeholder: 'npr. Frizerski salon Ana', icon: Building2 },
           { key: 'address', label: 'Adresa *', placeholder: 'Ulica i broj, Zadar', icon: MapPin },
@@ -216,10 +216,10 @@ export default function OwnerCreate() {
 
   // STEP 2: CATEGORY
   if (step === 'category') return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => setStep('info')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => setStep('info')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -229,7 +229,7 @@ export default function OwnerCreate() {
           <LanguageSelector />
         </div>
       </header>
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-2">
+      <div className="workspace-body space-y-2">
         {CATEGORIES.map(cat => (
           <div key={cat.key}>
             <button onClick={() => { setSelectedCategory(cat.key); setSelectedSub(''); }}
@@ -260,10 +260,10 @@ export default function OwnerCreate() {
 
   // STEP 3: HOURS
   if (step === 'hours') return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => setStep('category')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => setStep('category')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -273,7 +273,7 @@ export default function OwnerCreate() {
           <LanguageSelector />
         </div>
       </header>
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
+      <div className="workspace-body space-y-4">
 
         {/* Bulk unos */}
         <div className="p-4 rounded-2xl bg-secondary border border-border">
@@ -335,10 +335,10 @@ export default function OwnerCreate() {
 
   // STEP 4: LOCATION
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => setStep('hours')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => setStep('hours')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -348,7 +348,7 @@ export default function OwnerCreate() {
           <LanguageSelector />
         </div>
       </header>
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
+      <div className="workspace-body space-y-4">
         <div className="p-4 rounded-2xl bg-primary/5 border border-primary/20">
           <p className="text-xs text-muted-foreground leading-relaxed">
             📍 Lokacija je opcionalna ali preporučena — omogućuje pojavu vašeg objekta na Radar karti gdje vas korisnici mogu pronaći i navigirati do vas.

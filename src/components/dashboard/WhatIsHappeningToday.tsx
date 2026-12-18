@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { getZadarHour } from '@/hooks/useSituationalMode';
+import { addDays, zagrebDate } from '@/lib/radar/calendar';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Trophy, AlertTriangle, Car, Construction, Ship, Megaphone,
-  Coffee, ExternalLink, Zap, Droplets, Wind, Flag
+  ExternalLink, Zap, Droplets, Wind, Flag
 } from 'lucide-react';
 import { LucideIcon } from 'lucide-react';
 
@@ -107,11 +107,11 @@ function useCityAlertsForFeed() {
 
 
 function useCityEventsForFeed() {
+  const today = zagrebDate();
   return useQuery({
-    queryKey: ['city-events-feed'],
+    queryKey: ['city-events-feed', today],
     queryFn: async () => {
-      const today = new Date().toISOString().split('T')[0];
-      const next7days = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+      const next7days = addDays(today, 7);
       const { data, error } = await supabase
         .from('city_events')
         .select('id, title, venue, location, event_date_from, event_date_to, category, region, website_url')
@@ -126,10 +126,10 @@ function useCityEventsForFeed() {
   });
 }
 function useTodayOutagesForFeed() {
+  const today = zagrebDate();
   return useQuery({
-    queryKey: ['outages-feed'],
+    queryKey: ['outages-feed', today],
     queryFn: async () => {
-      const today = new Date().toISOString().split('T')[0];
       const [power, water] = await Promise.all([
         supabase.from('power_outages').select('*').eq('outage_date', today),
         supabase.from('water_outages').select('*').eq('outage_date', today),
@@ -183,13 +183,13 @@ function sportEmoji(tag?: string | null): string {
 
 // ─── Component ───────────────────────────────────────────
 export function WhatIsHappeningToday() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { data: sportsData } = useSportsEvents();
   const { data: cityAlerts } = useCityAlertsForFeed();
   const { data: outages } = useTodayOutagesForFeed();
   const { data: cityEventsData } = useCityEventsForFeed();
   const { data: sourcesHealth } = useSportsSourcesHealth();
-  const hour = getZadarHour();
+  const localDay = zagrebDate();
   const isDebug = typeof window !== 'undefined' && new URLSearchParams(window.location.search).has('debug');
 
   const cards: FeedCard[] = useMemo(() => {
@@ -204,7 +204,7 @@ export function WhatIsHappeningToday() {
       // LIVE
       for (const ev of live) {
         const emoji = sportEmoji(ev.team_tag);
-        const fetchedTime = ev.fetched_at ? new Date(ev.fetched_at).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' }) : '';
+        const fetchedTime = ev.fetched_at ? new Date(ev.fetched_at).toLocaleTimeString(language, { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' }) : '';
         feed.push({
           id: ev.id,
           priority: 120,
@@ -225,12 +225,11 @@ export function WhatIsHappeningToday() {
 
       // TODAY (within 24h)
       for (const ev of today) {
-        if (live.some((l: any) => l.id === ev.id)) continue;
+        if (live.some(l => l.id === ev.id)) continue;
         const emoji = sportEmoji(ev.team_tag);
         const isF1 = ev.team_tag === 'f1';
         const eventDate = new Date(ev.start_time);
-        const todayDate = new Date();
-        const isTomorrow = eventDate.toDateString() !== todayDate.toDateString();
+        const isTomorrow = zagrebDate(eventDate) !== localDay;
         const teamLabel = ev.is_local_team
           ? t(isTomorrow ? 'happening.tomorrowPlays' : 'happening.todayPlays')
           : ev.team_tag === 'hajduk'
@@ -241,7 +240,7 @@ export function WhatIsHappeningToday() {
         const label = isF1 ? t('happening.nextRace') : teamLabel;
         const hoursUntil = (new Date(ev.start_time).getTime() - now) / 3600000;
         const priority = hoursUntil < 3 ? 100 : 90;
-        const fetchedTime = ev.fetched_at ? new Date(ev.fetched_at).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' }) : '';
+        const fetchedTime = ev.fetched_at ? new Date(ev.fetched_at).toLocaleTimeString(language, { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' }) : '';
         
         feed.push({
           id: ev.id,
@@ -251,7 +250,7 @@ export function WhatIsHappeningToday() {
           iconColor: 'text-[hsl(var(--status-warning))]',
           accentClass: 'border-[hsl(var(--status-warning))]/30 bg-[hsl(var(--status-warning))]/5',
           title: `${emoji} ${label}: ${isF1 ? ev.away_team : `${ev.home_team} – ${ev.away_team}`}`,
-          subtitle: `${new Date(ev.start_time).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' })} · ${ev.league || ''}${ev.venue ? ` · ${ev.venue}` : ''}`,
+          subtitle: `${new Date(ev.start_time).toLocaleTimeString(language, { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' })} · ${ev.league || ''}${ev.venue ? ` · ${ev.venue}` : ''}`,
           badge: t('happening.soonBadge'),
           badgeClass: 'bg-[hsl(var(--status-warning))] text-white',
           link: ev.link_url || ev.source_url || undefined,
@@ -262,13 +261,13 @@ export function WhatIsHappeningToday() {
 
       // UPCOMING (not today but next ones)
       for (const ev of upcoming) {
-        if (today.some((td: any) => td.id === ev.id)) continue;
+        if (today.some(td => td.id === ev.id)) continue;
         if (feed.some(f => f.id === ev.id)) continue;
         const emoji = sportEmoji(ev.team_tag);
         const isF1 = ev.team_tag === 'f1';
         const date = new Date(ev.start_time);
-        const dayStr = date.toLocaleDateString('hr-HR', { weekday: 'short', day: 'numeric', month: 'short' });
-        const timeStr = date.toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' });
+        const dayStr = date.toLocaleDateString(language, { timeZone: 'Europe/Zagreb', weekday: 'short', day: 'numeric', month: 'short' });
+        const timeStr = date.toLocaleTimeString(language, { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
         const label = isF1 ? t('happening.nextRace') : t('happening.nextMatch');
         const hoursUntil = (date.getTime() - now) / 3600000;
         const priority = isF1 && hoursUntil < 72 ? 85 : 40;
@@ -294,7 +293,7 @@ export function WhatIsHappeningToday() {
         const emoji = sportEmoji(ev.team_tag);
         const isF1 = ev.team_tag === 'f1';
         const label = isF1 ? t('happening.lastRace') : t('happening.lastResult');
-        const fetchedTime = ev.fetched_at ? new Date(ev.fetched_at).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' }) : '';
+        const fetchedTime = ev.fetched_at ? new Date(ev.fetched_at).toLocaleTimeString(language, { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' }) : '';
 
         feed.push({
           id: ev.id,
@@ -306,7 +305,7 @@ export function WhatIsHappeningToday() {
           title: `${emoji} ${label}: ${isF1 ? ev.away_team : `${ev.home_team} ${ev.home_score ?? 0}:${ev.away_score ?? 0} ${ev.away_team}`}`,
           subtitle: isF1 && ev.match_minute
             ? ev.match_minute
-            : new Date(ev.start_time).toLocaleDateString('hr-HR', { weekday: 'short', day: 'numeric', month: 'short' }),
+            : new Date(ev.start_time).toLocaleDateString(language, { timeZone: 'Europe/Zagreb', weekday: 'short', day: 'numeric', month: 'short' }),
           badge: t('happening.finishedBadge'),
           badgeClass: 'bg-[hsl(var(--status-open))] text-white',
           link: ev.link_url || ev.source_url || undefined,
@@ -403,12 +402,13 @@ export function WhatIsHappeningToday() {
       };
       for (const ev of cityEventsData) {
         const emoji = categoryEmoji[ev.category] || '📅';
-        const dateFrom = ev.event_date_from ? new Date(ev.event_date_from) : null;
-        const today = new Date();
-        today.setHours(0,0,0,0);
-        const isToday = dateFrom && dateFrom.toDateString() === new Date().toDateString();
-        const isTomorrow = dateFrom && dateFrom.getTime() - today.getTime() === 86400000;
-        const dateLabel = isToday ? 'Danas' : isTomorrow ? 'Sutra' : dateFrom ? dateFrom.toLocaleDateString('hr-HR', { day: 'numeric', month: 'short' }) : '';
+        const isToday = ev.event_date_from === localDay;
+        const isTomorrow = ev.event_date_from === addDays(localDay, 1);
+        const dateLabel = ev.event_date_from
+          ? new Date(ev.event_date_from + 'T12:00Z').toLocaleDateString(language, {
+              timeZone: 'Europe/Zagreb', day: 'numeric', month: 'short',
+            })
+          : '';
         const venue = ev.venue || ev.location || '';
         feed.push({
           id: `city-event-${ev.id}`,
@@ -420,52 +420,31 @@ export function WhatIsHappeningToday() {
           title: `${emoji} ${ev.title}`,
           subtitle: [dateLabel, venue].filter(Boolean).join(' · '),
           link: ev.website_url || '/events',
-          badge: isToday ? 'Danas' : undefined,
+          badge: isToday ? { hr: 'Danas', en: 'Today', it: 'Oggi', de: 'Heute' }[language] : undefined,
           badgeClass: 'bg-accent text-white',
         });
       }
     }
 
-    // ── Fallback ─────────────────────
-    if (feed.length === 0) {
-      const isAfternoon = hour >= 14 && hour < 18;
-      const isEvening = hour >= 18;
-      const isWeekend = [0, 6].includes(new Date().getDay());
-
-      let fallbackTitle = t('happening.calmDay');
-      if (isAfternoon) fallbackTitle = t('happening.calmAfternoon');
-      else if (isEvening) fallbackTitle = t('happening.calmEvening');
-      if (isWeekend && !isEvening) fallbackTitle = t('happening.livelyWeekend');
-
-      feed.push({
-        id: 'fallback-calm',
-        priority: 0,
-        type: 'fallback',
-        icon: Coffee,
-        iconColor: 'text-muted-foreground',
-        accentClass: 'border-border',
-        title: fallbackTitle,
-        subtitle: t('happening.nothingMajor'),
-      });
-    }
-
     feed.sort((a, b) => b.priority - a.priority);
     return feed;
-  }, [sportsData, cityAlerts, outages, hour, t]);
+  }, [sportsData, cityAlerts, outages, cityEventsData, language, localDay, t]);
 
   // Get last update time from sources health
   const lastUpdate = useMemo(() => {
     if (!sourcesHealth || sourcesHealth.length === 0) return null;
     const latest = sourcesHealth
-      .filter((s: any) => s.last_success_at)
-      .sort((a: any, b: any) => new Date(b.last_success_at).getTime() - new Date(a.last_success_at).getTime());
+      .filter(s => s.last_success_at)
+      .sort((a, b) => new Date(b.last_success_at).getTime() - new Date(a.last_success_at).getTime());
     if (latest.length === 0) return null;
-    return new Date(latest[0].last_success_at).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' });
-  }, [sourcesHealth]);
+    return new Date(latest[0].last_success_at).toLocaleTimeString(language, { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
+  }, [sourcesHealth, language]);
+
+  if (!cards.length) return null;
 
   return (
     <section>
-      <div className="flex items-center gap-2 mb-3">
+      <div className="flex flex-wrap items-center gap-2 mb-3">
         <AlertTriangle className="h-4 w-4 text-accent" />
         <h2 className="text-sm font-semibold text-foreground">{t('happening.sectionTitle')}</h2>
         {lastUpdate && (

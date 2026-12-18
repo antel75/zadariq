@@ -1,3 +1,4 @@
+import { zagrebDate } from '@/lib/radar/calendar';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 
@@ -6,11 +7,10 @@ import { supabase } from '@/integrations/supabase/client';
  * Used to mark parking as free, treat transport as Sunday, etc.
  */
 export function useIsHoliday() {
+  const todayStr = zagrebDate();
   return useQuery({
-    queryKey: ['is-holiday-today'],
+    queryKey: ['is-holiday-today', todayStr],
     queryFn: async () => {
-      const now = new Date();
-      const todayStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
       const { data } = await supabase
         .from('public_holidays')
         .select('holiday_date, name')

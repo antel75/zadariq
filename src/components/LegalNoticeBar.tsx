@@ -30,14 +30,14 @@ export function LegalNoticeBar() {
   };
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-card/95 backdrop-blur border-t border-border px-4 py-3">
-      <div className="max-w-lg mx-auto flex items-start gap-3">
-        <p className="text-[11px] text-muted-foreground leading-relaxed flex-1">
+    <div className="bg-muted text-foreground py-4">
+      <div className="iq-wrap flex items-center gap-4">
+        <p className="text-xs text-muted-foreground leading-relaxed flex-1">
           {texts[language]}
         </p>
         <button
           onClick={handleDismiss}
-          className="p-1 rounded-full hover:bg-muted transition-colors flex-shrink-0 mt-0.5"
+          className="p-2 rounded-full hover:bg-muted transition-colors flex-shrink-0 mt-0.5"
           aria-label="Close"
         >
           <X className="h-3.5 w-3.5 text-muted-foreground" />

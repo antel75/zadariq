@@ -5,11 +5,11 @@ import { Thermometer, Cloud, Shirt, Users, Car, Waves, Loader2 } from 'lucide-re
 import { useWeather, getWindName } from '@/hooks/useWeather';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { Badge } from '@/components/ui/badge';
+import { zagrebDate } from '@/lib/radar/calendar';
+import { getZadarHour } from '@/hooks/useSituationalMode';
 import {
   WeatherDetailModal,
   CrowdDetailModal,
-  SeaDetailModal,
   MeteoAlertModal,
   WindDetailModal,
 } from './TodayDetailModals';
@@ -46,8 +46,9 @@ function getClothingKey(tempC: number): string {
 }
 
 function getCrowdKey(hour: number): string {
-  const month = new Date().getMonth();
-  const day = new Date().getDay();
+  const date = new Date(zagrebDate() + 'T12:00Z');
+  const month = date.getUTCMonth();
+  const day = date.getUTCDay();
   const isSummer = month >= 5 && month <= 8;
   const isWeekend = day === 0 || day === 6;
 
@@ -66,20 +67,6 @@ function getCrowdKey(hour: number): string {
   if (level <= 2) return 'moderate';
   if (level <= 3) return 'crowded';
   return 'packed';
-}
-
-function getParkingSemanticKey(hour: number): string {
-  if (hour >= 20 || hour < 7) return 'free';
-  if (hour < 11) return 'available';
-  if (hour < 17) return 'hardToFind';
-  return 'almostImpossible';
-}
-
-function getSeaKey(seaTempC: number): string {
-  if (seaTempC < 18) return 'cold';
-  if (seaTempC < 23) return 'fresh';
-  if (seaTempC < 26) return 'pleasant';
-  return 'warm';
 }
 
 // ── Color helpers ──
@@ -104,18 +91,6 @@ function getCrowdColor(key: string): string {
   return 'text-[hsl(var(--status-closed))]';
 }
 
-function getParkingColor(key: string): string {
-  if (key === 'free' || key === 'available') return 'text-[hsl(var(--status-open))]';
-  if (key === 'hardToFind') return 'text-[hsl(var(--status-warning))]';
-  return 'text-[hsl(var(--status-closed))]';
-}
-
-function getSeaColor(key: string): string {
-  if (key === 'cold') return 'text-blue-400';
-  if (key === 'fresh') return 'text-cyan-400';
-  return 'text-[hsl(var(--status-open))]';
-}
-
 // ── Meteo hook (reused from NowInZadar) ──
 
 function useMeteoAlerts() {
@@ -133,16 +108,15 @@ function useMeteoAlerts() {
 
 // ── Component ──
 
-type ModalType = 'weather' | 'crowd' | 'sea' | 'meteo' | 'wind' | null;
+type ModalType = 'weather' | 'crowd' | 'meteo' | 'wind' | null;
 
 export function TodayCard() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
   const { data: weather, loading } = useWeather();
   const { data: meteoAlerts } = useMeteoAlerts();
   const [activeModal, setActiveModal] = useState<ModalType>(null);
-  const hour = new Date().getHours();
-  const seaTempC = 15; // mock
+  const hour = getZadarHour();
 
   if (loading) {
     return (
@@ -155,22 +129,27 @@ export function TodayCard() {
     );
   }
 
-  const tempC = weather?.tempC ?? 15;
-  const windKmh = weather?.windKmh ?? 0;
-  const windGustKmh = weather?.windGustKmh ?? 0;
-  const windDirection = weather?.windDirection ?? 0;
-  const humidity = weather?.humidity ?? 50;
-  const isDay = weather?.isDay ?? true;
-  const weatherCode = weather?.weatherCode ?? 0;
-  const sunrise = weather?.sunrise ?? '--:--';
-  const sunset = weather?.sunset ?? '--:--';
+  if (!weather || !Number.isFinite(weather.tempC) || !Number.isFinite(weather.windKmh)) {
+    return (
+      <div>
+        <h2 className="mb-2">{t('today.weatherLabel')}</h2>
+        <p className="text-sm text-muted-foreground">
+          {{ hr: 'Vremenski podaci nisu dostupni.', en: 'Weather data unavailable.',
+             it: 'Dati meteo non disponibili.', de: 'Keine Wetterdaten verfügbar.' }[language]}
+        </p>
+        <a className="mt-2 inline-flex text-sm text-accent underline" target="_blank" rel="noopener noreferrer"
+           href="https://meteo.hr/prognoze.php?Code=Zadar&id=prognoza&section=prognoze_model&param=3d">
+          {t('detail.openForecast')}
+        </a>
+      </div>
+    );
+  }
+  const { tempC, windKmh, windGustKmh, windDirection, humidity, isDay, weatherCode, sunrise, sunset } = weather;
 
   const feelKey = getFeelKey(tempC, windKmh, humidity, isDay);
   const weatherAdviceKey = getWeatherAdviceKey(weatherCode);
   const clothingKey = getClothingKey(tempC);
   const crowdKey = getCrowdKey(hour);
-  const parkingKey = getParkingSemanticKey(hour);
-  const seaKey = getSeaKey(seaTempC);
   const windName = getWindName(windDirection);
 
   // Smart badges
@@ -194,7 +173,7 @@ export function TodayCard() {
     } else if (type === 'parking') {
       navigate('/parking');
     } else if (type === 'sea') {
-      setActiveModal('sea');
+      window.open('https://www.meteo.hr/podaci.php?param=more_n&section=podaci_vrijeme', '_blank', 'noopener,noreferrer');
     }
   };
 
@@ -231,7 +210,7 @@ export function TodayCard() {
       icon: Users,
       label: t('today.crowdLabel'),
       value: t(`today.crowd.${crowdKey}`),
-      sub: t('dashboard.crowd'),
+      sub: { hr: 'Stari grad · procjena', en: 'Old town · estimate', it: 'Centro · stima', de: 'Altstadt · Schätzung' }[language],
       color: getCrowdColor(crowdKey),
       iconColor: 'text-muted-foreground',
     },
@@ -239,18 +218,18 @@ export function TodayCard() {
       type: 'parking',
       icon: Car,
       label: t('today.parkingLabel'),
-      value: t(`today.parking.${parkingKey}`),
-      sub: t('dashboard.parking'),
-      color: getParkingColor(parkingKey),
+      value: t('dashboard.parking'),
+      sub: { hr: 'Zone i cijene', en: 'Zones and rates', it: 'Zone e tariffe', de: 'Zonen und Preise' }[language],
+      color: 'text-foreground',
       iconColor: 'text-muted-foreground',
     },
     {
       type: 'sea',
       icon: Waves,
       label: t('today.seaLabel'),
-      value: t(`today.sea.${seaKey}`),
-      sub: `${seaTempC}°C`,
-      color: getSeaColor(seaKey),
+      value: t('detail.seaTitle'),
+      sub: 'DHMZ ↗',
+      color: 'text-foreground',
       iconColor: 'text-accent',
     },
   ];
@@ -324,12 +303,6 @@ export function TodayCard() {
         onClose={() => setActiveModal(null)}
         crowdKey={crowdKey}
         hour={hour}
-      />
-      <SeaDetailModal
-        open={activeModal === 'sea'}
-        onClose={() => setActiveModal(null)}
-        seaTempC={seaTempC}
-        seaKey={seaKey}
       />
       {hasMeteoAlert && (
         <MeteoAlertModal

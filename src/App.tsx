@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { ThemeProvider } from "@/contexts/ThemeContext";
-import { LegalNoticeBar } from "@/components/LegalNoticeBar";
+import { CityShell } from "@/components/CityShell";
 import { lazy, Suspense } from "react";
 import Discover from "./pages/Discover";
 
@@ -69,52 +69,54 @@ const App = () => (
                 <Route path="/otkrice/:slug" element={<Discover />} />
                 <Route path="/spremljeno" element={<Discover />} />
                 <Route path="/cijene" element={<Discover />} />
-                <Route path="/grad" element={<Index />} />
-                <Route path="/search" element={<SearchResults />} />
-                <Route path="/business/:id" element={<BusinessDetail />} />
-                <Route path="/business/:id/panel" element={<BusinessOwnerPanel />} />
-                <Route path="/category/:categoryId" element={<CategoryBrowse />} />
-                <Route path="/emergency" element={<Emergency />} />
-                <Route path="/for-business" element={<ForBusiness />} />
-                <Route path="/transport" element={<Transport />} />
-                <Route path="/parking" element={<Parking />} />
-                <Route path="/cinema" element={<Cinema />} />
-                <Route path="/kino-zona" element={<KinoZona />} />
-                <Route path="/public-services" element={<PublicServicesMenu />} />
-                <Route path="/public-services/:orgId" element={<PublicServices />} />
-                <Route path="/utility-companies" element={<UtilityCompanies />} />
-                <Route path="/digital-zadar" element={<DigitalZadar />} />
-                <Route path="/admin/login" element={<AdminLogin />} />
-                <Route path="/admin/signup" element={<AdminSignup />} />
-                <Route path="/admin" element={<AdminPanel />} />
-                <Route path="/pravne-informacije" element={<PravneInformacije />} />
-                <Route path="/add-cafe" element={<AddCafe />} />
-                <Route path="/ev-chargers" element={<EvChargers />} />
-                <Route path="/data-sources" element={<DataSources />} />
-                <Route path="/events" element={<Events />} />
-                <Route path="/danas" element={<ZadarDanas />} />
-                <Route path="/znamenitosti" element={<Znamenitosti />} />
-                <Route path="/quest" element={<ZadarQuest />} />
-                <Route path="/radar" element={<CityRadar />} />
-                <Route path="/sunday-radar" element={<Navigate to="/radar?layer=sunday" replace />} />
-                <Route path="/place" element={<Place />} />
-                <Route path="/join" element={<Join />} />
-                <Route path="/owner/login" element={<OwnerLogin />} />
-                <Route path="/owner/dashboard" element={<OwnerDashboard />} />
-                <Route path="/owner/claim" element={<OwnerClaim />} />
-                <Route path="/owner/create" element={<OwnerCreate />} />
-                <Route path="/owner/verify" element={<OwnerVerify />} />
-                <Route path="/owner/offers" element={<OwnerOffers />} />
-                <Route path="/owner/edit/:id" element={<OwnerEdit />} />
-                <Route path="/terms" element={<Terms />} />
-                <Route path="/privacy" element={<Privacy />} />
-                <Route path="/email-confirmed" element={<EmailConfirmed />} />
-                <Route path="/reset-password" element={<ResetPassword />} />
-                <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
-                <Route path="*" element={<NotFound />} />
+                <Route element={<CityShell />}>
+                  <Route path="/grad" element={<Index />} />
+                  <Route path="/search" element={<SearchResults />} />
+                  <Route path="/business/:id" element={<BusinessDetail />} />
+                  <Route path="/business/:id/panel" element={<BusinessOwnerPanel />} />
+                  <Route path="/category/:categoryId" element={<CategoryBrowse />} />
+                  <Route path="/emergency" element={<Emergency />} />
+                  <Route path="/for-business" element={<ForBusiness />} />
+                  <Route path="/transport" element={<Transport />} />
+                  <Route path="/parking" element={<Parking />} />
+                  <Route path="/cinema" element={<Cinema />} />
+                  <Route path="/kino-zona" element={<KinoZona />} />
+                  <Route path="/public-services" element={<PublicServicesMenu />} />
+                  <Route path="/public-services/:orgId" element={<PublicServices />} />
+                  <Route path="/utility-companies" element={<UtilityCompanies />} />
+                  <Route path="/digital-zadar" element={<DigitalZadar />} />
+                  <Route path="/admin/login" element={<AdminLogin />} />
+                  <Route path="/admin/signup" element={<AdminSignup />} />
+                  <Route path="/admin" element={<AdminPanel />} />
+                  <Route path="/pravne-informacije" element={<PravneInformacije />} />
+                  <Route path="/add-cafe" element={<AddCafe />} />
+                  <Route path="/ev-chargers" element={<EvChargers />} />
+                  <Route path="/data-sources" element={<DataSources />} />
+                  <Route path="/events" element={<Events />} />
+                  <Route path="/danas" element={<ZadarDanas />} />
+                  <Route path="/znamenitosti" element={<Znamenitosti />} />
+                  <Route path="/quest" element={<ZadarQuest />} />
+                  <Route path="/radar" element={<CityRadar />} />
+                  <Route path="/sunday-radar" element={<Navigate to="/radar?layer=sunday" replace />} />
+                  <Route path="/place" element={<Place />} />
+                  <Route path="/join" element={<Join />} />
+                  <Route path="/owner/reset-password" element={<ResetPassword loginPath="/owner/login" />} />
+                  <Route path="/owner/login" element={<OwnerLogin />} />
+                  <Route path="/owner/dashboard" element={<OwnerDashboard />} />
+                  <Route path="/owner/claim" element={<OwnerClaim />} />
+                  <Route path="/owner/create" element={<OwnerCreate />} />
+                  <Route path="/owner/verify" element={<OwnerVerify />} />
+                  <Route path="/owner/offers" element={<OwnerOffers />} />
+                  <Route path="/owner/edit/:id" element={<OwnerEdit />} />
+                  <Route path="/terms" element={<Terms />} />
+                  <Route path="/privacy" element={<Privacy />} />
+                  <Route path="/email-confirmed" element={<EmailConfirmed />} />
+                  <Route path="/reset-password" element={<ResetPassword />} />
+                  <Route path="/.lovable/oauth/consent" element={<OAuthConsent />} />
+                  <Route path="*" element={<NotFound />} />
+                </Route>
               </Routes>
             </Suspense>
-            <LegalNoticeBar />
           </BrowserRouter>
         </TooltipProvider>
       </LanguageProvider>

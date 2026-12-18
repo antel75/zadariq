@@ -166,33 +166,33 @@ const AdminPanel = () => {
   const newTransport = (): Partial<TransportSchedule> => ({ type: 'ferry', line_name: '', departure_time: '08:00', valid_from: today(), valid_until: '2099-12-31', source: 'official', enabled: true });
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-2xl mx-auto px-4 py-3 flex items-center justify-between">
+    <div className="city-workspace admin-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
           <div className="flex items-center gap-3">
-            <button onClick={() => navigate('/')} className="p-2 text-muted-foreground hover:text-foreground"><ArrowLeft className="h-5 w-5" /></button>
+            <button aria-label="Početna" onClick={() => navigate('/')} className="p-2 text-muted-foreground hover:text-foreground"><ArrowLeft className="h-5 w-5" /></button>
             <div className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-primary" />
-              <h1 className="text-lg font-bold text-foreground">Admin Panel</h1>
+              <h1 className="text-lg font-bold text-foreground">Administracija</h1>
             </div>
           </div>
           <Button variant="ghost" size="sm" onClick={signOut}><LogOut className="h-4 w-4 mr-1" /> Logout</Button>
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-4">
+      <main className="workspace-body">
         <Tabs defaultValue="duty">
           <TabsList className="w-full flex-wrap h-auto gap-1 py-1">
-            <TabsTrigger value="duty" className="flex-1 text-xs">Duty</TabsTrigger>
-            <TabsTrigger value="transport" className="flex-1 text-xs">Transport</TabsTrigger>
+            <TabsTrigger value="duty" className="flex-1 text-xs">Dežurstva</TabsTrigger>
+            <TabsTrigger value="transport" className="flex-1 text-xs">Prijevoz</TabsTrigger>
             <TabsTrigger value="sports" className="flex-1 text-xs">Sport</TabsTrigger>
-            <TabsTrigger value="alerts" className="flex-1 text-xs">Alerts</TabsTrigger>
-            <TabsTrigger value="cafes" className="flex-1 text-xs">Cafes</TabsTrigger>
-            <TabsTrigger value="hours" className="flex-1 text-xs">Sati</TabsTrigger>
-            <TabsTrigger value="sundays" className="flex-1 text-xs">Ned.</TabsTrigger>
-            <TabsTrigger value="outages" className="flex-1 text-xs">Outages</TabsTrigger>
-            <TabsTrigger value="corrections" className="flex-1 text-xs">Corrections</TabsTrigger>
-            <TabsTrigger value="events" className="flex-1 text-xs">Eventi</TabsTrigger>
+            <TabsTrigger value="alerts" className="flex-1 text-xs">Upozorenja</TabsTrigger>
+            <TabsTrigger value="cafes" className="flex-1 text-xs">Kafići</TabsTrigger>
+            <TabsTrigger value="hours" className="flex-1 text-xs">Radna vremena</TabsTrigger>
+            <TabsTrigger value="sundays" className="flex-1 text-xs">Nedjelje</TabsTrigger>
+            <TabsTrigger value="outages" className="flex-1 text-xs">Prekidi</TabsTrigger>
+            <TabsTrigger value="corrections" className="flex-1 text-xs">Ispravci</TabsTrigger>
+            <TabsTrigger value="events" className="flex-1 text-xs">Događanja</TabsTrigger>
             <TabsTrigger value="objects" className="flex-1 text-xs">Objekti</TabsTrigger>
             <TabsTrigger value="health" className="flex-1 text-xs">Zdravstvo</TabsTrigger>
           </TabsList>

@@ -24,3 +24,11 @@ export function validSunday(value: string | null): value is string {
   const d = new Date(`${value}T12:00:00Z`);
   return !Number.isNaN(d.valueOf()) && d.toISOString().slice(0, 10) === value && d.getUTCDay() === 0;
 }
+
+/** Local wall-clock fields for older display helpers that use getHours(), getDay(), etc. */
+export function zagrebWallClock(at = new Date()): Date {
+  const values = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Europe/Zagreb', hourCycle: 'h23', hour: '2-digit', minute: '2-digit',
+  }).format(at);
+  return new Date(zagrebDate(at) + 'T' + values + ':00');
+}

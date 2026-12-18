@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { useLanguage } from '@/contexts/LanguageContext';
 import { LanguageSelector } from '@/components/LanguageSelector';
 import { ArrowLeft, Mail, Lock, Building2 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
@@ -23,10 +22,9 @@ export default function OwnerLogin() {
       });
       if (error) throw error;
       navigate('/owner/dashboard');
-    } catch (err: any) {
-      setError(err.message === 'Invalid login credentials' 
-        ? 'Pogrešan email ili lozinka' 
-        : err.message || 'Greška pri prijavi');
+    } catch (err) {
+      const reason = err instanceof Error ? err.message : 'Greška pri prijavi';
+      setError(reason === 'Invalid login credentials' ? 'Pogrešan email ili lozinka' : reason);
     }
     setLoading(false);
   };
@@ -40,10 +38,10 @@ export default function OwnerLogin() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => navigate('/')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace owner-login">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => navigate('/for-business')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <h1 className="font-bold">Prijava</h1>
@@ -51,19 +49,19 @@ export default function OwnerLogin() {
         </div>
       </header>
 
-      <div className="max-w-lg mx-auto px-4 py-12">
+      <div className="workspace-body">
         <div className="text-center mb-8">
           <Building2 className="h-12 w-12 text-primary mx-auto mb-4" />
-          <h2 className="text-2xl font-bold text-foreground">Dobrodošli nazad</h2>
-          <p className="text-sm text-muted-foreground mt-1">Prijavite se u vaš ZadarIQ račun</p>
+          <h2 className="text-2xl font-bold text-foreground">Dobro došli natrag</h2>
+          <p className="text-sm text-muted-foreground mt-1">Upravljajte svojim objektom na ZadarIQ-u.</p>
         </div>
 
         <form onSubmit={handleLogin} className="space-y-4">
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Email adresa</label>
+            <label htmlFor="owner-email" className="text-xs text-muted-foreground mb-1 block">Email adresa</label>
             <div className="relative">
               <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input type="email" required value={form.email}
+              <input id="owner-email" autoComplete="email" type="email" required value={form.email}
                 onChange={e => setForm(f => ({...f, email: e.target.value}))}
                 placeholder="email@primjer.hr"
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary" />
@@ -71,10 +69,10 @@ export default function OwnerLogin() {
           </div>
 
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Lozinka</label>
+            <label htmlFor="owner-password" className="text-xs text-muted-foreground mb-1 block">Lozinka</label>
             <div className="relative">
               <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input type="password" required value={form.password}
+              <input id="owner-password" autoComplete="current-password" type="password" required value={form.password}
                 onChange={e => setForm(f => ({...f, password: e.target.value}))}
                 placeholder="Vaša lozinka"
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary" />

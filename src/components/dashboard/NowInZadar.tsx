@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { zagrebDate } from '@/lib/radar/calendar';
 import { type AppMode } from '@/hooks/useAppMode';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -46,7 +47,7 @@ const isEveningOrNight = (h: number) => h >= 20 || h < 6;
 // ── Data hooks ──
 
 function useDutyPharmacy() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = zagrebDate();
   return useQuery({
     queryKey: ['duty-pharmacy', today],
     queryFn: async () => {
@@ -93,7 +94,7 @@ function useCityContacts() {
 }
 
 function useTodayOutages() {
-  const today = new Date().toISOString().split('T')[0];
+  const today = zagrebDate();
   const power = useQuery({
     queryKey: ['power-outages-today', today],
     queryFn: async () => {
@@ -129,14 +130,14 @@ function useSportsForNow() {
       const { data: today } = await supabase
         .from('sports_events').select('*').eq('match_status', 'upcoming').eq('is_stale', false)
         .gte('start_time', now).lte('start_time', next24h).order('start_time', { ascending: true });
-      const todayFiltered = (today || []).filter((e: any) => e.team_tag !== 'f1');
+      const todayFiltered = (today || []).filter(e => e.team_tag !== 'f1');
       if (todayFiltered.length > 0) return { events: todayFiltered, tier: 'today' as const };
 
       // 3) Next match (non-stale)
       const { data: next } = await supabase
         .from('sports_events').select('*').eq('match_status', 'upcoming').eq('is_stale', false)
         .gte('start_time', now).order('start_time', { ascending: true }).limit(6);
-      const nextFiltered = (next || []).filter((e: any) => e.team_tag !== 'f1');
+      const nextFiltered = (next || []).filter(e => e.team_tag !== 'f1');
       if (nextFiltered.length > 0) return { events: [nextFiltered[0]], tier: 'next' as const };
 
       // 4) Last result (non-stale only — within 7 days)
@@ -253,7 +254,7 @@ function selectTopCards(
   // Pinned first (sorted by priority), then rest
   pinned.sort((a, b) => b.priority - a.priority);
   pool.sort((a, b) => b.priority - a.priority);
-  let result = [...pinned, ...pool];
+  const result = [...pinned, ...pool];
 
   // Guarantee exactly 4: fill with fallbacks
   if (result.length < 4) {
@@ -331,11 +332,10 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
   }
 
   // Filter power outages to only show active ones (time_until not yet passed)
+  const localTime = new Date().toLocaleTimeString('en-GB', { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
   const activePowerOutages = powerOutages.filter(o => {
     if (!o.time_until) return true;
-    const today = new Date().toISOString().split('T')[0];
-    const endTime = new Date(`${today}T${o.time_until}:00`);
-    return endTime > new Date();
+    return o.time_until.slice(0, 5) > localTime;
   });
 
   if (activePowerOutages.length > 0) {
@@ -355,9 +355,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
   // Filter water outages to only show active ones (time_until not yet passed)
   const activeWaterOutages = waterOutages.filter(o => {
     if (!o.time_until) return true;
-    const today = new Date().toISOString().split('T')[0];
-    const endTime = new Date(`${today}T${o.time_until}:00`);
-    return endTime > new Date();
+    return o.time_until.slice(0, 5) > localTime;
   });
 
   if (activeWaterOutages.length > 0) {
@@ -398,7 +396,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
       } else if (tier === 'today') {
         const eventDate = new Date(ev.start_time);
         const todayDate = new Date();
-        const isTomorrow = eventDate.toDateString() !== todayDate.toDateString();
+        const isTomorrow = zagrebDate(eventDate) !== zagrebDate(todayDate);
         const teamLabel = ev.is_local_team
           ? t(isTomorrow ? 'happening.tomorrowPlays' : 'happening.todayPlays')
           : ev.team_tag === 'hajduk'
@@ -410,15 +408,15 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
           icon: Trophy,
           iconColor: 'text-[hsl(var(--status-warning))]',
           label: `${emoji} ${isF1 ? t('happening.nextRace') : teamLabel}`,
-          answer: `${ev.home_team} – ${ev.away_team} ${t('happening.at')} ${new Date(ev.start_time).toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' })}`,
+          answer: `${ev.home_team} – ${ev.away_team} ${t('happening.at')} ${new Date(ev.start_time).toLocaleTimeString('hr-HR', { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' })}`,
           action: () => ev.link_url ? window.open(ev.link_url, '_blank') : window.open('https://www.sofascore.com/', '_blank'),
           priority: 116,
           isActionable: true,
         });
       } else if (tier === 'next') {
         const date = new Date(ev.start_time);
-        const dayStr = date.toLocaleDateString('hr-HR', { weekday: 'short', day: 'numeric', month: 'short' });
-        const timeStr = date.toLocaleTimeString('hr-HR', { hour: '2-digit', minute: '2-digit' });
+        const dayStr = date.toLocaleDateString('hr-HR', { timeZone: 'Europe/Zagreb', weekday: 'short', day: 'numeric', month: 'short' });
+        const timeStr = date.toLocaleTimeString('hr-HR', { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
         candidates.push({
           icon: Trophy,
           iconColor: 'text-muted-foreground',
@@ -688,6 +686,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
             <button
               key={i}
               onClick={card.action}
+              disabled={!card.isActionable}
               className="flex items-start gap-2.5 p-3 rounded-xl bg-card border border-border hover:border-accent/40 transition-colors text-left"
             >
               <div className="p-1.5 rounded-lg bg-muted/50 shrink-0">

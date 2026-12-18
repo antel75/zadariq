@@ -7,6 +7,7 @@ export interface RadarPin {
   /** Underlying business / place id (used for navigation + admin pin drag) */
   sourceId: string;
   name: string;
+  category?: string;
   address: string;
   lat: number | null;
   lng: number | null;

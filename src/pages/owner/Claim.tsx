@@ -86,10 +86,10 @@ export default function OwnerClaim() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => navigate('/owner/dashboard')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => navigate('/owner/dashboard')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -100,7 +100,7 @@ export default function OwnerClaim() {
         </div>
       </header>
 
-      <div className="max-w-lg mx-auto px-4 py-6">
+      <div className="workspace-body">
         <div className="p-4 rounded-2xl bg-primary/5 border border-primary/20 mb-6">
           <p className="text-xs text-muted-foreground leading-relaxed">
             Pretražite bazu ZadarIQ objekata. Ako pronađete svoj objekt, možete zatražiti preuzimanje profila. 

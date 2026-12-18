@@ -22,7 +22,7 @@ export async function loadAllPlaces(): Promise<Business[]> {
     .eq('status', 'approved');
 
   if (error) throw error;
-  const approved: Business[] = (data || []).map((p: any) => {
+  const approved: Business[] = (data || []).map(p => {
     const cat = (p.category as Business['category']) || 'cafes';
     return {
       id: `ap_${p.id}`,
@@ -74,6 +74,7 @@ export function placeToPin(business: Business, layerId: string, subtitle?: strin
     layerId,
     sourceId: business.id,
     name: business.name,
+    category: business.category,
     address: business.address,
     lat: business.lat ?? null,
     lng: business.lng ?? null,

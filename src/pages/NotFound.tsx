@@ -1,28 +1,18 @@
-import { useLocation } from "react-router-dom";
-import { useEffect } from "react";
+import { Link } from 'react-router-dom';
+import { Compass, ArrowRight } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 
-const NotFound = () => {
-  const location = useLocation();
-
-  useEffect(() => {
-    console.error("404 Error: User attempted to access non-existent route:", location.pathname);
-  }, [location.pathname]);
-
+export default function NotFound() {
   return (
-    <div className="flex flex-col min-h-screen bg-muted">
-      <div className="flex-1 flex items-center justify-center">
-        <div className="text-center">
-          <h1 className="mb-4 text-4xl font-bold">404</h1>
-          <p className="mb-4 text-xl text-muted-foreground">Oops! Page not found</p>
-          <a href="/" className="text-primary underline hover:text-primary/90">
-            Return to Home
-          </a>
-        </div>
-      </div>
+    <div className="city-page">
+      <main className="city-empty">
+        <Compass size={48} aria-hidden />
+        <p>404</p>
+        <h1 className="city-display">Ovdje nema stranice<span className="city-period">.</span></h1>
+        <Link to="/" className="iq-btn iq-yellow">Pogledaj otkrića <ArrowRight size={18}/></Link>
+        <Link to="/grad" className="font-bold text-sm">Gradski vodič</Link>
+      </main>
       <Footer />
     </div>
   );
-};
-
-export default NotFound;
+}

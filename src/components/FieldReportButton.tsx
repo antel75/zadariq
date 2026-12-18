@@ -1,71 +1,57 @@
 import { useState } from 'react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { MapPin, Check, X } from 'lucide-react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { businesses, isBusinessOpen } from '@/data/mockData';
-import { Business } from '@/data/types';
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { businesses } from '@/data/mockData';
+
+const copy = {
+  hr: ['Probni prikaz', 'Isprobaj potvrdu radnog vremena na primjerima iz imenika. Tvoj odabir ostaje u ovom prozoru i ne šalje se.'],
+  en: ['Preview', 'Try confirming opening hours using directory examples. Your choice stays in this window and is never sent.'],
+  de: ['Vorschau', 'Teste die Bestätigung der Öffnungszeiten mit Beispielen aus dem Verzeichnis. Deine Auswahl bleibt in diesem Fenster und wird nicht gesendet.'],
+  it: ['Anteprima', 'Prova a confermare gli orari con alcuni esempi. La tua scelta rimane in questa finestra e non viene inviata.'],
+};
 
 export function FieldReportButton() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [open, setOpen] = useState(false);
-  const [confirmed, setConfirmed] = useState<string | null>(null);
-
-  // Simulate nearby businesses (first 5 open ones)
-  const nearby = businesses.filter(b => isBusinessOpen(b)).slice(0, 5);
-
-  const handleConfirm = (businessId: string, status: 'open' | 'closed') => {
-    setConfirmed(businessId);
-    setTimeout(() => {
-      setConfirmed(null);
-      setOpen(false);
-    }, 1500);
-  };
-
+  const [answers, setAnswers] = useState<Record<string, string>>({});
   return (
     <>
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-4 py-3 rounded-2xl bg-primary text-primary-foreground shadow-lg hover:bg-primary/90 transition-all active:scale-95"
-      >
-        <MapPin className="h-4 w-4" />
-        <span className="text-sm font-semibold">{t('field.iAmHere')}</span>
+      <button onClick={() => setOpen(true)}>
+        <MapPin size={17} />
+        {t('field.iAmHere')}
+        <small>{copy[language][0]}</small>
       </button>
-
-      <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-sm rounded-2xl">
+      <Dialog open={open} onOpenChange={value => { setOpen(value); setAnswers({}); }}>
+        <DialogContent className="sm:max-w-md rounded-2xl max-h-[85dvh] overflow-y-auto">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
               <MapPin className="h-5 w-5 text-accent" />
               {t('field.title')}
             </DialogTitle>
+            <DialogDescription>{copy[language][1]}</DialogDescription>
           </DialogHeader>
-
-          <div className="flex flex-col gap-2 py-2">
-            <p className="text-xs text-muted-foreground mb-2">{t('field.subtitle')}</p>
-            {nearby.map((b) => (
-              <div key={b.id} className="flex items-center justify-between p-3 rounded-xl border border-border">
+          <div className="divide-y divide-border">
+            {businesses.slice(0, 5).map(b => (
+              <div key={b.id} className="flex items-center justify-between gap-2 py-3">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-foreground truncate">{b.name}</p>
-                  <p className="text-[10px] text-muted-foreground truncate">{b.address}</p>
+                  <p className="text-sm font-bold">{b.name}</p>
+                  <p className="text-xs text-muted-foreground">{b.address}</p>
                 </div>
-                {confirmed === b.id ? (
-                  <span className="text-xs font-medium text-status-open">{t('field.thanks')}</span>
-                ) : (
-                  <div className="flex gap-1 ml-2">
+                {(['open', 'closed'] as const).map(status => {
+                  const Icon = status === 'open' ? Check : X;
+                  return (
                     <button
-                      onClick={() => handleConfirm(b.id, 'open')}
-                      className="p-2 rounded-lg bg-status-open/10 text-status-open hover:bg-status-open/20 transition-colors"
+                      key={status}
+                      onClick={() => setAnswers(prev => ({ ...prev, [b.id]: status }))}
+                      aria-label={b.name + ' · ' + t('status.' + status)}
+                      aria-pressed={answers[b.id] === status}
+                      className="p-2.5 rounded-full border border-border hover:bg-muted aria-pressed:bg-primary aria-pressed:text-primary-foreground"
                     >
-                      <Check className="h-3.5 w-3.5" />
+                      <Icon size={18} />
                     </button>
-                    <button
-                      onClick={() => handleConfirm(b.id, 'closed')}
-                      className="p-2 rounded-lg bg-status-closed/10 text-status-closed hover:bg-status-closed/20 transition-colors"
-                    >
-                      <X className="h-3.5 w-3.5" />
-                    </button>
-                  </div>
-                )}
+                  );
+                })}
               </div>
             ))}
           </div>

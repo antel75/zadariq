@@ -35,7 +35,7 @@ const subToCategory: Record<HealthSubcategory, Business['category']> = {
 };
 
 export function healthPlaceToBusiness(p: HealthPlace): Business {
-  const h = (p.hours as any) || {};
+  const h = p.hours || {};
   const monFri = h.mon_fri || '—';
   const sat = h.sat || '—';
   const sun = h.sun || '—';
@@ -51,7 +51,7 @@ export function healthPlaceToBusiness(p: HealthPlace): Business {
       sat, sun,
     },
     verified: p.verified,
-    lastVerified: (p.updated_at || p.created_at || new Date().toISOString()).slice(0, 10),
+    lastVerified: (p.updated_at || p.created_at || '').slice(0, 10),
     reportCount: 0,
     lat: p.lat ?? undefined,
     lng: p.lng ?? undefined,
@@ -60,7 +60,7 @@ export function healthPlaceToBusiness(p: HealthPlace): Business {
   };
 }
 
-export function useHealthPlaces() {
+export function useHealthPlaces(enabled = true) {
   const [data, setData] = useState<HealthPlace[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -75,7 +75,7 @@ export function useHealthPlaces() {
     setLoading(false);
   }, []);
 
-  useEffect(() => { refetch(); }, [refetch]);
+  useEffect(() => { if (enabled) refetch(); }, [enabled, refetch]);
 
   return { data, loading, refetch };
 }

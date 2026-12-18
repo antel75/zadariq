@@ -53,10 +53,10 @@ export default function OwnerVerify() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => navigate('/owner/dashboard')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => navigate('/owner/dashboard')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -66,7 +66,7 @@ export default function OwnerVerify() {
           <LanguageSelector />
         </div>
       </header>
-      <div className="max-w-lg mx-auto px-4 py-6 space-y-4">
+      <div className="workspace-body space-y-4">
         <div className="p-5 rounded-2xl bg-card border border-primary/30">
           <div className="flex items-center gap-2 mb-3">
             <span className="text-xl">⭐⭐</span>

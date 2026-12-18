@@ -1,9 +1,10 @@
+import { CityHeading } from '@/components/CityShell';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { supabase } from '@/integrations/supabase/client';
 import { useToast } from '@/hooks/use-toast';
-import { ArrowLeft, Plus, Info } from 'lucide-react';
+import { Plus, Info } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
@@ -76,17 +77,10 @@ export default function AddCafe() {
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-muted transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <h1 className="text-base font-semibold text-foreground">{t('addCafe.title')}</h1>
-        </div>
-      </header>
+    <div className="city-page compact">
+      <CityHeading title={t('addCafe.title')} back="/category/cafes" section={t('category.cafes')} />
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
+      <main className="city-content city-form">
         {submitted ? (
           <div className="mt-12 text-center">
             <div className="text-4xl mb-4">✅</div>

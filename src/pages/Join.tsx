@@ -1,3 +1,6 @@
+import { CityHeading } from '@/components/CityShell';
+import { Footer } from '@/components/Footer';
+import { ArrowRight, BadgeCheck, Store, ShieldCheck } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -79,113 +82,53 @@ export default function Join() {
       }
 
       setStep('success');
-    } catch (err: any) {
-      setError(err.message || 'Greška pri registraciji');
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Greška pri registraciji');
     }
     setLoading(false);
   };
 
-  // LANDING
   if (step === 'landing') return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => navigate(-1)} className="p-1.5 rounded-lg hover:bg-secondary">
-            <ArrowLeft className="h-5 w-5" />
-          </button>
-          <LanguageSelector />
-        </div>
-      </header>
-
-      <div className="max-w-lg mx-auto px-4 py-8">
-        <div className="text-center mb-8">
-          <div className="text-5xl mb-4">🏙️</div>
-          <h1 className="text-2xl font-bold text-foreground mb-2">Pridruži se ZadarIQ</h1>
-          <p className="text-muted-foreground">Postavi svoj objekt na kartu Zadra i dopri do tisuća posjetitelja</p>
-        </div>
-
-        <div className="space-y-3 mb-8">
-          <h3 className="font-semibold text-foreground text-sm">Razine pouzdanosti</h3>
-
-          <div className="p-4 rounded-2xl bg-card border border-border">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">⭐</span>
-              <span className="font-bold text-foreground text-sm">Registrirani</span>
-            </div>
-            <p className="text-xs text-muted-foreground mb-2">Popunili ste profil i potvrdili email adresu.</p>
-            <div className="text-xs text-muted-foreground space-y-0.5">
-              <p>✓ Profil vidljiv korisnicima</p>
-              <p>✓ Možete uređivati podatke i radno vrijeme</p>
-            </div>
+    <div className="city-page medium">
+      <CityHeading title="Vaš objekt na ZadarIQ-u" back="/for-business" section="Za tvrtke" actions={<LanguageSelector />} />
+      <main className="city-content">
+        <div className="city-join">
+          <div>
+            <h2>Već imate račun?</h2>
+            <p>Prijavite se kako biste uredili postojeći profil ili dodali još jedan objekt.</p>
+            <button onClick={() => navigate('/owner/login')} className="iq-btn">Prijavite se <ArrowRight size={17} /></button>
           </div>
-
-          <div className="p-4 rounded-2xl bg-card border border-primary/30">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">⭐⭐</span>
-              <span className="font-bold text-foreground text-sm">Verificirani</span>
-              <span className="text-[10px] bg-primary/10 text-primary px-2 py-0.5 rounded-full ml-auto">Preporučeno</span>
-            </div>
-            <p className="text-xs text-muted-foreground mb-2">OIB vašeg obrta/firme provjeren je u javnom registru.</p>
-            <div className="text-xs text-muted-foreground space-y-0.5">
-              <p>✓ Sve od ⭐</p>
-              <p>✓ Zelena kvačica uz naziv objekta</p>
-              <p>✓ Viši rang u pretrazi</p>
-              <p>✓ Tjedna ponuda na homepageu</p>
-            </div>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-card border border-yellow-500/30">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-lg">⭐⭐⭐</span>
-              <span className="font-bold text-foreground text-sm">Pouzdani partner</span>
-              <span className="text-[10px] bg-yellow-500/10 text-yellow-500 px-2 py-0.5 rounded-full ml-auto">Elite</span>
-            </div>
-            <p className="text-xs text-muted-foreground mb-2">Dokumenti + ručna admin provjera. Nema nikakve sumnje.</p>
-            <div className="text-xs text-muted-foreground space-y-0.5">
-              <p>✓ Sve od ⭐⭐</p>
-              <p>✓ Zlatna značka na profilu</p>
-              <p>✓ Featured pozicija na homepageu</p>
-              <p>✓ Statistike pregleda profila</p>
-              <p>✓ Priority podrška</p>
-            </div>
+          <div>
+            <h2>Prvi put ste ovdje?</h2>
+            <p>Otvorite račun i zatražite pristup postojećem objektu ili predložite novi.</p>
+            <button onClick={() => setStep('register')} className="iq-btn iq-yellow">Dodaj svoj objekt <ArrowRight size={17} /></button>
           </div>
         </div>
-
-        <div className="p-4 rounded-2xl bg-primary/5 border border-primary/20 mb-8">
-          <h3 className="font-semibold text-foreground mb-3 text-sm">Što dobivate?</h3>
-          <div className="space-y-1.5 text-xs text-muted-foreground">
-            <p>✓ Profil vidljiv svim korisnicima ZadarIQ</p>
-            <p>✓ Sami uređujete podatke i radno vrijeme</p>
-            <p>✓ GPS pozicija na Radar karti</p>
-            <p>✓ Tjedna ponuda na homepageu aplikacije</p>
-            <p>✓ Statistike pregleda profila</p>
-            <p>✓ Potpuno besplatno</p>
-          </div>
+        <h2 className="mt-10 mb-5">Kako se provjerava profil?</h2>
+        <div className="city-grid city-levels">
+          {([
+            [Store, 'Registrirani', 'Unijeli ste podatke za profil i potvrdili adresu e-pošte.'],
+            [BadgeCheck, 'Verificirani', 'OIB tvrtke ili obrta provjeren je u javnom registru.'],
+            [ShieldCheck, 'Pouzdani partner', 'Uredništvo je pregledalo dokumente o vlasništvu.'],
+          ] as const).map(([Icon, title, description]) => (
+            <section key={title} className="bg-card border">
+              <span className="city-icon"><Icon size={22} /></span>
+              <h3>{title}</h3>
+              <p className="text-sm text-muted-foreground mt-3">{description}</p>
+            </section>
+          ))}
         </div>
-
-        <button
-          onClick={() => setStep('register')}
-          className="w-full py-4 rounded-2xl bg-primary text-white font-bold text-lg hover:bg-primary/90 transition-colors"
-        >
-          Dodaj svoj objekt →
-        </button>
-
-        <p className="text-center text-xs text-muted-foreground mt-4">
-          Već imate profil?{' '}
-          <button onClick={() => navigate('/owner/login')} className="text-primary underline">
-            Prijavi se
-          </button>
-        </p>
-      </div>
+      </main>
+      <Footer />
     </div>
   );
 
   // REGISTER
   if (step === 'register') return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
-          <button onClick={() => setStep('landing')} className="p-1.5 rounded-lg hover:bg-secondary">
+    <div className="city-workspace">
+      <header className="workspace-header">
+        <div className="workspace-toolbar">
+          <button onClick={() => setStep('landing')} aria-label="Natrag" className="p-1.5 rounded-lg hover:bg-secondary">
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="text-center">
@@ -196,7 +139,7 @@ export default function Join() {
         </div>
       </header>
 
-      <div className="max-w-lg mx-auto px-4 py-8">
+      <div className="workspace-body">
         <div className="text-center mb-6">
           <Building2 className="h-10 w-10 text-primary mx-auto mb-3" />
           <h2 className="text-xl font-bold text-foreground">Vaši podaci</h2>
@@ -205,10 +148,10 @@ export default function Join() {
 
         <form onSubmit={handleRegister} className="space-y-4">
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Ime i prezime *</label>
+            <label htmlFor="join-name" className="text-xs text-muted-foreground mb-1 block">Ime i prezime *</label>
             <div className="relative">
               <User className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input type="text" required value={form.full_name}
+              <input id="join-name" type="text" required value={form.full_name}
                 onChange={e => setForm(f => ({...f, full_name: e.target.value}))}
                 placeholder="Ime Prezime"
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary" />
@@ -216,10 +159,10 @@ export default function Join() {
           </div>
 
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Email adresa *</label>
+            <label htmlFor="join-email" className="text-xs text-muted-foreground mb-1 block">Email adresa *</label>
             <div className="relative">
               <Mail className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input type="email" required value={form.email}
+              <input id="join-email" type="email" required value={form.email}
                 onChange={e => setForm(f => ({...f, email: e.target.value}))}
                 placeholder="email@primjer.hr"
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary" />
@@ -227,10 +170,10 @@ export default function Join() {
           </div>
 
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Telefon</label>
+            <label htmlFor="join-phone" className="text-xs text-muted-foreground mb-1 block">Telefon</label>
             <div className="relative">
               <Phone className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input type="tel" value={form.phone}
+              <input id="join-phone" type="tel" value={form.phone}
                 onChange={e => setForm(f => ({...f, phone: e.target.value}))}
                 placeholder="+385 9X XXX XXXX"
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary" />
@@ -238,10 +181,10 @@ export default function Join() {
           </div>
 
           <div>
-            <label className="text-xs text-muted-foreground mb-1 block">Lozinka * (min. 8 znakova)</label>
+            <label htmlFor="join-password" className="text-xs text-muted-foreground mb-1 block">Lozinka * (min. 8 znakova)</label>
             <div className="relative">
               <Lock className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
-              <input type="password" required minLength={8} value={form.password}
+              <input id="join-password" type="password" required minLength={8} value={form.password}
                 onChange={e => setForm(f => ({...f, password: e.target.value}))}
                 placeholder="Minimum 8 znakova"
                 className="w-full pl-10 pr-4 py-3 rounded-xl bg-secondary border border-border text-foreground text-sm focus:outline-none focus:border-primary" />
@@ -284,7 +227,7 @@ export default function Join() {
 
   // SUCCESS
   return (
-    <div className="min-h-screen bg-background flex items-center justify-center px-4">
+    <div className="city-auth">
       <div className="max-w-sm w-full text-center">
         <div className="text-6xl mb-6">📧</div>
         <h2 className="text-xl font-bold text-foreground mb-3">Provjerite email!</h2>

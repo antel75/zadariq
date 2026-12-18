@@ -1,22 +1,22 @@
+import { CityHeading } from '@/components/CityShell';
 import { useState, useMemo } from 'react';
-import { useSearchParams, useNavigate } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { SearchBar } from '@/components/SearchBar';
 import { BusinessCard } from '@/components/BusinessCard';
 import { ReportModal } from '@/components/ReportModal';
 import { searchBusinesses, isBusinessOpen, categories } from '@/data/mockData';
 import { Business, CategoryId } from '@/data/types';
-import { ArrowLeft, Filter, X } from 'lucide-react';
+import { Filter, X } from 'lucide-react';
 import { Footer } from '@/components/Footer';
 import { useApprovedPlaces } from '@/hooks/useApprovedPlaces';
 import { PageSEO } from '@/components/PageSEO';
 
 export default function SearchResults() {
   const { t } = useLanguage();
-  const navigate = useNavigate();
   const [params] = useSearchParams();
   const initialQ = params.get('q') || '';
-  const [query, setQuery] = useState(initialQ);
+  const query = initialQ;
   const [openOnly, setOpenOnly] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<CategoryId | null>(null);
   const [reportTarget, setReportTarget] = useState<Business | null>(null);
@@ -31,32 +31,25 @@ export default function SearchResults() {
   const openCount = useMemo(() => results.filter(isBusinessOpen).length, [results]);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="city-page">
       <PageSEO
         title="Pretraživanje mjesta u Zadru | ZadarIQ"
         description="Pretraži ljekarne, zubare, dućane, kafiće, restorane i druge poslovne objekte u Zadru."
         path="/search"
       />
-      <header className="sticky top-0 z-30 bg-background/80 backdrop-blur-lg border-b border-border">
-        <div className="max-w-lg mx-auto px-4 py-3 flex items-center gap-3">
-          <button onClick={() => navigate(-1)} className="p-2 -ml-2 rounded-xl hover:bg-muted transition-colors">
-            <ArrowLeft className="h-5 w-5 text-foreground" />
-          </button>
-          <div className="flex-1">
-            <SearchBar />
-          </div>
-        </div>
-
+      <CityHeading title={t('search.results')} />
+      <main className="city-content city-results">
+        <SearchBar key={initialQ} initial={initialQ} />
         {/* Category filter chips */}
-        <div className="max-w-lg mx-auto px-4 pb-3">
-          <div className="flex gap-2 overflow-x-auto no-scrollbar">
+        <div>
+          <div className="city-pills">
             {categories
               .filter(c => c.id !== 'emergency' && c.id !== 'transport' && c.id !== 'medicine')
               .map((cat) => {
                 const isActive = selectedCategory === cat.id;
                 return (
                   <button
-                    key={cat.id}
+                    key={cat.id} aria-pressed={isActive}
                     onClick={() => setSelectedCategory(isActive ? null : cat.id)}
                     className={`flex-shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
                       isActive
@@ -71,12 +64,10 @@ export default function SearchResults() {
               })}
           </div>
         </div>
-      </header>
 
-      <main className="max-w-lg mx-auto px-4 pb-8">
-        <div className="flex items-center justify-between mt-4 mb-4">
+        <div className="city-quick">
           <h2 className="text-sm font-semibold text-foreground">
-            {t('search.results')} ({results.length})
+            {query ? '„' + query + '”' : t('health.subAll')} · {results.length}
             {openOnly && (
               <span className="ml-1 text-[hsl(var(--status-open))]">
                 · {openCount} {t('status.open').toLowerCase()}
@@ -84,7 +75,7 @@ export default function SearchResults() {
             )}
           </h2>
           <button
-            onClick={() => setOpenOnly(!openOnly)}
+            aria-pressed={openOnly} onClick={() => setOpenOnly(!openOnly)}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
               openOnly
                 ? 'bg-status-open text-status-open-foreground'
@@ -96,7 +87,7 @@ export default function SearchResults() {
           </button>
         </div>
 
-        <div className="flex flex-col gap-3">
+        <div className="city-grid">
           {results.map((b) => (
             <BusinessCard key={b.id} business={b} onReport={setReportTarget} />
           ))}

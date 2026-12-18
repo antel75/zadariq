@@ -1,22 +1,23 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
-import { Search } from 'lucide-react';
+import { ArrowRight, Search } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { InstantSearchDropdown } from './InstantSearchDropdown';
 import { useNavigate } from 'react-router-dom';
 
 const ROTATE_INTERVAL = 3000;
 
-export function SearchBar() {
+export function SearchBar({ initial = '' }: { initial?: string }) {
   const { t, language } = useLanguage();
   const navigate = useNavigate();
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initial);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [isFocused, setIsFocused] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
 
   const contextualHints = useMemo(() => {
-    const hour = new Date().getHours();
-    const isWeekend = [0, 6].includes(new Date().getDay());
+    const now = new Date();
+    const hour = Number(new Intl.DateTimeFormat('hr', { timeZone: 'Europe/Zagreb', hour: '2-digit', hourCycle: 'h23' }).format(now));
+    const isWeekend = ['Sat', 'Sun'].includes(new Intl.DateTimeFormat('en', { weekday: 'short', timeZone: 'Europe/Zagreb' }).format(now));
     const hints: string[] = [];
     if (language === 'hr') {
       if (hour >= 6 && hour < 10) hints.push('Pekara otvorena sada', 'Kafić za kavu');
@@ -76,25 +77,29 @@ export function SearchBar() {
   const showDropdown = isFocused && query.trim().length >= 2;
 
   const handleSubmit = () => {
-    if (query.trim()) navigate(`/search?q=${encodeURIComponent(query)}`);
+    if (query.trim()) navigate(`/search?q=${encodeURIComponent(query.trim())}`);
   };
 
   return (
     <div ref={wrapperRef} className="relative w-full">
       <form
-        onSubmit={(e) => { e.preventDefault(); if (showDropdown) return; handleSubmit(); setIsFocused(false); }}
-        className="relative w-full"
+        onSubmit={(e) => { e.preventDefault(); handleSubmit(); setIsFocused(false); }}
+        className="relative w-full city-search-form"
       >
         <Search className="absolute left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
         <input
-          type="text"
+          type="search"
+          aria-label={t('search.placeholder')}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setIsFocused(true)}
-          onKeyDown={(e) => { if (e.key === 'Enter' && showDropdown) e.preventDefault(); }}
+          onKeyDown={(e) => { if (e.key === 'Escape') setIsFocused(false); }}
           placeholder={placeholder}
-          className="w-full h-12 pl-12 pr-4 rounded-2xl bg-card border border-border text-foreground text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
+          className="w-full h-12 pl-12 pr-14 rounded-full bg-card border border-border text-foreground text-sm shadow-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition-all"
         />
+        <button type="submit" className="city-search-submit" aria-label={t('search.results')}>
+          <ArrowRight size={19} />
+        </button>
       </form>
       {showDropdown && (
         <InstantSearchDropdown

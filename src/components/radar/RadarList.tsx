@@ -1,45 +1,107 @@
-import { Navigation, Phone, MapPin, ArrowUpRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
-import { RadarPin, statusLabel } from '@/lib/radar/types';
-import { getLayer } from '@/lib/radar';
+import { ArrowUpRight, Clock3, MapPin, Navigation, Phone, SearchX, Zap } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { getLayer, type RadarPin } from '@/lib/radar';
+import { LayerIcon } from './LayerChips';
+import { directions, distanceLabel, phoneLink, pinInfo, pinLabel } from './placeDisplay';
 
-export function RadarList({ pins, isEn, loading, planned }: {
-  pins: RadarPin[]; isEn: boolean; loading: boolean; planned: boolean;
-}) {
-  if (loading) return <div role="status" className="py-16 text-center text-muted-foreground">{isEn ? 'Finding places…' : 'Učitavam mjesta…'}</div>;
-  if (!pins.length) return <div className="rounded-2xl border border-dashed border-border p-10 text-center">
-    <h2 className="font-semibold">{isEn ? 'No results for these filters' : 'Nema rezultata za odabrane filtre'}</h2>
-    <p className="mt-2 text-sm text-muted-foreground">{isEn ? 'Try another category or search. Missing Sunday data does not mean every shop is closed.' : 'Pokušaj s drugom kategorijom ili pretragom. Nedostatak nedjeljnog rasporeda ne znači da su sve trgovine zatvorene.'}</p>
-  </div>;
-  return <div className="grid gap-3 sm:grid-cols-2">
-    {pins.map(pin => {
-      const hasCoords = pin.lat != null && pin.lng != null;
-      const destination = hasCoords ? `${pin.lat},${pin.lng}` : pin.address ? `${pin.name}, ${pin.address}` : null;
-      const isOpen = ['open', 'closing-soon', 'duty'].includes(pin.status);
-      const scheduled = planned && pin.layerId === 'sunday';
-      const sourceUrl = pin.sourceUrl && /^https?:\/\//.test(pin.sourceUrl) ? pin.sourceUrl : null;
-      return <article key={pin.id} className="flex flex-col rounded-2xl border border-border bg-card p-5 shadow-sm">
-        <div className="flex items-start justify-between gap-3">
-          <span className="text-xs text-muted-foreground">{getLayer(pin.layerId)?.icon} {isEn ? getLayer(pin.layerId)?.label.en : getLayer(pin.layerId)?.label.hr}</span>
-          <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${scheduled ? 'bg-secondary text-secondary-foreground' : isOpen ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-muted text-muted-foreground'}`}>
-            {scheduled ? (isEn ? 'Scheduled' : 'Prema rasporedu') : statusLabel(pin.status, isEn)}
-          </span>
-        </div>
-        <h2 className="mt-3 text-lg font-semibold leading-snug">{pin.name}</h2>
-        <p className="mt-1 text-sm text-muted-foreground">{pin.address || (isEn ? 'Address unavailable' : 'Adresa nije dostupna')}</p>
-        <p className="mt-4 font-medium">{pin.subtitle && pin.subtitle !== '—' ? pin.subtitle : (isEn ? 'Hours not confirmed' : 'Radno vrijeme nije potvrđeno')}</p>
-        {pin.distance != null && <p className="mt-1 text-xs text-muted-foreground">{(pin.distance / 1000).toLocaleString(isEn ? 'en' : 'hr', { maximumFractionDigits: 1 })} km · {isEn ? 'straight-line distance' : 'zračna udaljenost'}</p>}
-        <div className="mt-3 text-xs leading-relaxed text-muted-foreground">
-          {pin.source ? <>{isEn ? 'Source' : 'Izvor'}: {sourceUrl ? <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">{pin.source}</a> : pin.source}</> : (isEn ? 'From the published schedule; not a live confirmation.' : 'Prema objavljenim podacima; nije potvrda uživo.')}
-          {pin.fetchedAt && !Number.isNaN(Date.parse(pin.fetchedAt)) && <p>{isEn ? 'Imported' : 'Preuzeto'} {new Date(pin.fetchedAt).toLocaleString(isEn ? 'en-GB' : 'hr-HR', { timeZone: 'Europe/Zagreb', dateStyle: 'short', timeStyle: 'short' })}</p>}
-        </div>
-        <div className="mt-auto flex flex-wrap gap-2 pt-5">
-          {destination && <a href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-xl bg-primary px-3 py-2 text-sm font-medium text-primary-foreground"><Navigation className="h-4 w-4" />{isEn ? 'Directions' : 'Odvedi me'}</a>}
-          {pin.phone && /\d{5}/.test(pin.phone.replace(/\D/g, '')) && <a href={`tel:${pin.phone.replace(/[^+\d]/g, '')}`} className="inline-flex items-center gap-2 rounded-xl border border-border px-3 py-2 text-sm"><Phone className="h-4 w-4" />{isEn ? 'Call' : 'Nazovi'}</a>}
-          {pin.detailPath && <Link to={pin.detailPath} className="inline-flex items-center gap-1 px-2 py-2 text-sm text-muted-foreground">{isEn ? 'Details' : 'Detalji'}<ArrowUpRight className="h-4 w-4" /></Link>}
-        </div>
-        {!hasCoords && <p className="mt-3 flex items-center gap-1 text-xs text-muted-foreground"><MapPin className="h-3 w-3" />{isEn ? 'Exact map location unavailable' : 'Točna lokacija na karti nije dostupna'}</p>}
-      </article>;
-    })}
-  </div>;
+interface Props {
+  pins: RadarPin[];
+  isEn: boolean;
+  loading: boolean;
+  planned: boolean;
+  sundayDate?: string;
+  onClear?: () => void;
+}
+
+export function RadarList({ pins, isEn, loading, planned, sundayDate, onClear }: Props) {
+  const { pathname, search } = useLocation();
+  if (loading) {
+    return <p role="status" className="rd-empty">{isEn ? 'Finding places…' : 'Učitavam mjesta…'}</p>;
+  }
+  if (!pins.length) {
+    return (
+      <div className="rd-empty">
+        <SearchX size={32} aria-hidden />
+        <h2>{isEn ? 'No results for these filters' : 'Nema rezultata za odabrane filtre'}</h2>
+        <p>{sundayDate && !onClear
+          ? (isEn ? 'Some Sunday hours may still be missing. Try another date.' : 'Nedjeljni raspored možda još nije potpun. Pokušaj s drugim datumom.')
+          : (isEn ? 'Try another category or address.' : 'Pokušaj s drugom kategorijom ili adresom.')}
+        </p>
+        {onClear && <button className="rd-action" onClick={onClear}>{isEn ? 'Clear filters' : 'Očisti filtre'}</button>}
+      </div>
+    );
+  }
+  return (
+    <div className="rd-grid">
+      {pins.map(pin => {
+        const layer = getLayer(pin.layerId);
+        const destination = directions(pin);
+        const phone = phoneLink(pin);
+        const scheduled = planned && pin.layerId === 'sunday';
+        const source = pin.sourceUrl && /^https?:\/\//.test(pin.sourceUrl) ? pin.sourceUrl : null;
+        return (
+          <article key={pin.id} className="rd-place">
+            <div className="rd-meta">
+              <span>
+                <LayerIcon id={pin.layerId} />
+                {pin.category === 'nauticalGas' ? (isEn ? 'Marine fuel' : 'Nautičko gorivo')
+                  : pin.category === 'gas' ? (isEn ? 'Fuel' : 'Gorivo')
+                  : pin.layerId === 'sunday' && sundayDate
+                  ? sundayDate
+                  : pin.layerId === 'open-now' ? (isEn ? 'Today' : 'Danas') : isEn ? layer?.label.en : layer?.label.hr}
+              </span>
+              <span className="rd-state" data-state={scheduled ? 'scheduled' : pin.status}>
+                {pinLabel(pin, isEn, planned)}
+              </span>
+            </div>
+            <h2>{pin.name}</h2>
+            <p className="rd-address">
+              <MapPin size={16} aria-hidden />
+              {pin.address || (isEn ? 'Address unavailable' : 'Adresa nije dostupna')}
+            </p>
+            {pin.distance != null && (
+              <p className="rd-distance">
+                {distanceLabel(pin.distance, isEn)} · {isEn ? 'straight-line distance' : 'zračna udaljenost'}
+              </p>
+            )}
+            <p className="rd-hours">
+              {pin.layerId === 'ev' ? <Zap size={17} aria-hidden /> : <Clock3 size={17} aria-hidden />}
+              {pinInfo(pin, isEn)}
+            </p>
+            {pin.source && (
+              <p className="rd-note">
+                {isEn ? 'Source' : 'Izvor'}{' '}
+                {source
+                  ? <a href={source} target="_blank" rel="noopener noreferrer">{pin.source}</a>
+                  : pin.source}
+                {pin.fetchedAt && !Number.isNaN(Date.parse(pin.fetchedAt)) && (
+                  <> · {isEn ? 'Imported' : 'Preuzeto'}{' '}
+                    <time dateTime={pin.fetchedAt}>
+                      {new Date(pin.fetchedAt).toLocaleString(isEn ? 'en-GB' : 'hr-HR', {
+                        timeZone: 'Europe/Zagreb', dateStyle: 'short', timeStyle: 'short',
+                      })}
+                    </time>
+                  </>
+                )}
+              </p>
+            )}
+            {(pin.lat == null || pin.lng == null) && <p className="rd-note">
+              {isEn ? 'Exact map location unavailable' : 'Točna lokacija na karti nije dostupna'}
+            </p>}
+            <div className="rd-links">
+              {destination && <a className="rd-directions" href={destination} target="_blank" rel="noopener noreferrer">
+                <Navigation size={16} aria-hidden />{isEn ? 'Directions' : 'Odvedi me'}
+              </a>}
+              {phone && <a href={phone}>
+                <Phone size={16} aria-hidden />{isEn ? 'Call' : 'Nazovi'}
+              </a>}
+              {pin.detailPath && <Link to={pin.detailPath} state={{ from: pathname + search }}>
+                {isEn ? 'Details' : 'Detalji'}<ArrowUpRight size={16} aria-hidden />
+              </Link>}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  );
 }
