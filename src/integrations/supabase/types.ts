@@ -1768,6 +1768,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      iq_photo_alerts: { Args: never; Returns: Json }
       send_guide_tip: {
         Args: { p_ticket: string; p_topic: string; p_subject: string; p_message: string; p_url?: string | null }
         Returns: boolean

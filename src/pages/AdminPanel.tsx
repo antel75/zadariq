@@ -1,6 +1,6 @@
 import { zagrebDate } from '@/lib/radar/calendar';
 import { useState, useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Shield, Plus, Pencil, LogOut, ArrowLeft, Trash2, Save } from 'lucide-react';
 import { GuideInbox } from '@/components/community/GuideInbox';
 import { PhotoReview } from '@/components/admin/PhotoReview';
+import { PhotoAlerts } from '@/components/admin/PhotoAlerts';
 import { PendingChangesTab } from '@/components/admin/PendingChangesTab';
 import { ApprovedPlacesTab } from '@/components/admin/ApprovedPlacesTab';
 import { CityAlertsTab } from '@/components/admin/CityAlertsTab';
@@ -60,6 +61,7 @@ const today = () => zagrebDate();
 const AdminPanel = () => {
   const { user, loading, isAdmin, adminChecked, signOut } = useAuth();
   const navigate = useNavigate();
+  const { key: navigationKey } = useLocation();
   const [params] = useSearchParams();
   const openPhotos = params.get('tab') === 'photos' && params.getAll('tab').length === 1;
   const { toast } = useToast();
@@ -186,7 +188,8 @@ const AdminPanel = () => {
       </header>
 
       <main className="workspace-body">
-        <Tabs key={openPhotos ? 'photos' : 'duty'} defaultValue={openPhotos ? 'photos' : 'duty'}>
+        <PhotoAlerts key={user?.id} />
+        <Tabs key={openPhotos ? navigationKey : 'duty'} defaultValue={openPhotos ? 'photos' : 'duty'}>
           <TabsList className="w-full flex-wrap h-auto gap-1 py-1">
             <TabsTrigger value="duty" className="flex-1 text-xs">Dežurstva</TabsTrigger>
             <TabsTrigger value="transport" className="flex-1 text-xs">Prijevoz</TabsTrigger>
