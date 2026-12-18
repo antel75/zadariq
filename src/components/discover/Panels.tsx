@@ -47,6 +47,7 @@ const cities = [
   ['/ev-chargers', 'Punjači'],
   ['/public-services', 'Javne službe'],
   ['/emergency', 'Hitne službe'],
+  ['/emergency#avd', 'Defibrilatori na Poluotoku'],
 ];
 
 function Share({ item }: { item: Story }) {

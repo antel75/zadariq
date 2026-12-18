@@ -15,6 +15,8 @@ Izbor počinje pitanjem što čitatelj može korisno napraviti s informacijom. M
 
 ## Jutarnji odabir
 
+Za kratke naslove u rubrici Zadar danas primijeni [zasebnu provjeru izvora, privatnosti i isteka](JUTARNJI_IZBOR.md). Za trajne priče ostaju obvezni izvori izvan društvenih mreža.
+
 Naslovnica izdvaja jedno otkriće i dva prijedloga za listanje. Ostatak se može pretražiti i filtrirati. Pratimo tri izvora ideja.
 
 - **Ideje za provjeru.** Javna rasprava ili dobrovoljna dojava može biti povod za istraživanje. Novu priču pišemo svojim riječima na temelju neovisno provjerenih javnih izvora. Izostavljamo identitet autora, osobne anegdote, komentare, snimke zaslona te poveznice na objave, grupe i profile.

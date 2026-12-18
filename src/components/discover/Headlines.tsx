@@ -1,7 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useSearchParams, Link } from 'react-router-dom';
 import {
-  ArrowUpRight, ArrowRight, BusFront, ChevronRight, CalendarHeart, Sun, Trophy, Ship, CloudSun, X, Clapperboard,
+  ArrowUpRight, ArrowRight, BusFront, ChevronRight, CalendarHeart, Sun, Trophy, Ship, CloudSun, X, Clapperboard, Sparkles, HeartPulse, MapPin,
 } from 'lucide-react';
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { ShareAction } from '@/components/ShareAction';
@@ -9,6 +9,7 @@ import { useLocalWarnings, useWeather } from '@/hooks/useWeather';
 import { checkedEvents } from '@/data/events';
 import { zagrebDate } from '@/lib/radar/calendar';
 import { adventHeadlines } from '@/lib/headlines/advent';
+import { editorialHeadlines } from '@/lib/headlines/editorial';
 import { loadSailings, sailingHeadlines } from '@/lib/headlines/sailings';
 import { loadSports, sportHeadlines } from '@/lib/headlines/sport';
 import { sunHeadlines } from '@/lib/headlines/sun';
@@ -19,6 +20,8 @@ import type { Headline } from '@/lib/headlines/types';
 import './Headlines.css';
 
 const topics = {
+  discovery: [Sparkles, 'Vrijedi otkriti', 'Pogledaj detalje'],
+  service: [HeartPulse, 'Dobro je znati', 'Saznaj više'],
   sea: [Ship, 'Plovidba', 'Red plovidbe'],
   weather: [CloudSun, 'Vrijeme', 'Prognoza po satima'],
   sport: [Trophy, 'Sport', 'Gradski vodič'],
@@ -47,6 +50,7 @@ function useSelection() {
   });
   const advent = adventHeadlines(now);
   const { top, all } = selectHeadlines([
+    ...editorialHeadlines(now),
     ...sailingHeadlines(ships.data, now), ...weatherHeadlines({ forecast, ...warnings }, now),
     ...sportHeadlines(sport.data, now), ...sunHeadlines(now), ...nightHeadlines(now), ...watchHeadlines(now),
     ...(advent.length ? advent : freeEvent(checkedEvents, now)),
@@ -76,6 +80,7 @@ function Heading({ item, count, open }: { item: Headline; count: number; open: (
 
 function Story({ item, now }: { item: Headline; now: Date }) {
   const [Icon, , linkText] = topics[item.topic];
+  const editorial = item.topic === 'discovery' || item.topic === 'service';
   const stamp = item.checkedAt && zagrebDate(new Date(item.checkedAt)) === zagrebDate(now)
     ? 'Danas u ' + time.format(item.checkedAt)
     : item.checkedAt ? date.format(item.checkedAt) + ' u ' + time.format(item.checkedAt) : null;
@@ -85,13 +90,16 @@ function Story({ item, now }: { item: Headline; now: Date }) {
     </div>
     <h3>{item.title}</h3>
     <p>{item.detail}</p>
+    {item.lines && <ul className="iq-brief-lines">{item.lines.map(line => <li key={line}>{line}</li>)}</ul>}
     <a className="iq-brief-source" href={item.url} target="_blank" rel="noopener noreferrer">
       {item.source} <ArrowUpRight size={15} aria-hidden />
     </a>
     <div className="iq-brief-options">
-      <Link to={item.path}>{linkText} <ArrowRight size={15} aria-hidden /></Link>
-      <ShareAction path={'/?naslov=' + item.id} title={item.title}
-        text={[date.format(now) + ' · ZadarIQ', item.title, item.detail].join('\n')} />
+      {item.map ? <a href={'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(item.map.join(','))}
+        target="_blank" rel="noopener noreferrer"><MapPin size={16} aria-hidden /> Otvori na karti</a>
+        : item.path && <Link to={item.path}>{item.action || linkText} <ArrowRight size={15} aria-hidden /></Link>}
+      <ShareAction path={item.path === '/emergency#avd' ? item.path : '/?naslov=' + item.id} title={item.title}
+        text={[editorial ? 'ZadarIQ' : date.format(now) + ' · ZadarIQ', item.title, item.detail, ...(item.lines || [])].join('\n')} />
     </div>
   </section>;
 }

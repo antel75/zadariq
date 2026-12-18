@@ -1,0 +1,29 @@
+[
+  {
+    "id": "izbor-vidikovac-2026",
+    "topic": "discovery",
+    "title": "Advent na Vidikovcu uz besplatnu hranu i piće",
+    "detail": "Ulica Mile Gojsalić 12, kod Mjesnog odbora Vidikovac. Udruga časti hranom i pićem. Tko želi, može ostaviti dobrovoljni prilog na kućici.",
+    "schedule": [
+      ["2026-12-19", "Subota 19. 12. od 16 sati · Otvaranje"],
+      ["2026-12-20", "Nedjelja 20. 12. od 16 sati · Djed Mraz dolazi u 17 sati"],
+      ["2026-12-21", "Ponedjeljak 21. 12. od 17 sati · Adventsko druženje"]
+    ],
+    "source": "Najava udruge UDDK Vidikovac",
+    "url": "https://www.facebook.com/100081709490716/posts/pfbid0ti2zTigVoqbdx67GJrHmp3iqFvYJ9LAHb8zYA47xm15h4R9FQsN3vH999pMhqZ88l/",
+    "map": [44.137368, 15.238829],
+    "checkedAt": "2026-12-18T09:33:03Z",
+    "expiresAt": "2026-12-21T16:00:00Z"
+  },
+  {
+    "id": "izbor-avd-poluotok",
+    "topic": "service",
+    "title": "Gdje su četiri defibrilatora na Poluotoku?",
+    "detail": "Grad Zadar potvrdio je postavljanje uređaja 1. prosinca. Navedeni su orijentiri. Točan položaj ormarića i trenutačna dostupnost nisu potvrđeni.",
+    "source": "Grad Zadar · 1. 12. 2026.",
+    "url": "https://www.grad-zadar.hr/vijest/opce-vijesti-28/odrzan-kolegij-gradonacelnika-vise-od-23-tisuce-eura-potpore-za-deset-otocnih-poduzetnika-10188.html",
+    "path": "/emergency#avd",
+    "checkedAt": "2026-12-18T09:33:03Z",
+    "expiresAt": "2026-12-25T23:00:00Z"
+  }
+]

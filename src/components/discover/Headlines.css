@@ -13,6 +13,11 @@
 .iq-brief-icon {display:grid;place-items:center;width:40px;height:40px;color:var(--pine);background:#e2eee8;border-radius:50%}
 .iq-brief-row[data-topic=sun] .iq-brief-icon,.iq-brief-row[data-topic=event] .iq-brief-icon {background:#ffe9a1;color:#714007}
 .iq-brief-row[data-topic=weather] .iq-brief-icon {color:#245673;background:#dfedf4}
+.iq-brief-row[data-topic=discovery] .iq-brief-icon {background:var(--sun);color:#403106}
+.iq-brief-row[data-topic=service] .iq-brief-icon {background:#d6efe8;color:#10584a}
+.iq-brief-lines {margin:14px 0 6px;padding:4px 14px;background:#eff5f1;color:#154e43;border-radius:14px}
+.iq-brief-lines li {font-size:14px;font-weight:690;padding:9px 0;line-height:1.45}
+.iq-brief-lines li+li {border-top:1px solid #d5e5dd}
 .iq-brief-row[data-important] .iq-brief-icon {background:#ffe2d8;color:#963716}
 .iq-brief-row[data-important] .iq-brief-subject {color:#963716}
 .iq-brief-subject,.iq-brief-story-meta {font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.4;text-transform:uppercase;color:var(--pine)}

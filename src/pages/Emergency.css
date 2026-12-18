@@ -1,0 +1,57 @@
+.emergency-avd {
+  margin-top: 24px;
+  padding: clamp(16px, 2.4vw, 26px);
+  background: hsl(var(--card));
+  border: 1px solid var(--line);
+  border-radius: var(--city-radius);
+  scroll-margin-top: 16px;
+}
+.emergency-avd:focus-visible {outline: 2px solid var(--pine); outline-offset: 3px}
+.emergency-avd :is(.avd-heading, .avd-calls, .avd-actions, a, li) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.emergency-avd svg {flex: none}
+.emergency-avd .avd-heading svg {color: var(--pine)}
+.emergency-avd .avd-calls {margin-top: 16px}
+.emergency-avd .avd-calls a {
+  background: #b42d25;
+  color: white;
+  justify-content: center;
+  width: min(112px, 50%);
+  min-height: 44px;
+  border-radius: 30px;
+  font-size: 19px;
+  font-weight: 800;
+}
+.emergency-avd .avd-calls a:hover {background: #95271e}
+.emergency-avd ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr));
+  gap: 0 30px;
+  margin-block: 18px 12px;
+}
+.emergency-avd li {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 720;
+  line-height: 1.4;
+}
+.emergency-avd li span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  color: var(--pine);
+  background: color-mix(in srgb, var(--pine) 10%, hsl(var(--card)));
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 800;
+}
+.emergency-avd p {color: var(--faint); font-size: 14px; line-height: 1.55}
+.emergency-avd .avd-actions {justify-content: space-between; flex-wrap: wrap; margin-top: 12px; row-gap: 4px}
+.emergency-avd .avd-actions a {color: var(--pine); font-size: 14px; font-weight: 750; gap: 4px; min-height: 40px}
+.emergency-avd .avd-actions a:hover {text-decoration: underline; text-underline-offset: 3px}

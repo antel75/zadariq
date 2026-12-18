@@ -1,6 +1,6 @@
 import type { Plugin } from 'vite';
 import { stories, type Story } from '../src/lib/discover/stories';
-import { assertLunchReview, assertStoryReview } from './otkrica/review';
+import { assertEditorialReview, assertLunchReview, assertStoryReview } from './otkrica/review';
 import { films } from '../src/lib/watch/films';
 import { series } from '../src/lib/watch/series';
 
@@ -17,6 +17,7 @@ for (const item of [...films, ...series]) {
 for(const [path,title,summary,image] of [
   ['/gledaj','Što gledati večeras?', 'Filmovi i serije kod kuće ili kino u Zadru. Odaberi prema vremenu i raspoloženju.', 'zadar'],
   ['/marenda','Gdje na marendu u Zadru i okolici?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
+  ['/emergency','Hitne službe i defibrilatori u Zadru','Hitni brojevi i četiri lokacije defibrilatora na zadarskom Poluotoku.','zadar'],
   ['/izleti','Gdje na izlet iz Zadra?','Tri ideje za ovaj tjedan, s polazištima i prijedlozima za put.','izleti'],
   ['/puls','Puls grada','Kakva je gužva? Pogledaj svježe dojave i javi kako je u tvom dijelu Zadra.','zadar'],
   ['/radar','Radar Zadar','Pogledaj što radi u nedjelju, odaberi vrijeme dolaska i pronađi najbližu poslovnicu.','zadar'],
@@ -61,6 +62,7 @@ export function storyCards(): Plugin {
     configResolved(config) {
       if (config.command === 'build') {
         assertStoryReview();
+        assertEditorialReview();
         assertLunchReview();
       }
     },

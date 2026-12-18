@@ -1,8 +1,29 @@
 # Otkrića uz jutarnju kavu
 
-Urednički pokus za ZadarIQ. U 7:30 po vremenu Zagreba lokalni zadatak u Codexu počinje pregled. Završava privatnim izborom u istom razgovoru. O objavi na portalu odlučuje urednik. Codex na ovom Macu, pristup projektu i mreža potrebni su za puni prolaz.
+Svakog dana u 7:30 po Zagrebu Codex priprema do tri prijedloga za privatni razgovor. Kao urednik smije odmah objaviti samo ono što nakon vlastite provjere ocijeni iznimno korisnim. Moguće je jutro bez objave. Prije pretrage primijeni [urednička pravila ZadarIQ-a](OTKRICA.md). Dnevnu provjeru i objavu marendi vode zasebni zadaci.
 
-Prije pretrage primijeni [urednička pravila ZadarIQ-a](OTKRICA.md). Traži koristan, provjerljiv povod za odluku i izostavi politiku, tračeve, privatne priče i svjetonazorske prijepore. Jutarnji izbor ostaje privatan. Dnevnu provjeru i objavu marendi vode zasebni zadaci.
+Za uredničku provjeru i izradu novog izdanja lokalni Mac treba biti budan, s pokrenutim Codexom i mrežom. Potrebni su pristup projektu i GitHubu, a za privatni izvještaj prijava u pregledniku. Već objavljena stranica i istek kartica u pregledniku rade i kad je Mac ugašen.
+
+## Facebook kao izvor novih ideja
+
+U 6:40 po Zagrebu Muse pretražuje izvorne javne stranice poslovnih subjekata, ustanova i organizatora. Počinje bez imena poduzeća ili proizvoda. Prvo traži izvan događanja i redovnih popusta. Svaki dan promijeni način traženja. Zanimljivi su, primjerice, novi pristup ranije nedostupnoj usluzi, dodatni termin zbog interesa ili neuobičajena promjena uvjeta. Pokrij Zadar i okolicu pa mijenjaj udaljenije krajeve. Za ponudu daleko od Zadra provjeri isplati li se samo usput. Od najviše pet različitih tragova samo jedan može biti uobičajena kalendarska najava.
+
+U 7:30 Codex uspoređuje neovisni web izbor s današnjim izvještajem u zasebnom razgovoru Musea. Adresa razgovora ostaje samo u lokalnom zadatku. Ne spremaj je u repozitorij. Usporedi s [kalendarom](../src/data/events/calendar.json), temama u `src/lib/headlines`, pričama i posljednjih 30 dana prijedloga. Već zabilježeno vrijedi ponoviti ako nova činjenica stvarno mijenja plan. Ne objavljuj reakcije ni broj komentara kao dokaz popularnosti. Izostavi grupe, osobne profile i komentare.
+
+Otvori izvornu javnu objavu, provjeri organizatora, vrijeme, lokaciju, uvjete i naknadne izmjene. Traži i službeni izvor izvan mreže. Za vlastiti program organizatora može poslužiti njegova datirana javna objava ako su identitet organizacije i lokacija dodatno provjereni. Za javnu sigurnost, promet i zdravlje koristi nadležnu službu. Bez nagađanja o dostupnosti ili koordinatama. Ako nema pristupa ili izvještaj nema današnji datum, nastavi drugim izvorima i navedi ograničenje. Zabilježi odakle je stigao prvi trag samo u privatni zapis. Najviše jedna redovna kalendarska najava u cijelom izboru.
+
+## Objavljivanje u rubrici Zadar danas
+
+1. Provjeri stanje na GitHubu i radi na aktualnoj verziji produkcijske grane. Provjeri i već aktivne zapise u [izdvojeno.json](../src/data/izdvojeno.json). Prikaži najbolji važeći naslov svake teme prvi. Isti se tip prikazuje u jednome retku s mogućnošću otvaranja ostalih prijedloga. Upozorenja višeg prioriteta zadržavaju prednost.
+2. Nakon pregleda dodaj samo odabrane zapise. Koristi stabilan jedinstveni `izbor-…` ID, temu `discovery` ili `service`, samostalan naslov, kratke provjerene činjenice i javni izvor. Navedi stvarni `checkedAt` i urednički rok `expiresAt` kao UTC sa sekundama i oznakom Z. U rasporedu je datum lokalni po Zagrebu. Po isteku zadnjeg potvrđenog početka makni najavu ako završetak nije poznat. Uvrsti samo provjerene koordinate ili postojeću internu putanju.
+3. Dopuštena je izravna poveznica na konkretnu javnu objavu Facebook stranice provjerene organizacije, bez komentara ili parametara. Tek nakon neovisne provjere dodaj broj i javni naziv organizacije u [popis stranica](../scripts/otkrica/editorial-pages.json) ako je potrebno. Pripadnost popisu ne potvrđuje pojedinačnu ponudu. Za trajne priče i dalje vrijede zasebna pravila.
+4. Nakon čitanja konačnog teksta i izvora izračunaj kontrolni zbroj samo tog zapisa. U primjeru zamijeni zadnji argument stvarnim ID-jem. U [reviewed.json](../scripts/otkrica/reviewed.json) dodaj ili ažuriraj isključivo odgovarajući ključ `naslov/<id>`. Izmjena sadržaja ili produljenje roka zahtijeva ponovnu provjeru.
+
+```sh
+node --input-type=module -e 'import {editorialPicks} from "./src/lib/headlines/editorial.ts"; import {editorialDigest} from "./scripts/otkrica/review.ts"; console.log(editorialDigest(editorialPicks.find(p=>p.id===process.argv[1])))' izbor-primjer
+```
+
+5. Provedi testove, provjeru tipova i izgradnju. Pregledaj karticu i dijeljenu poveznicu na mobitelu i računalu. Usporedi promjene s aktualnim `main`, uključujući eventualne paralelne izmjene marendi. Objavi samo odobreni sadržaj bez prepisivanja drugih promjena. Potvrdi Vercel READY za isti commit i otvori objavljene poveznice na www.zadariq.city. Odvoji objavljeno od privatnih prijedloga. Ako provjera ili objava zapne, navedi što nedostaje. Bez promjena aplikacije, baze, postavki, poruka ili društvenih objava.
 
 ## Granica privatnosti
 

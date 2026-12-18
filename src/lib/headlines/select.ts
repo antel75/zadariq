@@ -46,7 +46,8 @@ export function selectHeadlines(candidates: Headline[], now: Date) {
     h.priority >= 50 && h.priority <= 100 && Number.isFinite(h.expiresAt) && h.expiresAt > now.getTime() &&
     (h.checkedAt === undefined || (Number.isFinite(h.checkedAt) && h.checkedAt <= now.getTime() + 60_000)) &&
     /^[a-z0-9._-]{1,125}$/i.test(h.id) && /^https:\/\/[a-z0-9.-]+\//i.test(h.url) &&
-    /^\/[a-z0-9]/i.test(h.path)).sort((a,b) => b.priority - a.priority);
+    (/^\/[a-z0-9]/i.test(h.path) || (h.path === '' && (h.topic === 'discovery' || h.topic === 'service'))))
+    .sort((a,b) => b.priority - a.priority);
   const seen = new Set<string>();
   const all = sorted.filter(item => {
     if (seen.has(item.id) || seen.has(item.topic + ':' + item.title)) return false;
@@ -58,6 +59,7 @@ export function selectHeadlines(candidates: Headline[], now: Date) {
   const top = unique.slice(0, 5);
   // Keep the day's outing in reach when many unrelated sources are busy.
   const advent = unique.find(h => h.id.startsWith('advent-'));
-  if (advent && !top.includes(advent) && top[4].priority < 90) top[4] = advent;
+  if (advent && !top.includes(advent) && top[4].priority < 90 &&
+    top[4].topic !== 'discovery' && top[4].topic !== 'service') top[4] = advent;
   return { top, all };
 }
