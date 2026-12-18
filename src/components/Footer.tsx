@@ -4,7 +4,7 @@ import { radarLinks, isDiscovery } from '@/lib/discover/guide';
 
 export function Footer() {
   const { pathname } = useLocation();
-  const photoPage = /^\/(pozadine|autori)\/?$/.test(pathname);
+  const photoPage = /^\/(pozadine|autori)(?:\/|$)/.test(pathname);
   return (
     <footer className="iq-footer">
       <div className="iq-wrap">

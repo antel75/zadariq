@@ -102,6 +102,7 @@ const App = () => (
                   <Route path="/events" element={<Events />} />
                   <Route path="/marenda" element={<Marenda />} />
                   <Route path="/pozadine" element={<Pozadine />} />
+                  <Route path="/pozadine/:photoId" element={<Pozadine />} />
                   <Route path="/autori" element={<Autori />} />
                   <Route path="/puls" element={<Puls />} />
                   <Route path="/izleti" element={<Izleti />} />

@@ -4,6 +4,7 @@
 import { readFileSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import { stories } from "../src/lib/discover/stories";
+import { launchPhotos, photoPath } from "../src/lib/photos/collection";
 
 const BASE_URL = "https://www.zadariq.city";
 const SUPABASE_URL = "https://yxfaovaigwdbziewnppx.supabase.co";
@@ -13,6 +14,7 @@ interface Entry { path: string; changefreq?: string; priority?: string; }
 
 const staticEntries: Entry[] = [
   { path: "/pozadine", changefreq: "weekly", priority: "0.8" },
+  ...launchPhotos.map(item=>({path:photoPath(item.id),changefreq:'monthly',priority:'0.7'})),
   { path: "/", changefreq: "hourly", priority: "1.0" },
   { path: "/grad", changefreq: "hourly", priority: "0.9" },
   { path: "/radar", changefreq: "daily", priority: "0.9" },

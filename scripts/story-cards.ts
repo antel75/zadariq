@@ -3,6 +3,7 @@ import { stories, type Story } from '../src/lib/discover/stories';
 import { assertEditorialReview, assertLunchReview, assertStoryReview } from './otkrica/review';
 import { films } from '../src/lib/watch/films';
 import { series } from '../src/lib/watch/series';
+import { launchPhotos, photoPath } from '../src/lib/photos/collection';
 
 type Card = Pick<Story,'title'|'summary'|'image'> & {path:string};
 const byPath = new Map<string, Card>();
@@ -15,7 +16,7 @@ for (const item of [...films, ...series]) {
   byPath.set(path, { path, title: item.title, summary: item.hook, image: 'zadar' });
 }
 for(const [path,title,summary,image] of [
-  ['/pozadine','Zadar na ekranu','Odaberi pozadinu za mobitel i računalo ili pokreni čuvar zaslona u pregledniku.','zadar'],
+  ['/pozadine','Zadar na ekranu','Poklon tjedna na ZadarIQ-u. Besplatno preuzmi pozadinu za mobitel ili računalo, bez prijave.','zadar'],
   ['/gledaj','Što gledati večeras?', 'Filmovi i serije kod kuće ili kino u Zadru. Odaberi prema vremenu i raspoloženju.', 'zadar'],
   ['/marenda','Gdje na marendu u Zadru i okolici?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
   ['/emergency','Hitne službe i defibrilatori u Zadru','Hitni brojevi i četiri lokacije defibrilatora na zadarskom Poluotoku.','zadar'],
@@ -26,6 +27,10 @@ for(const [path,title,summary,image] of [
   ['/prognoza','Prognoza za Zadar','Kad će kiša, kako puše i kad je najbolje prošetati uz more?','zadar'],
   ['/grad','Gradski vodič za Zadar','Radno vrijeme, dežurstva, događanja i prognoza na jednom mjestu.','zadar'],
 ] as const) byPath.set(path,{path,title,summary,image});
+for (const item of launchPhotos) {
+  const path=photoPath(item.id);
+  byPath.set(path, {path,title:item.title,summary:item.story+' Besplatno preuzmi pozadinu za računalo ili mobitel.',image:item.id});
+}
 
 function escapeHtml(text: string) {
   return text
@@ -40,7 +45,8 @@ function withStory(html: string, story: Card) {
   const url = 'https://www.zadariq.city' + story.path;
   const title = escapeHtml(story.title + ' · ZadarIQ');
   const description = escapeHtml(story.summary);
-  const image = 'https://www.zadariq.city/otkrica/' + escapeHtml(story.image) + '.jpg';
+  const cover = story.path === '/pozadine' ? launchPhotos[0] : launchPhotos.find(p=>photoPath(p.id)===story.path);
+  const image = 'https://www.zadariq.city' + (cover?.preview ?? '/otkrica/'+escapeHtml(story.image)+'.jpg');
   return html
     .replace(/<title data-rh="true">.*?<\/title>/, () => `<title data-rh="true">${title}</title>`)
     .replace(/(rel="canonical" href=")[^"]*/g, (_, prefix) => prefix + url)

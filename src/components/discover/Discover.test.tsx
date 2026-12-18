@@ -2,22 +2,37 @@ import { fireEvent, render, screen, within } from '@testing-library/react';
 import { HelmetProvider } from 'react-helmet-async';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import Discover from '@/pages/Discover';
+import { featured } from '@/lib/discover/stories';
+import type { GalleryEntry } from '@/lib/photos/client';
 
 // Network-backed headlines have their own integration suite.
 vi.mock('./Headlines', () => ({ default: () => null }));
+const gallery = vi.hoisted(() => vi.fn());
+vi.mock('@/lib/photos/client', () => ({ getGallery: gallery }));
+vi.mock('@/lib/photos/collection', async importOriginal => ({
+  ...await importOriginal<typeof import('@/lib/photos/collection')>(), launchPhotos:[],
+}));
+
+const gift: GalleryEntry = {
+  id:'riva', title:'Na rivi', author:'Probni autor', desktop:'/1.jpg', mobile:'/2.jpg',
+  story:'', publishedAt:new Date().toISOString(), portfolio:null,
+};
 
 function show(page = '/') {
   render(
-    <HelmetProvider>
-      <MemoryRouter initialEntries={[page]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
-        <Routes>
-          <Route path="/" element={<Discover />} />
-          <Route path="/otkrice/:slug" element={<Discover />} />
-          <Route path="/spremljeno" element={<Discover />} />
-        </Routes>
-      </MemoryRouter>
-    </HelmetProvider>,
+    <QueryClientProvider client={new QueryClient()}>
+      <HelmetProvider>
+        <MemoryRouter initialEntries={[page]} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+          <Routes>
+            <Route path="/" element={<Discover />} />
+            <Route path="/otkrice/:slug" element={<Discover />} />
+            <Route path="/spremljeno" element={<Discover />} />
+          </Routes>
+        </MemoryRouter>
+      </HelmetProvider>
+    </QueryClientProvider>
   );
 }
 
@@ -25,6 +40,45 @@ describe('Otkrića u pregledniku', () => {
   beforeEach(() => {
     localStorage.clear();
     window.scrollTo = vi.fn();
+    gallery.mockResolvedValue([]);
+  });
+
+  it('nema praznog slajda ako nema darovane pozadine', () => {
+    show();
+    expect(screen.getByRole('link', {name:'Istraži rutu'})).toBeVisible();
+    expect(screen.getAllByRole('button', {name:/^Prikaži · /})).toHaveLength(featured.length);
+  });
+
+  it('stavlja poklon na prvo mjesto i zadržava otkrića dostupna strelicama i dodirom', async () => {
+    gallery.mockResolvedValue([gift]);
+    show();
+    const carousel = screen.getByRole('region', {name:'Izdvojena otkrića'});
+    const hit = within(carousel);
+    expect(await hit.findByRole('heading', {name:gift.title})).toBeVisible();
+    expect(hit.getAllByRole('button', {name:/^Prikaži · /})).toHaveLength(featured.length + 1);
+    expect(hit.getByRole('button', {name:/^Prikaži · Pozadina/})).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('heading',{name:featured[0].title,level:3})).toBeVisible();
+    fireEvent.click(hit.getByRole('button', {name:'Sljedeće otkriće'}));
+    expect(hit.getByRole('link',{name:'Istraži rutu'})).toHaveAttribute('href','/otkrice/put-do-udina');
+    expect(screen.queryByRole('heading',{name:featured[0].title,level:3})).toBeNull();
+    fireEvent.touchStart(carousel, {touches:[{clientX:12}]});
+    fireEvent.touchEnd(carousel, {changedTouches:[{clientX:186}]});
+    expect(hit.getByText('Poklon tjedna')).toBeVisible();
+    fireEvent.click(hit.getByRole('button', {name:'Prethodno otkriće'}));
+    expect(hit.getByRole('button', {name:'Prikaži · '+featured[featured.length - 1].title})).toHaveAttribute('aria-pressed','true');
+  });
+
+  it('uklanja neispravan format, a kada nema druge pozadine prikazuje priču', async () => {
+    gallery.mockResolvedValue([gift]);
+    show();
+    const carousel = screen.getByRole('region', {name:'Izdvojena otkrića'});
+    await screen.findByText('Poklon tjedna');
+    fireEvent.error(carousel.querySelector('img'));
+    expect(screen.queryByRole('button',{name:/Preuzmi za računalo/})).toBeNull();
+    expect(screen.getByRole('button',{name:/Preuzmi za mobitel/})).toBeVisible();
+    fireEvent.error(carousel.querySelector('img'));
+    expect(screen.getByRole('link',{name:'Istraži rutu'})).toBeVisible();
+    expect(screen.queryByText('Poklon tjedna')).toBeNull();
   });
 
   it('filtrira naslovnicu i uklanja spremljenu priču', () => {

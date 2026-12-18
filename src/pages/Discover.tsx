@@ -32,6 +32,9 @@ import { Panels, type Panel } from '@/components/discover/Panels';
 import { TripPlan } from '@/components/discover/TripPlan';
 import { Masthead } from '@/components/discover/Masthead';
 import { PhotoInvite } from '@/components/discover/PhotoInvite';
+import { previewSrc } from '@/lib/photos/weekly';
+import { useWallpapers } from '@/lib/photos/useWallpapers';
+import type { GalleryEntry } from '@/lib/photos/client';
 import { Footer } from '@/components/Footer';
 import '@/components/discover/Discover.css';
 
@@ -57,31 +60,9 @@ function Save({ item, actions }: { item: Story; actions: Actions }) {
   );
 }
 
-function Feature({
-  actions,
-  index,
-  setIndex,
-}: {
-  actions: Actions;
-  index: number;
-  setIndex: (next: number) => void;
-}) {
-  const x = useRef<number>();
-  const item = featured[index];
-  const change = (by: number) => setIndex((index + by + featured.length) % featured.length);
+function FeaturedStory({ item, actions }: { item: Story; actions: Actions }) {
   return (
-    <section
-      className="iq-hero"
-      aria-roledescription="vrtuljak"
-      aria-label="Izdvojena otkrića"
-      onTouchStart={(e) => {
-        x.current = e.touches[0].clientX;
-      }}
-      onTouchEnd={(e) => {
-        const delta = x.current - e.changedTouches[0].clientX;
-        if (Math.abs(delta) > 60) change(delta > 0 ? 1 : -1);
-      }}
-    >
+    <>
       <img className="iq-hero-cover" key={item.image} src={'/otkrica/' + item.image + '.jpg'} alt="" />
       <div className="iq-feature" aria-live="polite">
         <div className="iq-tag">
@@ -96,7 +77,7 @@ function Feature({
         <p>{item.summary}</p>
         <div className="iq-buttons">
           <Link className="iq-btn iq-yellow" state={{ fromFeed: true }} to={storyPath(item)}>
-            {index === 0 ? 'Istraži rutu' : 'Pogledaj otkriće'} <ArrowRight size={19} />
+            {item.slug === 'put-do-udina' ? 'Istraži rutu' : 'Pogledaj otkriće'} <ArrowRight size={19} />
           </Link>
           <Save item={item} actions={actions} />
           <button aria-label="Pošalji ekipi" className="iq-round" onClick={() => actions.share(item)}>
@@ -108,27 +89,74 @@ function Feature({
         <MapPin size={16} />
         {item.location}
       </div>
-      <div className="iq-hero-controls">
-        <div className="iq-dots">
-          {featured.map((f, i) => (
-            <button
-              key={f.slug}
-              aria-label={'Prikaži · ' + f.title}
-              onClick={() => setIndex(i)}
-              aria-pressed={index === i}
-            >
-              <span />
+    </>
+  );
+}
+
+function availableGift(shot: GalleryEntry | undefined, broken: string[]) {
+  if (!shot) return;
+  const desktop = broken.includes(previewSrc(shot, 'desktop')) ? null : shot.desktop;
+  const mobile = broken.includes(previewSrc(shot, 'mobile')) ? null : shot.mobile;
+  if (desktop || mobile) return { ...shot, desktop, mobile };
+}
+
+function Home({ actions }: { actions: Actions }) {
+  const x = useRef<number>();
+  const { gift, archive, fallback } = useWallpapers();
+  const [broken, setBroken] = useState<string[]>([]);
+  const [chosen, setChosen] = useState<Story | null>(null);
+  const current = availableGift(gift, broken);
+  const wallpaper = current ?? availableGift(fallback, broken);
+  // Keep the selected story in view if a gift arrives or is withdrawn after initial load.
+  const slides = wallpaper ? [null, ...featured] : featured;
+  const index = Math.max(0, slides.indexOf(chosen));
+  const item = slides[index];
+  const change = (by: number) => setChosen(slides[(index + by + slides.length) % slides.length]);
+  return (
+    <>
+      <div className="iq-front">
+        <section
+          className={item ? 'iq-hero' : 'iq-hero iq-has-gift'}
+          aria-roledescription="vrtuljak"
+          aria-label="Izdvojena otkrića"
+          onTouchStart={(e) => {
+            x.current = e.touches[0].clientX;
+          }}
+          onTouchEnd={(e) => {
+            const delta = x.current - e.changedTouches[0].clientX;
+            if (Math.abs(delta) > 60) change(delta > 0 ? 1 : -1);
+          }}
+        >
+          {item ? <FeaturedStory item={item} actions={actions} /> : (
+            <PhotoInvite shot={wallpaper} archive={archive || !current}
+              onFailure={(src) => setBroken((previous) => [...previous, src])} />
+          )}
+          <div className="iq-hero-controls">
+            <div className="iq-dots">
+              {slides.map((slide, i) => (
+                <button
+                  key={slide?.slug ?? 'pozadine'}
+                  aria-label={'Prikaži · ' + (slide?.title ?? 'Pozadina za preuzimanje')}
+                  onClick={() => setChosen(slide)}
+                  aria-pressed={index === i}
+                >
+                  <span />
+                </button>
+              ))}
+            </div>
+            <button className="iq-round" aria-label="Prethodno otkriće" onClick={() => change(-1)}>
+              <ChevronLeft />
             </button>
-          ))}
-        </div>
-        <button className="iq-round" aria-label="Prethodno otkriće" onClick={() => change(-1)}>
-          <ChevronLeft />
-        </button>
-        <button className="iq-round" aria-label="Sljedeće otkriće" onClick={() => change(1)}>
-          <ChevronRight />
-        </button>
+            <button className="iq-round" aria-label="Sljedeće otkriće" onClick={() => change(1)}>
+              <ChevronRight />
+            </button>
+          </div>
+        </section>
+        <Suspense fallback={null}><Headlines /></Suspense>
       </div>
-    </section>
+      <GuideNav radar />
+      <Feed actions={actions} savedOnly={false} highlighted={item} />
+    </>
   );
 }
 
@@ -173,14 +201,13 @@ function Tile({ item, actions }: { item: Story; actions: Actions }) {
   );
 }
 
-function Feed({ actions, savedOnly }: { actions: Actions; savedOnly: boolean }) {
+function Feed({ actions, savedOnly, highlighted }: { actions: Actions; savedOnly: boolean; highlighted?: Story }) {
   const [params, setParams] = useSearchParams();
-  const [index, setIndex] = useState(0);
   const active = sections.find((s) => s === params.get('rubrika')) || 'Sve';
   const navigate = useNavigate();
   const items = savedOnly ? actions.saved.map((slug) => stories.find((s) => s.slug === slug)) : stories;
   const list = findStories(items, active, '').filter(
-    (s) => savedOnly || active !== 'Sve' || s !== featured[index],
+    (s) => savedOnly || active !== 'Sve' || s !== highlighted,
   );
   const select = (tab: Section) => setParams(tab === 'Sve' ? {} : { rubrika: tab }, { replace: true });
   function surprise() {
@@ -189,73 +216,61 @@ function Feed({ actions, savedOnly }: { actions: Actions; savedOnly: boolean }) 
     navigate(storyPath(choice[Math.floor(Math.random() * choice.length)]), { state: { fromFeed: true } });
   }
   return (
-    <>
-      {!savedOnly && <div className="iq-front">
-        <Feature actions={actions} index={index} setIndex={setIndex} />
-        <Suspense fallback={null}><Headlines /></Suspense>
-      </div>}
-      {!savedOnly && (
-        <>
-          <GuideNav radar />
-          <PhotoInvite />
-        </>
-      )}
-      <section className="iq-feed">
-        <div className="iq-feed-head">
-          {savedOnly ? (
-            <h1>Spremljeno</h1>
-          ) : (
-            <h2>
-              Vrijedi otkriti<span>.</span>
-            </h2>
-          )}
-          {!savedOnly && list.length > 0 && (
-            <button className="iq-surprise" onClick={surprise}>
-              <Shuffle size={18} />
-              Iznenadi me
-            </button>
-          )}
-        </div>
-        {savedOnly && (
-          <p className="iq-fine">
-            Tvoja otkrića na ovom uređaju. Željene cijene pronađi u{' '}
-            <Link to="/cijene?moje=1">Mojim cijenama</Link>.
-          </p>
-        )}
-        {items.length > 0 && (
-          <div className="iq-filters" role="group" aria-label="Kategorije">
-            {sections.map((s, i) => {
-              const Icon = sectionIcons[i];
-              if (savedOnly && i > 0 && !items.some((item) => item.section === s)) return null;
-              return (
-                <button key={s} onClick={() => select(s)} aria-pressed={s === active}>
-                  {Icon && <Icon size={16} />}
-                  {s}
-                </button>
-              );
-            })}
-          </div>
-        )}
-        {list.length ? (
-          <div className="iq-grid">
-            {list.map((s) => (
-              <Tile key={s.slug} item={s} actions={actions} />
-            ))}
-          </div>
+    <section className="iq-feed">
+      <div className="iq-feed-head">
+        {savedOnly ? (
+          <h1>Spremljeno</h1>
         ) : (
-          <div className="iq-blank">
-            <Bookmark size={36} />
-            <h2>
-              {items.length ? 'U ovoj kategoriji nema spremljenih otkrića' : 'Još nema spremljenih otkrića'}
-            </h2>
-            <p>Dodirni oznaku na fotografiji da ti otkriće ostane pri ruci.</p>
-            <Link className="iq-btn iq-yellow" to={items.length ? '/spremljeno' : '/'}>
-              {items.length ? 'Sva spremljena' : 'Istraži otkrića'} <ArrowRight size={18} />
-            </Link>
-          </div>
+          <h2>
+            Vrijedi otkriti<span>.</span>
+          </h2>
         )}
-      </section>
-    </>
+        {!savedOnly && list.length > 0 && (
+          <button className="iq-surprise" onClick={surprise}>
+            <Shuffle size={18} />
+            Iznenadi me
+          </button>
+        )}
+      </div>
+      {savedOnly && (
+        <p className="iq-fine">
+          Tvoja otkrića na ovom uređaju. Željene cijene pronađi u{' '}
+          <Link to="/cijene?moje=1">Mojim cijenama</Link>.
+        </p>
+      )}
+      {items.length > 0 && (
+        <div className="iq-filters" role="group" aria-label="Kategorije">
+          {sections.map((s, i) => {
+            const Icon = sectionIcons[i];
+            if (savedOnly && i > 0 && !items.some((item) => item.section === s)) return null;
+            return (
+              <button key={s} onClick={() => select(s)} aria-pressed={s === active}>
+                {Icon && <Icon size={16} />}
+                {s}
+              </button>
+            );
+          })}
+        </div>
+      )}
+      {list.length ? (
+        <div className="iq-grid">
+          {list.map((s) => (
+            <Tile key={s.slug} item={s} actions={actions} />
+          ))}
+        </div>
+      ) : (
+        <div className="iq-blank">
+          <Bookmark size={36} />
+          <h2>
+            {items.length ? 'U ovoj kategoriji nema spremljenih otkrića' : 'Još nema spremljenih otkrića'}
+          </h2>
+          <p>Dodirni oznaku na fotografiji da ti otkriće ostane pri ruci.</p>
+          <Link className="iq-btn iq-yellow" to={items.length ? '/spremljeno' : '/'}>
+            {items.length ? 'Sva spremljena' : 'Istraži otkrića'} <ArrowRight size={18} />
+          </Link>
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -488,8 +503,10 @@ export default function Discover() {
           <Suspense fallback={<div className="iq-blank">Učitavanje cijena…</div>}>
             <Prices key={new URLSearchParams(search).get('q') ?? ''} />
           </Suspense>
+        ) : savedOnly ? (
+          <Feed actions={actions} savedOnly />
         ) : !slug ? (
-          <Feed actions={actions} savedOnly={savedOnly} />
+          <Home actions={actions} />
         ) : item ? (
           <Detail key={item.slug} item={item} actions={actions} />
         ) : (

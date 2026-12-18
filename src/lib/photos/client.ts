@@ -1,7 +1,8 @@
 
 export type GalleryEntry = {
   id:string; title:string; story:string; author:string; portfolio:string|null;
-  desktop:string|null; mobile:string|null; publishedAt:string;
+  desktop:string|null; mobile:string|null; publishedAt:string; illustration?:boolean;
+  preview?:string; portrait?:string;
 };
 export type ReviewEntry = GalleryEntry & { status:'pending'|'published' };
 export type StudioData = {
