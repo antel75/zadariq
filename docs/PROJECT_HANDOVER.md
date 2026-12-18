@@ -6,6 +6,10 @@ Ovaj odjeljak ima prednost pred starijim bilješkama ispod. Dana 18. prosinca 20
 
 ### Foto urednik
 
+**Obavijesti su aktivne na produkciji od 18. prosinca 2026. u 23:03 po Zadru.** U izdanju `d70f827` poslan je jedan test iz Lovable Clouda kroz Vercel i Resend. Dostava je potvrđena u pristigloj pošti vlasnika u 23:02. Oba rasporeda su aktivna. Ranije upozorenje za ponedjeljak ostalo je u administraciji bez naknadnog slanja. Pri provjeri već aktivne integracije ne pozivati ponovno test niti mijenjati datum aktivacije.
+
+U Resend timu `antlucin` domena `zadariq.city` koristi Forge u Irskoj. Ključ „ZadarIQ - Foto urednik” ograničen je na slanje s te domene. U Cloudflareu su `send` → `send.forge.rmta.net` i `rsend` → `rsend-euw1.forge.rmta.net` zapisi CNAME s isključenim proxyjem. Prethodni MX i TXT za Amazon SES na `send` zamijenjeni su. Zadržani su postojeći DKIM na `resend._domainkey`, delegacija `mail` na Lovable i web na Vercelu. Potvrđena je dostava iz Foto urednika. Druge funkcije koje koriste staru postavku `RESEND_API_KEY` ostaju odvojene.
+
 Vlasnik je 18. prosinca 2026. odobrio samostalnu provjeru i odobravanje fotografija. Na HP-u je aktivan jedan zadatak „ZadarIQ · Foto urednik” u 08, 14 i 20 sati svakog dana po vremenu u Zadru. Potreban je prijavljen Windows korisnik, dostupan Codex i mreža. Dvojbe prijavljuje Anti u razgovoru na HP-u. Četvrtkom u 20 sati provjerava sljedeći ponedjeljak i nadoknađuje propušteno do nedjelje. Pri preseljenju ugasiti prethodni zadatak i provjeriti da postoji samo jedan aktivni pregled. [Postupak na Windowsima](../scripts/photos/FotoUrednik.md).
 
 - Lovable Cloud je jedini izvor odluka i rasporeda. U potvrđenom projektu prvo primijeniti `scripts/lovable/photos.sql`, zatim `scripts/lovable/photo-editor.sql`. Za postojeću verziju `cd74bee` provjeren je i postupni prijelaz bez ponovne instalacije, dodavanjem stupca `editor_hold` i ograničavanjem prikaza razloga u `iq_photos` na administratorski pregled prijava na čekanju. Provjeriti da urednički zahtjev bez ključa vraća 401. Sam Vercel ne primjenjuje te izmjene.
