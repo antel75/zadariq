@@ -40,7 +40,14 @@ it('uklanja pozivnicu iz adrese i čeka dvije jednake lozinke prije aktivacije',
   const code=await screen.findByLabelText('Jednokratni kod');
   expect(code).toHaveValue('probni-kod');
   expect(window.location.hash).toBe('');
-  const pass='samo za probu 123';
+  expect(screen.getByText(/najmanje 10 znakova/)).toBeVisible();
+  expect(screen.getByLabelText('Nova lozinka')).toHaveAttribute('minlength','10');
+  expect(screen.getByLabelText('Ponovi lozinku')).toHaveAttribute('minlength','10');
+  const pass='proba12345';
+  fireEvent.change(screen.getByLabelText('Nova lozinka'),{target:{value:pass.slice(1)}});
+  fireEvent.change(screen.getByLabelText('Ponovi lozinku'),{target:{value:pass.slice(1)}});
+  fireEvent.click(screen.getByRole('button',{name:'Aktiviraj račun'}));
+  expect(api.redeemInvite).not.toHaveBeenCalled();
   fireEvent.change(screen.getByLabelText('Nova lozinka'),{target:{value:pass}});
   fireEvent.change(screen.getByLabelText('Ponovi lozinku'),{target:{value:pass+'X'}});
   fireEvent.click(screen.getByRole('button',{name:'Aktiviraj račun'}));
@@ -60,6 +67,7 @@ it('obrađuje pozivnicu otvorenu u već učitanoj kartici prijave',async()=>{
   api.getStudio.mockResolvedValueOnce(null);
   display();
   await screen.findByLabelText('Korisničko ime');
+  expect(screen.getByLabelText('Lozinka')).toHaveAttribute('minlength','10');
   window.history.replaceState(null,'','/autori#poziv=naknadna-pozivnica');
   fireEvent(window,new HashChangeEvent('hashchange'));
   expect(await screen.findByLabelText('Jednokratni kod')).toHaveValue('naknadna-pozivnica');

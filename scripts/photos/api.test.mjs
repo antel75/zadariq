@@ -63,6 +63,17 @@ function sized(value,w,h) {
 const desktop=sized(smallDesktop,3840,2160);
 const mobile=sized(smallMobile,1440,3200);
 
+test('author login accepts 10 through 128 Unicode characters for an invitation or username',async t=>{
+  const calls = rpc(t,()=>({token,studio}));
+  for (const code of ['test','invite-test-only']) {
+    for (const length of [9,10,128,129]) {
+      const response=await run('login',{code,password:'🌊'.repeat(length)});
+      assert.equal(response.statusCode,length===10||length===128 ? 200 : 400);
+    }
+  }
+  assert.equal(calls.length,4);
+});
+
 test('login keeps credentials in the secure cookie only, expiry and logout clear it',async t=>{
   const calls = rpc(t,({op}) => op === 'login' ? {token,studio} : op === 'studio' ? null : true);
   const login = await run('login',{code:'test',password:'just-a-test-1234'},{authorization});

@@ -169,7 +169,7 @@ export default async function handler(req, res) {
     }
     if (op === 'login') {
       check(fields(p,['code','password']) && isText(p.code,100) && p.code.length >= 3 && /^[a-zA-Z0-9._-]+$/.test(p.code) &&
-        isText(p.password,256) && [...p.password].length >= 14 && [...p.password].length <= 128);
+        isText(p.password,256) && [...p.password].length >= 10 && [...p.password].length <= 128);
     } else if (imageRequest || op === 'preview') {
       check(fields(p,['id','format']) && validId(p.id) && validFormat(p.format));
       if (op === 'download') check(photoId(p.id));

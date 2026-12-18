@@ -69,7 +69,7 @@ begin
  end if;
  if op='login' then
    k:=btrim(p->>'code'); secret:=p->>'password';
-   if k is null or secret is null or length(secret) not between 14 and 128 or length(k)>100 or length(k)<3 then return '{"error":401}'; end if;
+   if k is null or secret is null or length(secret) not between 10 and 128 or length(k)>100 or length(k)<3 then return '{"error":401}'; end if;
    select * into a from private.iq_photographers where
     (username=lower(k) and password_hash is not null) or
     (invite=encode(extensions.digest(k,'sha256'),'hex') and valid_until>now() and password_hash is null)

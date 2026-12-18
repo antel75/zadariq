@@ -11,6 +11,8 @@ import { authorPath, defaultPortfolio } from '@/lib/photos/exhibitions';
 import { getStudio, logoutStudio, redeemInvite, savePrintProfile, withdrawPhoto, type StudioData } from '@/lib/photos/client';
 import './Autori.css';
 
+const minPasswordLength = 10;
+
 function Login({ invite, onLogin }: { invite: string; onLogin: (data: StudioData) => void }) {
   const [first, setFirst] = useState(Boolean(invite));
   const [user, setUser] = useState('');
@@ -26,6 +28,10 @@ function Login({ invite, onLogin }: { invite: string; onLogin: (data: StudioData
   async function login(e: FormEvent) {
     e.preventDefault();
     if (busy) return;
+    const length=[...password].length;
+    if (length < minPasswordLength || length > 128) {
+      setError('Lozinka mora imati od ' + minPasswordLength + ' do 128 znakova.'); return;
+    }
     if (first && repeat !== password) {
       setError('Lozinke se ne podudaraju. Provjeri oba unosa.'); return;
     }
@@ -53,12 +59,12 @@ function Login({ invite, onLogin }: { invite: string; onLogin: (data: StudioData
       </div>
       <div>
         <h2>{first ? 'Aktiviraj pozivnicu' : 'Dobro došli, fotografi'}</h2>
-        <p>{first ? 'Upotrijebi osobni kod samo jednom. Odaberi svoju lozinku od najmanje 14 znakova.' : 'Ako već imaš račun, upiši svoje korisničko ime i lozinku.'}</p>
+        <p>{first ? 'Upotrijebi osobni kod samo jednom. Odaberi svoju lozinku od najmanje ' + minPasswordLength + ' znakova.' : 'Ako već imaš račun, upiši svoje korisničko ime i lozinku.'}</p>
       </div>
       {first ? <label>Jednokratni kod<input key="invite" type="password" autoComplete="off" autoCapitalize="none" spellCheck={false} required value={code} onChange={e=>setCode(e.target.value)} /></label>
         : <label>Korisničko ime<input key="username" type="text" autoComplete="username" autoCapitalize="none" spellCheck={false} required value={user} onChange={e=>setUser(e.target.value)} /></label>}
-      <label>{first ? 'Nova lozinka' : 'Lozinka'}<input type="password" autoComplete={first ? 'new-password' : 'current-password'} required minLength={14} value={password} onChange={e=>setPassword(e.target.value)} /></label>
-      {first && <label>Ponovi lozinku<input type="password" autoComplete="new-password" required minLength={14} value={repeat} onChange={e=>setRepeat(e.target.value)} /></label>}
+      <label>{first ? 'Nova lozinka' : 'Lozinka'}<input type="password" autoComplete={first ? 'new-password' : 'current-password'} required minLength={minPasswordLength} value={password} onChange={e=>setPassword(e.target.value)} /></label>
+      {first && <label>Ponovi lozinku<input type="password" autoComplete="new-password" required minLength={minPasswordLength} value={repeat} onChange={e=>setRepeat(e.target.value)} /></label>}
       {error && <p className="au-error" role="alert">{error}</p>}
       <button className="iq-btn iq-yellow" disabled={busy}>{busy ? 'Provjeravam…' : first ? 'Aktiviraj račun' : 'Prijavi se'} <ArrowRight size={18}/></button>
       <details className="au-help"><summary>Kako pristupiti kutku? <ChevronDown size={16}/></summary>

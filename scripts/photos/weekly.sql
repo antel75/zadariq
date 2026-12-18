@@ -21,7 +21,9 @@ begin
   assert not exists(select from private.iq_photographers);
   insert into private.iq_photographers(username,author,invite,valid_until)
     values('local','Test',encode(extensions.digest(sample,'sha256'),'hex'),now()+interval '10 min');
-  response:=public.iq_photos('login',jsonb_build_object('code',sample,'password','local-test-1234'));
+  assert public.iq_photos('login',jsonb_build_object('code',sample,'password',repeat('x',9)))='{"error":401}'::jsonb;
+  assert public.iq_photos('login',jsonb_build_object('code',sample,'password',repeat('x',129)))='{"error":401}'::jsonb;
+  response:=public.iq_photos('login',jsonb_build_object('code',sample,'password',repeat('x',10)));
   assert response#>'{studio,printProfile}'=empty_profile;
   session_arg:=jsonb_build_object('token',response->>'token');
   contact_arg:=jsonb_build_object('printProfile',profile);
@@ -30,7 +32,9 @@ begin
   assert public.iq_photos('printProfile',session_arg||'{"printProfile":{"email":""}}')='{"error":400}'::jsonb;
   assert public.iq_photos('printProfile',session_arg||contact_arg)=profile;
   assert public.iq_photos('studio',session_arg)->'printProfile'=profile;
-  response:=public.iq_photos('login',jsonb_build_object('code','local','password','local-test-1234'));
+  assert public.iq_photos('login',jsonb_build_object('code','local','password',repeat('x',9)))='{"error":401}'::jsonb;
+  assert (select failures=0 from private.iq_photographers where username='local');
+  response:=public.iq_photos('login',jsonb_build_object('code','local','password',repeat('x',10)));
   assert response#>'{studio,printProfile}'=profile;
   assert public.iq_photos('printProfile',session_arg||contact_arg)='{"error":401}'::jsonb;
   session_arg:=jsonb_build_object('token',response->>'token');
