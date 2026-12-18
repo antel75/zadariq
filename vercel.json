@@ -3,6 +3,7 @@
   "functions": {
     "api/photos.mjs": { "maxDuration": 20 },
     "api/photo-editor.mjs": { "maxDuration": 20 },
+    "api/photo-mail.mjs": { "maxDuration": 35 },
     "api/sunday.mjs": { "maxDuration": 25, "includeFiles": "src/data/sunday/*.json" },
     "api/sailings.mjs": { "maxDuration": 12 }
   },
