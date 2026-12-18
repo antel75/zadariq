@@ -12,6 +12,7 @@ const SUPABASE_ANON = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 interface Entry { path: string; changefreq?: string; priority?: string; }
 
 const staticEntries: Entry[] = [
+  { path: "/pozadine", changefreq: "weekly", priority: "0.8" },
   { path: "/", changefreq: "hourly", priority: "1.0" },
   { path: "/grad", changefreq: "hourly", priority: "0.9" },
   { path: "/radar", changefreq: "daily", priority: "0.9" },

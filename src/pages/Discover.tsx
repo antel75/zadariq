@@ -31,6 +31,7 @@ import { savedTripQuery, storeTripQuery } from '@/lib/discover/bookmarks';
 import { Panels, type Panel } from '@/components/discover/Panels';
 import { TripPlan } from '@/components/discover/TripPlan';
 import { Masthead } from '@/components/discover/Masthead';
+import { PhotoInvite } from '@/components/discover/PhotoInvite';
 import { Footer } from '@/components/Footer';
 import '@/components/discover/Discover.css';
 
@@ -193,7 +194,12 @@ function Feed({ actions, savedOnly }: { actions: Actions; savedOnly: boolean }) 
         <Feature actions={actions} index={index} setIndex={setIndex} />
         <Suspense fallback={null}><Headlines /></Suspense>
       </div>}
-      {!savedOnly && <GuideNav radar />}
+      {!savedOnly && (
+        <>
+          <GuideNav radar />
+          <PhotoInvite />
+        </>
+      )}
       <section className="iq-feed">
         <div className="iq-feed-head">
           {savedOnly ? (

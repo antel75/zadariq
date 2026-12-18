@@ -15,6 +15,7 @@ for (const item of [...films, ...series]) {
   byPath.set(path, { path, title: item.title, summary: item.hook, image: 'zadar' });
 }
 for(const [path,title,summary,image] of [
+  ['/pozadine','Zadar na ekranu','Odaberi pozadinu za mobitel i računalo ili pokreni čuvar zaslona u pregledniku.','zadar'],
   ['/gledaj','Što gledati večeras?', 'Filmovi i serije kod kuće ili kino u Zadru. Odaberi prema vremenu i raspoloženju.', 'zadar'],
   ['/marenda','Gdje na marendu u Zadru i okolici?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
   ['/emergency','Hitne službe i defibrilatori u Zadru','Hitni brojevi i četiri lokacije defibrilatora na zadarskom Poluotoku.','zadar'],

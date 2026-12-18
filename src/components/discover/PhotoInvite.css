@@ -1,0 +1,38 @@
+.iq-photo-invite {
+  display: grid;
+  grid-template-columns: clamp(178px, 17vw, 224px) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(15px, 2.2vw, 32px);
+  padding-right: clamp(18px, 2.5vw, 34px);
+  overflow: hidden;
+  border-radius: 20px;
+  background: #193b33;
+  color: #fff;
+}
+.iq-photo-invite picture { display: block; width: 100%; aspect-ratio: 16 / 9; background: #122e28 }
+.iq-photo-invite img { width: 100%; height: 100%; object-fit: contain }
+.iq-photo-invite .iq-photo-example { object-fit: cover; object-position: 83% center }
+.iq-photo-copy { display: grid; gap: 4px; padding-block: 12px; color: #ebf1ed; font-size: 14px; line-height: 1.4 }
+.iq-photo-copy strong { font-size: clamp(21px, 2vw, 28px); font-weight: 800; letter-spacing: -.045em; line-height: 1.18; color: white }
+.iq-photo-copy em { font: italic 1.12em Georgia, serif }
+.iq-photo-copy strong span { color: var(--sun) }
+.iq-photo-copy small { color: #c1d5cd; font-size: 12px; font-weight: 600; overflow-wrap: anywhere }
+.iq-photo-action { display: flex; align-items: center; gap: 8px; color: var(--sun); font-size: 14px; font-weight: 800 }
+.iq-photo-invite:hover .iq-photo-action { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 840px) {
+  .iq-photo-invite { grid-template-columns: 220px minmax(0, 1fr); gap: 4px 18px; padding-right: 14px }
+  .iq-photo-invite picture { grid-row: span 2 }
+  .iq-photo-copy { align-self: end; padding: 11px 0 0; gap: 3px; font-size: 13px }
+  .iq-photo-action { align-self: start; padding: 2px 0 12px; font-size: 13px }
+}
+@media (max-width: 640px) {
+  .iq-photo-invite { grid-template-columns: 72px minmax(0, 1fr); border-radius: 16px; column-gap: 14px }
+  .iq-photo-invite picture { aspect-ratio: 9 / 19.5 }
+  .iq-photo-copy small { font-size: 11px }
+  .iq-photo-action { gap: 5px }
+}
+@media (max-width: 360px) {
+  .iq-photo-invite { column-gap: 10px; padding-right: 9px }
+  .iq-photo-copy strong { font-size: 19px }
+  .iq-photo-action { font-size: 12px }
+}

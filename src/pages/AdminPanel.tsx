@@ -14,6 +14,7 @@ import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
 import { Shield, Plus, Pencil, LogOut, ArrowLeft, Trash2, Save } from 'lucide-react';
 import { GuideInbox } from '@/components/community/GuideInbox';
+import { PhotoReview } from '@/components/admin/PhotoReview';
 import { PendingChangesTab } from '@/components/admin/PendingChangesTab';
 import { ApprovedPlacesTab } from '@/components/admin/ApprovedPlacesTab';
 import { CityAlertsTab } from '@/components/admin/CityAlertsTab';
@@ -194,6 +195,7 @@ const AdminPanel = () => {
             <TabsTrigger value="sundays" className="flex-1 text-xs">Nedjelje</TabsTrigger>
             <TabsTrigger value="outages" className="flex-1 text-xs">Prekidi</TabsTrigger>
             <TabsTrigger value="tips" className="flex-1 text-xs">Dojave</TabsTrigger>
+            <TabsTrigger value="photos" className="flex-1 text-xs">Fotografije</TabsTrigger>
             <TabsTrigger value="corrections" className="flex-1 text-xs">Ispravci</TabsTrigger>
             <TabsTrigger value="events" className="flex-1 text-xs">Događanja</TabsTrigger>
             <TabsTrigger value="objects" className="flex-1 text-xs">Objekti</TabsTrigger>
@@ -202,6 +204,7 @@ const AdminPanel = () => {
 
           {/* DUTY SERVICES */}
           <TabsContent value="tips"><GuideInbox /></TabsContent>
+          <TabsContent value="photos"><PhotoReview /></TabsContent>
           <TabsContent value="duty">
             <div className="flex justify-between items-center mb-3">
               <p className="text-sm text-muted-foreground">{dutyServices.length} entries</p>

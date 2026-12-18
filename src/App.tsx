@@ -52,6 +52,8 @@ const OAuthConsent = lazy(() => import("./pages/OAuthConsent"));
 
 const DataSources = lazy(() => import("./pages/DataSources"));
 const Marenda = lazy(() => import("./pages/Marenda"));
+const Pozadine = lazy(() => import("./pages/Pozadine"));
+const Autori = lazy(() => import("./pages/Autori"));
 const Puls = lazy(() => import("./pages/Puls"));
 const Izleti = lazy(() => import("./pages/Izleti"));
 const Prognoza = lazy(() => import("./pages/Prognoza"));
@@ -99,6 +101,8 @@ const App = () => (
                   <Route path="/data-sources" element={<DataSources />} />
                   <Route path="/events" element={<Events />} />
                   <Route path="/marenda" element={<Marenda />} />
+                  <Route path="/pozadine" element={<Pozadine />} />
+                  <Route path="/autori" element={<Autori />} />
                   <Route path="/puls" element={<Puls />} />
                   <Route path="/izleti" element={<Izleti />} />
                   <Route path="/prognoza" element={<Prognoza />} />

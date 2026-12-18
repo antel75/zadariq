@@ -2,7 +2,7 @@
 
 Svakog dana u 7:30 po Zagrebu Codex priprema do tri prijedloga za privatni razgovor. Kao urednik smije odmah objaviti samo ono što nakon vlastite provjere ocijeni iznimno korisnim. Moguće je jutro bez objave. Prije pretrage primijeni [urednička pravila ZadarIQ-a](OTKRICA.md). Dnevnu provjeru i objavu marendi vode zasebni zadaci.
 
-Za uredničku provjeru i izradu novog izdanja lokalni Mac treba biti budan, s pokrenutim Codexom i mrežom. Potrebni su pristup projektu i GitHubu, a za privatni izvještaj prijava u pregledniku. Već objavljena stranica i istek kartica u pregledniku rade i kad je Mac ugašen.
+Za uredničku provjeru i izradu novog izdanja HP treba biti budan, s pokrenutim Codexom i mrežom. Potrebni su pristup projektu i GitHubu, a za privatni izvještaj prijava u pregledniku. Već objavljena stranica i istek kartica u pregledniku rade i kad je HP ugašen.
 
 ## Facebook kao izvor novih ideja
 

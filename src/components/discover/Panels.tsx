@@ -39,6 +39,7 @@ const cities = [
   ['/prognoza', 'Prognoza po satima'],
   ['/events', 'Događanja'],
   ['/gledaj', 'Filmovi, serije i kino'],
+  ['/pozadine', 'Zadar na ekranu · Pozadine'],
   ['/izleti', 'Gdje na izlet'],
   ['/marenda', 'Gdje na marendu'],
   ['/puls', 'Puls grada'],
@@ -293,6 +294,9 @@ export function Panels({ panel, close, open }: Props) {
                   <ChevronRight />
                 </Link>
               ))}
+              <Link className="iq-row-link" to="/autori" onClick={close}>
+                Autorski kutak za fotografe <ChevronRight />
+              </Link>
               <Link className="iq-row-link" to="/for-business" onClick={close}>
                 <Building2 /> Za tvrtke <ChevronRight />
               </Link>

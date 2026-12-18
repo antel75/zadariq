@@ -4,6 +4,7 @@ import { radarLinks, isDiscovery } from '@/lib/discover/guide';
 
 export function Footer() {
   const { pathname } = useLocation();
+  const photoPage = /^\/(pozadine|autori)\/?$/.test(pathname);
   return (
     <footer className="iq-footer">
       <div className="iq-wrap">
@@ -17,8 +18,10 @@ export function Footer() {
           <Link to="/privacy">Privatnost</Link>
         </div>
         <p>
-          {isDiscovery(pathname)
-            ? 'Izvori su uz svako otkriće. Cijene, dostupnost i radno vrijeme mogu se promijeniti. Fotografije su AI ilustracije.'
+          {photoPage
+            ? 'Fotografije iz galerije namijenjene su osobnoj upotrebi. Zadrži potpis autora na svakoj pozadini.'
+            : isDiscovery(pathname)
+            ? 'Izvori su uz svako otkriće. Cijene, dostupnost i radno vrijeme mogu se promijeniti. Ilustracije uz priče izradili smo uz pomoć AI-ja.'
             : 'ZadarIQ je nezavisni gradski vodič. Podaci iz javnih izvora i zajednice mogu se promijeniti. Provjeri ih prije polaska. Panorama Zadra je AI ilustracija.'}
         </p>
       </div>
