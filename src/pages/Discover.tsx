@@ -321,7 +321,7 @@ function Detail({ item, actions }: { item: Story; actions: Actions }) {
             <span>{item.note}</span>
           </div>
           <div className="iq-links">
-            <h2>Izvori i preporuke</h2>
+            <h2>Izvori</h2>
             {item.sources.map(([label, link]) => (
               <a target="_blank" rel="noopener noreferrer" key={link} href={link}>
                 {label}

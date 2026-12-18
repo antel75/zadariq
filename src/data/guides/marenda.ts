@@ -17,6 +17,16 @@ export const lunches: Lunch[] = [
     about:'Što se danas kuha?', note:'Stil nudi dnevne domaće marende. Ako ideš s ekipom, u istom pozivu pitaj što je ostalo od dnevnih jela i ima li slobodan stol.',
   },
   {
+    slug:'pjat', name:'Bistro Pjat', area:'Poluotok', address:'Stomorica 10, Zadar',
+    phone:'023 213 919', source:'https://pjat.eatbu.hr/?lang=hr', keywords:'pijat varoš tjestenina plodovi mora vegetarijansko za van',
+    about:'Na Poluotoku, za stolom ili za van', note:'Pjat prima i narudžbe za van. Nazovi i pitaj što danas nude za marendu i kad možeš doći po jelo.',
+  },
+  {
+    slug:'sabunjar', name:'Restoran Sabunjar', area:'Jadranska cesta', address:'Jadranska cesta 99, Zadar',
+    phone:'023 340 355', source:'https://restoran-sabunjar.hr/', keywords:'riba meso parking parkiralište',
+    about:'Kad u grad stižeš autom', note:'Restoran ima besplatno parkiralište. Prije polaska telefonom provjeri današnju ponudu i cijenu marende.',
+  },
+  {
     slug:'dalmacija', name:'Konoba Dalmacija', area:'Poluotok', address:'Ulica Ivana T. Zanottija 4, Zadar',
     phone:'023 633 459', source:'https://konobadalmacija-zadar.eatbu.com/?lang=hr', keywords:'sezonska dalmatinska kuhinja vrt doručak',
     about:'Marenda u starom gradu', note:'Tjedna ponuda ovisi o sezonskim namirnicama. Kad je lijep dan, pitaj poslužuju li i u unutarnjem vrtu.',
@@ -31,7 +41,7 @@ export const lunches: Lunch[] = [
   {
     slug:'capo', name:'Capo Grill', area:'Put Matije Gupca', address:'Put Matije Gupca 9, Zadar',
     phone:'023 699 077', source:'https://capo-grill-zadar.com/', keywords:'roštilj grill dnevno',
-    about:'Kad bi svatko nešto drugo', note:'Uz roštilj imaju i dnevne marende. Provjeri ponudu za konkretan dan prije nego što kreneš.',
+    about:'Kad bi svatko nešto drugo', note:'Marende poslužuju od ponedjeljka do petka od 10 do 14 sati. Prije polaska provjeri što se danas kuha.',
   },
   {
     slug:'batak', name:'Batak City Park', area:'City Park', address:'Ulica 4. gardijske brigade 1, Zadar',

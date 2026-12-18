@@ -16,6 +16,22 @@
     "kind": "venue"
   },
   {
+    "slug": "pjat",
+    "address": "Stomorica 10, Zadar",
+    "lat": 44.1133639,
+    "lng": 15.225703,
+    "source": "https://www.openstreetmap.org/node/5145507222",
+    "kind": "venue"
+  },
+  {
+    "slug": "sabunjar",
+    "address": "Jadranska cesta 99, Zadar",
+    "lat": 44.0991718,
+    "lng": 15.2702057,
+    "source": "https://www.openstreetmap.org/node/2418992337",
+    "kind": "venue"
+  },
+  {
     "slug": "dalmacija",
     "address": "Ulica Ivana T. Zanottija 4, Zadar",
     "lat": 44.1164207,

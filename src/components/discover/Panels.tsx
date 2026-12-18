@@ -92,7 +92,8 @@ function Tip() {
       }}
     >
       <p className="iq-fine">
-        Što je bilo toliko dobro da si odmah javio ekipi? Otkrića provjeravamo prije objave.
+        Pošalji nam ponudu ili mjesto koje vrijedi provjeriti. Izostavi imena ljudi, privatne detalje,
+        komentare i poveznice na osobne profile.
       </p>
       <label>
         Naziv otkrića
@@ -112,7 +113,7 @@ function Tip() {
           required
           value={where}
           maxLength={200}
-          placeholder="Grad, adresa ili poveznica"
+          placeholder="Grad, naziv lokala ili službena objava"
           onChange={(e) => setWhere(e.target.value)}
         />
       </label>
@@ -129,8 +130,7 @@ function Tip() {
         />
       </label>
       <p className="iq-fine">
-        Nakon pregleda možeš poslati dojavu uredništvu ovdje ili e-poštom. U e-poštu možeš dodati fotografiju
-        bez osobnih podataka.
+        Uredništvo provjerava dojave. Objavljujemo samo provjerene činjenice o ponudi.
       </p>
       {!(draft && title.trim() && where.trim() && details.trim()) && (
         <button

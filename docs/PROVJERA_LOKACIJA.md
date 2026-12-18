@@ -11,7 +11,7 @@ Stanje 18. prosinca 2026. Evidencija obuhvaća 888 zapisa. Uključuje alternativ
 | Zdravstvo | 98 od 147 zdravstvenih zapisa ima provjeren orijentir. Pretraga na karti može označavati cijelu zgradu ili kompleks. [Metoda i ograničenja](ZDRAVLJE_LOKACIJE.md) |
 | Gradska šetnja | Sedam starih koordinata zamijenjeno je samo za točan ID, redoslijed i prethodni položaj. Posljednja se postaja vraća na obalu uz Orgulje. [Oznake i izvori](../src/data/walk.json) |
 | Izleti i događanja | 33 orijentira za 34 izletničke postaje, od toga četiri upute do polazišta. 184 termina imaju oznaku na karti. Za 20 postoji samo opis. [Pojedinosti](DOGADANJA.md) |
-| Marenda | Šest provjerenih točaka za pretragu na karti. [Izvori](MARENDA.md) |
+| Marenda | Šest točaka iz izvornog pregleda te naknadno provjereni Pjat i Sabunjar. [Izvori](MARENDA.md) |
 
 ## Kako čitati izvještaj
 

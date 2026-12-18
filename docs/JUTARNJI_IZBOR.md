@@ -1,6 +1,12 @@
 # Otkrića uz jutarnju kavu
 
-Urednički pokus za ZadarIQ. U 7:30 po vremenu Zagreba lokalni zadatak u Codexu počinje pregled. Završava izborom za Antu u istom razgovoru. Objavu na portalu odlučuje urednik. Codex na ovom Macu, pristup projektu i mreža potrebni su za puni prolaz.
+Urednički pokus za ZadarIQ. U 7:30 po vremenu Zagreba lokalni zadatak u Codexu počinje pregled. Završava privatnim izborom u istom razgovoru. O objavi na portalu odlučuje urednik. Codex na ovom Macu, pristup projektu i mreža potrebni su za puni prolaz.
+
+## Granica privatnosti
+
+Ista pravila vrijede za urednički izbor, evidenciju, javnu stranicu i dijeljenje na društvenim mrežama. Javna rasprava može skrenuti pozornost na proizvod, mjesto ili događaj. Zatim traži potvrdu kod trgovca, lokala, ustanove ili organizatora. Njihova vlastita javna poslovna objava može biti jedini izvor za [dnevnu marendu](MARENDA.md).
+
+Ne preuzimaj osobne priče, potpise, korisnička imena, citate, komentare, privatne kontakte, fotografije, račune, snimke zaslona ni poveznice na pojedince ili rasprave. Ne koristi osobne profile, zatvorene grupe ili poruke. To vrijedi i za javno objavljene pojedinosti i privatne razgovore s urednikom. Ako se pojedinca može prepoznati po kombinaciji okolnosti, izostavi prijedlog. Kod humanitarnih događanja objavi samo javni program, organizatora i opću svrhu bez podataka o primateljima pomoći. Poveznicu koja otkriva privatne okolnosti zamijeni sigurnim izvorom ili izostavi prijedlog.
 
 ## Svako jutro
 
@@ -14,7 +20,7 @@ Urednički pokus za ZadarIQ. U 7:30 po vremenu Zagreba lokalni zadatak u Codexu 
 
 ## Procjena pokusa
 
-Kad Ante spontano kaže što bi proslijedio, u sljedećim izborima daj prednost tom razlogu, a zadrži i pretragu drugih kategorija. Razlikuj „poslao bih”, „poslao sam” i „otišli smo”. Nakon dva tjedna vrijedi pogledati koliko su izbora dobili takav odgovor, koji su izvori do njih doveli i je li bilo pogrešnih preporuka. Izostanak povratne informacije ostaje nepoznat.
+Kad urednik izdvoji što bi proslijedio, u sljedećim izborima daj prednost tom razlogu, a zadrži i pretragu drugih kategorija. Razlikuj interes, dijeljenje i posjet. Nakon dva tjedna usporedi izvore i broj korisnih i pogrešnih preporuka bez bilježenja osobnih okolnosti. Izostanak povratne informacije ostaje nepoznat.
 
 ## Ilustracija iz probe 18. prosinca 2026.
 

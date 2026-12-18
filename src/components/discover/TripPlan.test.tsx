@@ -57,13 +57,15 @@ describe('Putni trošak po obitelji', () => {
   it('preračunava uštedu, gubitak i izjednačenje uz decimalni zarez', () => {
     render(<TripPlan variant="cost" />);
     expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByLabelText(/Košarica u Zadru/)).toHaveValue('300');
+    expect(screen.getByLabelText(/Ista u Italiji/)).toHaveValue('230');
     const result = screen.getByRole('status');
     expect(result).toHaveTextContent(/Ušteda po obitelji.*20,00 €/);
     fireEvent.change(screen.getByLabelText('Broj obitelji'), { target: { value: '1' } });
     expect(result).toHaveTextContent(/Dodatni trošak po obitelji.*30,00 €/);
     fireEvent.change(screen.getByLabelText(/Put u oba/), { target: { value: '70,00' } });
     expect(result).toHaveTextContent('Ukupni trošak je jednak');
-    fireEvent.change(screen.getByLabelText(/Ista u Italiji/), { target: { value: '349,53' } });
+    fireEvent.change(screen.getByLabelText(/Ista u Italiji/), { target: { value: '229,53' } });
     expect(result).toHaveTextContent('0,47 €');
   });
 

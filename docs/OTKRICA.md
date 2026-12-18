@@ -8,17 +8,31 @@ Zadatak svake priče je dati čitatelju razlog da promijeni plan i dovoljno poda
 
 Naslovnica izdvaja jedno otkriće i dva prijedloga za listanje. Ostatak se može pretražiti i filtrirati. Pratimo tri izvora ideja.
 
-- **Preporuke kupaca.** Tražimo kamo ljudi ciljano putuju, zbog čega se vraćaju i što preporučuju bližnjima. Uspoređujemo javne rasprave na hrvatskom, slovenskom i talijanskom. Kopije jedne objave računaju se kao jedan izvor. Oslanjamo se na javno dostupne stranice, dopuštene integracije i dobrovoljne dojave.
+- **Ideje za provjeru.** Javna rasprava ili dobrovoljna dojava može biti povod za istraživanje. Novu priču pišemo svojim riječima na temelju neovisno provjerenih javnih izvora. Izostavljamo identitet autora, osobne anegdote, komentare, snimke zaslona te poveznice na objave, grupe i profile.
 - **Razlike među cjenicima.** Urednički alat [uspoređuje javne cjenike](../scripts/otkrica/README.md) i izdvaja razlike od barem 20 % i 2 €. To je početni kriterij za pojedinačni artikl. Kod velike narudžbe računamo apsolutni iznos za cijelu količinu i trošak dostave. CM 16 pokazuje zašto treba provjeriti i manje postotke.
 - **Gotov plan.** Povezujemo adrese u izlet ili proizvode u ideju za večeru. Jasno razlikujemo naš prijedlog od paketa trgovca. Za put dodajemo povratne troškove i broj obitelji, a za hranu količinu, datum i uvjete kupnje.
 
 ## Kako odlučiti o objavi
 
-1. Zapiši originalni trag, mjesto, datum i razlog za provjeru. Kod vlastite dojave prodavača zabilježi tko ga zastupa.
+1. Zapiši samo javno provjerljive podatke o ponudi, mjestu i datumu. Izvorni razgovor, privatne poveznice i fotografije računa ne prenosi u repozitorij ni u bilješke za objavu.
 2. Usporedi s primarnim izvorom. Pri usporedbi robe traži isti barkod, pakiranje i varijantu. Uračunaj porez, dostavu, kartice i potrebnu količinu. Kad su poznate samo dvije cijene, usporedba se odnosi samo na ta dva izvora.
-3. Provjeri stanje prije preporuke zbog koje bi netko posebno putovao. Ako nema aktualne cijene, jasno označi iskustvo posjetitelja i daj kontakt. Ako nema potvrđene zalihe, izostavi obećanje dostupnosti.
+3. Provjeri stanje prije preporuke zbog koje bi netko posebno putovao. Ako nema aktualne cijene, izostavi iznos i uputi na službeni kontakt. Ako nema potvrđene zalihe, izostavi obećanje dostupnosti.
 4. Odaberi po tome bi li netko otišao, kupio ili podijelio priču. Nema obveznog broja objava. Aktivne promocije nakon isteka ukloni iz istaknutih i zadrži povijesni datum u starim poveznicama.
 5. U ovoj se verziji priče uređuju u [stories.ts](../src/lib/discover/stories.ts). Stabilni slug čuva spremljene poveznice. Cijene, datum i dokaze u [prices.ts](../src/lib/discover/prices.ts) ažuriraj zajedno s uvezenim JSON-om. Priče s prethodnim izračunima ostaju datirani primjeri.
+
+## Pregled prije objave
+
+Sve datoteke namijenjene repozitoriju tretiraj kao javne. Pregledaj cijeli zapis prije slanja u repozitorij, uključujući dodatna polja, poveznice, nazive slika i popis stanica. Naslov, sažetak i slika mogu se prikazati u pretpregledima poveznica. U samoj aplikaciji javno je dostupan i sadržaj koji se ne prikazuje na kartici.
+
+[Provjera](../scripts/otkrica/review.ts) pri izgradnji Viteom uspoređuje svaku statičku priču s [pregledanim otiskom](../scripts/otkrica/reviewed.json). Za priču `put-do-udina` ulazi i cijeli uređeni popis stanica. Promjene i novi unosi zaustavljaju izgradnju. Poznate društvene mreže, forumi i poveznice na komentare odbijaju se kao izvori za Otkrića. Provjera otkriva promjene zapisa. Ne prepoznaje sama sve osobne podatke, ne provjerava sadržaj slika ni vanjskih stranica i ne utvrđuje tko je obavio pregled.
+
+Nakon uredničkog pregleda jedne priče pokreni ovu naredbu iz korijena projekta uz Node 24. Zamijeni `mossa` oznakom pregledane priče.
+
+```sh
+node --input-type=module -e 'import { stories } from "./src/lib/discover/stories.ts"; import { storyDigest } from "./scripts/otkrica/review.ts"; console.log(storyDigest(stories.find(s => s.slug === process.argv[1])))' mossa
+```
+
+U `reviewed.json` unesi dobiveni SHA-256 samo za pregledanu oznaku. Ako se promijeni zajednička stanica, zasebno pregledaj i pripadajuću rutu. Uz trajno povlačenje priče ukloni i njezin otisak. Pokreni `./node_modules/.bin/vitest run src/lib/discover/review.test.ts`.
 
 ## Što radi prva verzija
 
@@ -29,7 +43,7 @@ Naslovnica izdvaja jedno otkriće i dva prijedloga za listanje. Ostatak se može
 
 ## Provjera poslovnog modela
 
-Prva dva tjedna pratiti ručno je li netko vratio fotografiju računa, rezervirao termin ili stvarno posjetio otkriveno mjesto. Pitati što bi napravio bez preporuke. Tako možemo razlikovati dodatne posjete od promjene narudžbe već postojećeg gosta, kao u primjeru iz Harboura.
+Prva dva tjedna pratiti samo ukupan broj dobrovoljno potvrđenih rezervacija i posjeta. Odvojeno brojiti nove posjete i promjene narudžbe postojećih gostiju. Izostaviti imena, pojedinačne odgovore i fotografije računa.
 
 Prvi komercijalni pokus mogao bi biti jedna dogovorena večer u restoranu s fiksnim menijem. Partner unaprijed odredi cijenu, broj mjesta i uvjete otkazivanja. Partneru predložiti jednokratnu naknadu po realiziranoj rezervaciji, s potvrdom nakon dolaska. Plaćeni odnos označiti uz samu ponudu. Urednički izbor ostaje neovisan. Ne naplaćivati prije dogovora s partnerom.
 

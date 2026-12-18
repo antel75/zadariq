@@ -22,13 +22,13 @@ const chocolate: Stop = {
   name: 'Witor’s',
   address: 'Via del San Michele 326, Gorizia, Italia',
   description:
-    'U tvorničkoj prodavaonici potraži velike vrećice čokoladica i keksa druge klase. Pitaj za „seconda scelta”.',
+    'U tvorničkoj prodavaonici pitaj imaju li danas „seconda scelta” i usporedi cijenu po kilogramu.',
 };
 const drinks: Stop = {
   name: 'Fratelli Russian',
   address: 'Via Sabis 1, Mossa, Italia',
   description:
-    'Skladište pića koje preporučuju slovenski kupci. Usporedi cijenu po litri i provjeri veličinu pakiranja.',
+    'Prije skretanja provjeri prodaju li piće građanima i kolika je najmanja narudžba.',
 };
 const cellar: Stop = {
   name: 'Tenuta Stella',
@@ -65,18 +65,10 @@ const drinksLinks: Story['sources'] = [
     'Beverfood · lokacija i kontakt',
     'https://www.beverfood.com/consegna-domicilio/f-lli-russian-s-n-c-di-russian-f',
   ],
-  ['Žurnal24 · preporuka kupca', 'https://forum.zurnal24.si/forum/tema/market-gorica-25582893/'],
-  [
-    'Slovenska rasprava o nabavi pića',
-    'https://www.reddit.com/r/Slovenia/comments/1qs5jaa/ugodni_nakupi_alkohol/',
-  ],
 ];
 const groceries: Story['sources'] = [
+  ['IperTosano · blagdansko radno vrijeme u Pradamanu', 'https://www.supertosano.com/it/orari-festivi'],
   ['IperTosano · poslovnice', 'https://www.gruppovege.it/it/marchi/tosano-ipertosano'],
-  [
-    'Što se isplati kupiti · iskustva Riječana',
-    'https://www.reddit.com/r/rijeka/comments/1vmi098/%C5%A1pe%C5%BEa_u_italiji/',
-  ],
 ];
 export const stories: Story[] = [
   {
@@ -86,11 +78,11 @@ export const stories: Story[] = [
     location: 'Furlanija, Italija',
     title: 'Po čokoladu i vino na putu do Udina',
     feature: { headline: 'Po čokoladu i vino\nna putu do Udina', label: 'Otkriće tjedna' },
-    summary: 'Tri stanice za koje vrijedi skrenuti s puta kad ideš u Ipertosano.',
+    summary: 'Složi izlet do IperTosana uz tri moguće stanice u Furlaniji.',
     detail: [
       [
         'Jedan izlet, četiri adrese',
-        'Prije nego napuniš prtljažnik u Pradamanu, zaviri u tvorničku prodavaonicu čokolade u Gorici. U susjednoj Mossi Slovenci kupuju piće za fešte, a u Dolegni možeš prošetati vinogradom i kušati lokalne sireve i vina.',
+        'Zaviri u tvorničku prodavaonicu čokolade u Gorici. Ako kupuješ piće za feštu, prije skretanja u Mossu provjeri prodaje li Fratelli Russian građanima. U Dolegni možeš prošetati vinogradom i kušati lokalne sireve i vina. Veliku kupnju u Pradamanu ostavi za kraj.',
       ],
       [
         'Što dogovoriti unaprijed',
@@ -111,8 +103,8 @@ export const stories: Story[] = [
     summary: 'Ista Lavazza Crema e Aroma u zrnu, isti barkod. Usporedili smo Pevex i zadarski Konzum.',
     detail: [
       [
-        'Preporuka uz jutarnju kavu',
-        'U raspravi o cijenama kave jedan kupac spominje da po Lavazzu već godinu dana ide u Pevex. Usporedili smo kilogram smeđe Crema e Arome iz oba cjenika po barkodu 8000070024441.',
+        'Kako prepoznati isto pakiranje',
+        'Potraži smeđe pakiranje Lavazze Crema e Aroma u zrnu od jednog kilograma. U oba cjenika proizvod ima isti barkod 8000070024441.',
       ],
       [
         'Isti kilogram, dvije cijene',
@@ -124,10 +116,6 @@ export const stories: Story[] = [
     sources: [
       ['Pevex · Lavazza u zrnu', 'https://www.pevex.hr/kava-pica-lavazza-u-zrnu-crema-e-aroma-1kg'],
       ['Konzum · Lavazza u zrnu', 'https://www.konzum.hr/web/products/lavazza-kava-crema-aroma-zrno-1kg'],
-      [
-        'Rasprava kupaca',
-        'https://www.reddit.com/r/croatia/comments/1wtbcqa/sidrene_cijene_is_the_best_you_could_come_up_with/',
-      ],
     ],
   },
   {
@@ -196,11 +184,11 @@ export const stories: Story[] = [
     location: 'Gorica, Italija',
     image: 'chocolate',
     title: 'Čokolada izravno iz tvornice u Gorici',
-    summary: 'U Witor’su potraži kutak s nepravilno zamotanim pralinama i lomljenim keksima.',
+    summary: 'U Witor’sovoj tvorničkoj prodavaonici pitaj što danas nude pod oznakom „seconda scelta”.',
     detail: [
       [
-        'Dvije riječi za prodavačicu',
-        'Pitaj za „seconda scelta”. U lokalnim opisima prodavaonice spominju se veća pakiranja lomljenih keksa i čokoladica s nesavršenim omotom. Ponuda ovisi o tome što tog dana izađe iz pogona.',
+        'Što pitati na pultu',
+        '„Avete prodotti di seconda scelta?” Tako ćeš doznati imaju li proizvode druge klase. Prije kupnje provjeri zašto nose tu oznaku, gramažu i rok trajanja.',
       ],
       [
         'Zašto smo zapisali adresu',
@@ -210,10 +198,7 @@ export const stories: Story[] = [
     stop: chocolate,
     related: 'put-do-udina',
     note: 'Aktualni cjenik i radno vrijeme vikendom nismo potvrdili. Provjeri ih prije obilaska.',
-    sources: [
-      ...chocolateLinks,
-      ['Iskustva kupaca', 'https://www.dovepasticcio.it/pasticcerie/dettaglio/2583/witor-s-a-gorizia'],
-    ],
+    sources: chocolateLinks,
   },
   {
     slug: 'ljepilo-cm16',
@@ -278,12 +263,12 @@ export const stories: Story[] = [
     section: 'Kupnja',
     location: 'Mossa, Italija',
     image: 'pivo',
-    title: 'Kamo Slovenci idu po piće za feštu?',
-    summary: 'Jedna se adresa u okolici Gorice ponavlja u preporukama kupaca. Zove se Fratelli Russian.',
+    title: 'Isplati li se po piće za feštu skrenuti u Mossu?',
+    summary: 'Prije odlaska do Fratelli Russiana provjeri možeš li kupiti kao privatna osoba i koliko košta cijeli paket.',
     detail: [
       [
         'Kad kupuješ za više ljudi',
-        'Na pitanje gdje kupiti piće za rođendan u slovenskoj se raspravi pojavilo ime istog skladišta koje su drugi kupci preporučili na forumu godinu prije. Nalazi se u Mossi, na adresi Via Sabis 1.',
+        'Poslovni imenik Beverfood navodi Fratelli Russian na adresi Via Sabis 1 u Mossi. Kad nazoveš, pitaj „Vendete anche ai privati?” Tako ćeš doznati prodaju li i građanima.',
       ],
       [
         'Što provjeriti',
@@ -292,7 +277,7 @@ export const stories: Story[] = [
     ],
     stop: drinks,
     related: 'put-do-udina',
-    note: 'Preporuka iz zajednice. Nema potvrđenog maloprodajnog cjenika. Prije puta provjeri prodaju građanima i radno vrijeme.',
+    note: 'Maloprodaja, cijene i radno vrijeme nisu potvrđeni. Ovu stanicu dodaj ruti tek kad ih provjeriš.',
     sources: drinksLinks,
   },
   {
@@ -306,11 +291,11 @@ export const stories: Story[] = [
     detail: [
       [
         'Prvo složi svoju košaricu',
-        'Kupci u riječkoj raspravi izdvajaju kavu, tjesteninu i deterdžente. Ponesi zadnji račun iz svoje trgovine. Usporedi ista pakiranja, a za prašak i tablete za perilicu računaj cijenu po pranju.',
+        'Kreni od zadnjeg računa iz svoje trgovine. Za kavu i tjesteninu usporedi cijenu po kilogramu, a za prašak i tablete za perilicu cijenu po pranju. Uspoređuj isti proizvod u obje trgovine.',
       ],
       [
         'Primjer za dvije obitelji',
-        'Ako isti proizvodi kod nas koštaju 420 €, a u Italiji 350 €, razlika je 70 €. Kad dvije obitelji dijele pretpostavljenih 100 € troška puta, svakoj ostaje 20 € uštede. Samostalni odlazak s takvom košaricom bio bi 30 € skuplji.',
+        'Zamisli da ista košarica u Zadru košta 300 €, a u Italiji 230 €. Ako dvije obitelji kupe po jednu takvu košaricu i podijele 100 € troška puta, svaka uštedi 20 €. Za jednu obitelj koja putuje sama kupnja bi bila 30 € skuplja.',
       ],
     ],
     stop: store,

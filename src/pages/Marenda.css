@@ -32,6 +32,9 @@
 .lunch h3 {border-top:1px solid var(--line);padding:17px 0 6px;margin-top:18px;font-size:17px;font-weight:800;letter-spacing:-.025em;width:100%}
 .lunch-grid p {margin-bottom:16px}
 .lunch-dishes {width:100%;margin-bottom:16px}
+.lunch-dishes h4,.lunch h3.lunch-today {font-size:14px;font-weight:800;color:var(--pine);margin-bottom:8px}
+.lunch-dishes small a {text-decoration:underline;text-underline-offset:3px}
+.lunch-dishes span {overflow-wrap:anywhere}
 .lunch-dishes>div {display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:14px;margin:0 0 7px}
 .lunch-dishes b {white-space:nowrap;font-weight:800;color:var(--pine)}
 .lunch-dishes small {color:var(--faint);font-size:12px}

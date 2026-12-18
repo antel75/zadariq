@@ -22,7 +22,7 @@ export function TipButton({ topic, label, subject = '', context = '', compact = 
     </button>
     {open && <Dialog open onOpenChange={setOpen}><DialogContent className="zi-tip-modal">
       <DialogTitle>{fields[topic][0]}</DialogTitle>
-      <DialogDescription>Uredništvo pregleda svaku dojavu prije objave. Izostavi osobne podatke.</DialogDescription>
+      <DialogDescription>Uredništvo provjerava dojave. Izostavi osobne podatke, komentare i poveznice na privatne profile.</DialogDescription>
       <TipForm topic={topic} subject={subject} context={context} />
     </DialogContent></Dialog>}
   </>;
@@ -58,7 +58,7 @@ export function TipForm({ topic, subject = '', context = '' }: Omit<Props, 'labe
       onChange={e => { setTicket(undefined); setName(e.target.value); }} /></label>
     <label>{fields[topic][2]}<textarea rows={3} minLength={3} maxLength={Math.max(3, 895 - context.length)} required
       value={body} disabled={busy} onChange={e => { setTicket(undefined); setBody(e.target.value); }} /></label>
-    <label>Poveznica na izvor (neobavezno)<input type="url" pattern="https://.+" maxLength={500}
+    <label>{topic === 'marenda' ? 'Službena objava lokala (neobavezno)' : 'Poveznica na izvor (neobavezno)'}<input type="url" pattern="https://.+" maxLength={500}
       placeholder="https://" value={link} disabled={busy} onChange={e => { setTicket(undefined); setLink(e.target.value); }} /></label>
     {state === 'error' && <p role="alert">Nemamo potvrdu primitka. Pokušaj ponovno ili pošalji e-poštom.</p>}
     {state === 'limit' && <p role="alert">Ista je dojava već stigla ili je trenutno previše prijava. Pokušaj kasnije.</p>}

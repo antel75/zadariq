@@ -20,7 +20,9 @@ const sections = {
       icon: Building2,
       items: [
         'Poslovni subjekti (radna vremena, lokacije)',
-        'Podaci zajednice',
+        'Javna objava lokala može potvrditi jelovnik za određeni dan.',
+        'Dojave i javne rasprave služe za pronalaženje ideja. Ponudu provjeravamo kod lokala ili organizatora.',
+        'Ne prenosimo osobne priče, komentare, snimke zaslona ni podatke po kojima bi se netko mogao prepoznati.',
       ],
     },
     {
@@ -55,7 +57,9 @@ const sections = {
       icon: Building2,
       items: [
         'Business entities (working hours, locations)',
-        'Community data',
+        'A public announcement from a venue can confirm its menu for a specific day.',
+        'Tips and public discussions suggest leads. We check the details with the venue or organiser.',
+        'We do not republish personal stories, comments, screenshots or details that could identify an individual.',
       ],
     },
     {

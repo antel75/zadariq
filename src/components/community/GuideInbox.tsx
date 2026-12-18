@@ -35,7 +35,8 @@ export function GuideInbox() {
   }
   return <section className="space-y-4">
     <h2 className="text-xl font-bold">Dojave čitatelja</h2>
-    <p>Provjeri sadržaj i izvor prije objave. Promjena statusa ne objavljuje dojavu.</p>
+    <p>Provjeri činjenice kod lokala ili organizatora. Izostavi privatne priče, slike, potpise i komentare.
+      Ako se osoba može prepoznati po okolnostima, odbaci prijedlog. Promjena statusa ne objavljuje dojavu.</p>
     <div className="city-pills">
       {keys.map(s => <button key={s} aria-pressed={s===state} disabled={busy} onClick={()=>{setState(s);setPage(0);}}>{states[s]}</button>)}
       <button onClick={()=>refetch()}>Osvježi</button>

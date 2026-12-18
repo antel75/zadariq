@@ -1,5 +1,6 @@
 import type { Plugin } from 'vite';
 import { stories, type Story } from '../src/lib/discover/stories';
+import { assertLunchReview, assertStoryReview } from './otkrica/review';
 import { films } from '../src/lib/watch/films';
 import { series } from '../src/lib/watch/series';
 
@@ -57,6 +58,12 @@ function pathOnly(url = '') {
 export function storyCards(): Plugin {
   return {
     name: 'zadariq-story-cards',
+    configResolved(config) {
+      if (config.command === 'build') {
+        assertStoryReview();
+        assertLunchReview();
+      }
+    },
     enforce: 'post',
     transformIndexHtml(html, context) {
       const story = context.server && byPath.get(pathOnly(context.originalUrl));

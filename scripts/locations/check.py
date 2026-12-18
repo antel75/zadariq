@@ -67,6 +67,8 @@ external={'ph1':[44.1088511,15.2387973],'ph2':[44.1142813,15.2280422],'ph3':[44.
 ev={v['id']:v for v in datafile('ev-locations')}
 gas={v['id']:v for v in datafile('gas-locations')}
 extra={v['id']:v for v in datafile('sunday/verified-pins')+datafile('health-points')}
+lunches={p['slug']:p for p in datafile('guides/lunchPoints')}
+lunch_ids={'rs57':'batak','rs58':'capo'}
 walk=datafile('walk')
 sights={'morske-orgulje':146457741,'pozdrav-suncu':8477184,'rimski-forum':363120334,'sv-donat':146453816,'sv-stosija':146453824,'zlato-srebro':3839987919,'kopnena-vrata':363196465}
 historic={p['id']:p for p in read('quests-osm')['elements']}
@@ -113,6 +115,11 @@ for original in records:
         target=pos(c.get('center',c));mode='osm';attribution=c['type']+'/'+str(c['id'])
     elif cat=='quest' and rid in walk and walk[rid]['before']==old:
         target=pos(walk[rid]);mode='walk';name=walk[rid]['name'];attribution=walk[rid]['source']
+    elif rid in lunch_ids and lunches[lunch_ids[rid]]['address']==address:
+        lunch=lunches[lunch_ids[rid]]
+        target=pos(lunch)
+        mode='official' if lunch['kind']=='venue' else 'address-point'
+        attribution=lunch['source']
     elif alt:
         target=alt;mode='pharmacy'
     elif evidence in ('official','centre') and xy:

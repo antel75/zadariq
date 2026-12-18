@@ -80,7 +80,7 @@ const fields = [
 ] as const;
 
 function TripCost() {
-  const [values, setValues] = useState({ home: '420', italy: '350', travel: '100', families: '2' });
+  const [values, setValues] = useState({ home: '300', italy: '230', travel: '100', families: '2' });
   const home = parseCents(values.home);
   const italy = parseCents(values.italy);
   const travel = parseCents(values.travel);
@@ -91,7 +91,7 @@ function TripCost() {
     <section className="trip-box" aria-label="Izračun uštede na putu">
       <h2>Isplati li se put?</h2>
       <p className="trip-hint">
-        Primjer za jednu obitelj. Upiši cijene svoje košarice i ukupne troškove puta koje dijelite.
+        Iznosi su primjer. Upiši cijene košarice za jednu obitelj i ukupan trošak puta koji dijelite.
       </p>
       <div className="trip-fields">
         {fields.map(([id, label]) => {
