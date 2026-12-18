@@ -10,6 +10,9 @@ export default defineConfig(({ mode }) => ({
   server: {
     host: "::",
     port: 8080,
+    // Keep editorial drafts and daily snapshots out of the local web server.
+    fs: { deny: [".env", ".env.*", "*.{crt,pem}", "**/.git/**", "**/.otkrica/**"] },
+    watch: { ignored: ["**/.otkrica/**"] },
     hmr: {
       overlay: false,
     },

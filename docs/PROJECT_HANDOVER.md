@@ -171,3 +171,9 @@ Skriptom `scripts/otkrica/cjenici.py` urednik može usporediti Pevex web i Konzu
 Vite proširenje `scripts/story-cards.ts` stvara dist/otkrice/<slug>/index.html za pretpreglede poveznica. HTML i PageSEO koriste www.zadariq.city. Prije javne objave provjeriti odgovore stvarne domene za pojedine priče, sitemap i robots te povratne poveznice starih gradskih stranica. Aktivacija serverskih funkcija i dalje ide kroz Lovable.
 
 Provjere lokalne verzije prošle su za 26 Vitest testova i 9 Python testova, oba TypeScript projekta te ciljani ESLint. Produkcijski build prolazi uz izostanak bunx i postojeće CSS upozorenje. Ručno je osvježen statički sitemap uz očuvane poslovnice. Vraćene su samo automatski generirane promjene verzije MCP-a. U pregledniku se uz izolirane vanjske zahtjeve otvaraju izbornik, vodič na /grad, nedjeljni radar, devet priča te kalkulatori. To ne potvrđuje dostupnost podataka radara uživo. Ukupni lint i dalje prijavljuje 157 grešaka i 21 upozorenje u ostalim datotekama.
+
+## Jutarnji izbor, 18. prosinca 2026.
+
+Na korisnikovu Macu aktiviran je lokalni zadatak „ZadarIQ · Otkrića uz jutarnju kavu” u Codexu. Svakog dana u 7:30 prema Zagrebu pokreće [privatni urednički postupak](JUTARNJI_IZBOR.md). Ovisi o dostupnosti uređaja, Codexa, lokalne grane, mreže i javnih izvora. Nema serverskog rasporeda ni automatske objave. Izvještaji i povijest iz `.otkrica/` nisu dio Gita, Vite ih ne poslužuje. Lokalni pregled koristi isključivo javne cjenike i programe. Nema upisa u Lovable Cloud ni obavijesti pretplatnicima.
+
+Probni prolaz obradio je pet skupina izvora. Arhivska usporedba 16. i 17. prosinca našla je četiri kandidata među 14.952 artikla METRO-a te nijedan među 972 usporediva para Pevexa i Konzuma. To nisu cijene za 18. prosinca. Prošlo je 28 izoliranih Python testova. Prvu stvarnu isporuku prema rasporedu još treba promatrati.

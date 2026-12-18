@@ -34,3 +34,7 @@ Prva dva tjedna pratiti ručno je li netko vratio fotografiju računa, rezervira
 Prvi komercijalni pokus mogao bi biti jedna dogovorena večer u restoranu s fiksnim menijem. Partner unaprijed odredi cijenu, broj mjesta i uvjete otkazivanja. Partneru predložiti jednokratnu naknadu po realiziranoj rezervaciji, s potvrdom nakon dolaska. Plaćeni odnos označiti uz samu ponudu. Urednički izbor ostaje neovisan. Ne naplaćivati prije dogovora s partnerom.
 
 Za ponovljive objave i mjerenje prvo s Lovableom usuglasiti odvojeno testno okruženje i potrebne ovlasti za red dojava, verifikaciju izvora, evidenciju izmjena, rokove, zakazani uvoz i dobrovoljna upozorenja. Razdvojiti otvaranje gumba dijeljenja od stvarnih dolazaka putem podijeljene poveznice. Dobrovoljna prijava posjeta ili potvrđena rezervacija pruža jači dokaz od klika. Nijedna integracija naplate, evidencija gostiju ili zakazana obavijest nije aktivirana.
+
+## Dnevni pokus
+
+[Jutarnji izbor](JUTARNJI_IZBOR.md) pokriva automatsko prikupljanje, istraživanje novih izvora i privatni odabir. Urednik i dalje donosi odluku o javnoj objavi.
