@@ -2,6 +2,8 @@
 
 Urednički pokus za ZadarIQ. U 7:30 po vremenu Zagreba lokalni zadatak u Codexu počinje pregled. Završava privatnim izborom u istom razgovoru. O objavi na portalu odlučuje urednik. Codex na ovom Macu, pristup projektu i mreža potrebni su za puni prolaz.
 
+Prije pretrage primijeni [urednička pravila ZadarIQ-a](OTKRICA.md). Traži koristan, provjerljiv povod za odluku i izostavi politiku, tračeve, privatne priče i svjetonazorske prijepore. Jutarnji izbor ostaje privatan. Dnevnu provjeru i objavu marendi vode zasebni zadaci.
+
 ## Granica privatnosti
 
 Ista pravila vrijede za urednički izbor, evidenciju, javnu stranicu i dijeljenje na društvenim mrežama. Javna rasprava može skrenuti pozornost na proizvod, mjesto ili događaj. Zatim traži potvrdu kod trgovca, lokala, ustanove ili organizatora. Njihova vlastita javna poslovna objava može biti jedini izvor za [dnevnu marendu](MARENDA.md).

@@ -4,6 +4,15 @@
 
 Zadatak svake priče je dati čitatelju razlog da promijeni plan i dovoljno podataka da pozove ekipu. Za prvu provjeru koristimo plan puta u Furlaniju, kupnju za večeru i usporedbu gradnje po istom artiklu.
 
+## Urednička pravila za cijeli ZadarIQ
+
+Izbor počinje pitanjem što čitatelj može korisno napraviti s informacijom. Može li promijeniti put, isplanirati izlazak, pronaći servis, uštedjeti novac ili otkriti nešto što vrijedi doživjeti? Popularnost je povod za istraživanje. Za objavu su potrebni provjerena korist, izvor, mjesto, vrijeme i jasni uvjeti.
+
+- Biraj širok raspon tema, od hrane, usluga i trgovine do sporta, izleta i događanja u Zadru ili dalje. Pojedina ponuda može zanimati samo dio ljudi. Svakom čitatelju treba biti jasno za koga vrijedi i kako je provjeriti.
+- Izostavi politiku, stranačke i svjetonazorske kampanje, tračeve, osobne priče, prozivanje, privatne detalje i sadržaj kojemu je svrha izazvati podjele. Ne rangiraj sadržaj prema ljutnji, svađama ili broju komentara. Isto vrijedi za naslov, fotografiju, izvadak i tekst za dijeljenje.
+- Kod poremećaja javne usluge prenesi samo provjerenu praktičnu posljedicu. Za zatvorenu ulicu čitatelju trebaju dionica, trajanje, obilazak i izvor. Odbaci tumačenja, pripisivanje krivnje i stranačke poruke. Ako su činjenice sporne, pričekaj potvrdu.
+- Uspoređuj ponude po jednakim uvjetima. Ne proglašavaj popularnost, najbolju cijenu ili uštedu bez dokaza. Ispravi netočnost i povuci ono što više ne vrijedi. Za dnevne marende vrijedi [zaseban postupak](MARENDA.md).
+
 ## Jutarnji odabir
 
 Naslovnica izdvaja jedno otkriće i dva prijedloga za listanje. Ostatak se može pretražiti i filtrirati. Pratimo tri izvora ideja.
