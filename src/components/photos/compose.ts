@@ -1,15 +1,28 @@
 export type Format = 'mobile' | 'desktop';
+export type Choice = Format | 'both';
 export type Crop = { x: number; y: number; zoom: number; side: 'left' | 'right' };
 export const centered = (): Crop => ({ x: .5, y: .5, zoom: 1, side: 'right' });
+export const targets = {
+  mobile: { width: 1440, height: 3200, label: 'Mobitel 2K' },
+  desktop: { width: 3840, height: 2160, label: 'Računalo 4K' },
+} as const;
+
+export function availableFormats(image: HTMLImageElement): Choice | null {
+  const fits = ({width,height}: typeof targets[Format]) => image.naturalWidth >= width && image.naturalHeight >= height;
+  const desktop = fits(targets.desktop);
+  const mobile = fits(targets.mobile);
+  return desktop && mobile ? 'both' : desktop ? 'desktop' : mobile ? 'mobile' : null;
+}
 
 export function frameBox(image: HTMLImageElement, format: Format, zoom: number) {
   const { naturalWidth: w, naturalHeight: h } = image;
-  const [tw, th] = format === 'mobile' ? [1080, 2340] : [1920, 1080];
-  const scale = Math.min(1, w / tw / zoom, h / th / zoom);
-  const width = Math.max(1, Math.floor(tw * scale));
-  const height = Math.max(1, Math.floor(th * scale));
-  const ratio = Math.max(width / w, height / h) * zoom;
-  return { width, height, imageWidth: w * ratio, imageHeight: h * ratio };
+  const {width, height, label} = targets[format];
+  const nativeZoom = Math.min(w / width, h / height);
+  if (nativeZoom < 1) throw Error(`${label} traži najmanje ${width} × ${height} px.`);
+  // Limit zoom to a native pixel per output pixel. The export always keeps its target dimensions.
+  const maxZoom = Math.floor(nativeZoom * 100) / 100;
+  const ratio = Math.max(1, Math.min(zoom, maxZoom)) / nativeZoom;
+  return { width, height, maxZoom, imageWidth: w * ratio, imageHeight: h * ratio };
 }
 
 export async function decodeImage(file: File, logo: boolean) {
@@ -34,8 +47,8 @@ export async function decodeImage(file: File, logo: boolean) {
       if (!ctx.getImageData(0, 0, 96, 96).data.some((a, i) => i % 4 === 3 && a > 30)) {
         throw Error('Logo je proziran. Odaberi datoteku s vidljivim potpisom.');
       }
-    } else if (Math.min(image.naturalWidth, image.naturalHeight) < 300) {
-      throw Error('Odaberi veću fotografiju. Kraća stranica treba imati barem 300 piksela.');
+    } else if (!availableFormats(image)) {
+      throw Error(`Fotografija ima ${image.naturalWidth} × ${image.naturalHeight} px. Odaberi veću fotografiju za mobitel (najmanje 1440 × 3200 px) ili računalo (najmanje 3840 × 2160 px).`);
     }
     return image;
   } finally {
@@ -45,16 +58,22 @@ export async function decodeImage(file: File, logo: boolean) {
 
 // A fresh canvas for each export flattens the signature and omits the camera's EXIF metadata.
 export function renderFrame(canvas: HTMLCanvasElement, image: HTMLImageElement, logo: HTMLImageElement | null,
-  author: string, format: Format, crop: Crop) {
-  const {width:w, height:h, imageWidth, imageHeight} = frameBox(image, format, crop.zoom);
-  canvas.width = w;
-  canvas.height = h;
+  author: string, format: Format, crop: Crop, preview = false) {
+  const { width, height, imageWidth, imageHeight } = frameBox(image, format, crop.zoom);
+  // Render the same crop in a smaller preview so dragging does not reallocate a 4K canvas.
+  const w = preview ? width / 2 : width;
+  const h = preview ? height / 2 : height;
+  if (canvas.width !== w) canvas.width = w;
+  if (canvas.height !== h) canvas.height = h;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw Error('Nije moguće prikazati kadar u ovom pregledniku.');
+  ctx.shadowColor = 'transparent';
   ctx.imageSmoothingQuality = 'high';
   ctx.fillStyle = '#142724';
   ctx.fillRect(0, 0, w, h);
-  ctx.drawImage(image, (w - imageWidth) * crop.x, (h - imageHeight) * crop.y, imageWidth, imageHeight);
+  const sw = Math.min(image.naturalWidth, image.naturalWidth * width / imageWidth);
+  const sh = Math.min(image.naturalHeight, image.naturalHeight * height / imageHeight);
+  ctx.drawImage(image, (image.naturalWidth - sw) * crop.x, (image.naturalHeight - sh) * crop.y, sw, sh, 0, 0, w, h);
   if (!logo) return;
   const mobile = format === 'mobile';
   const right = crop.side === 'right';
@@ -77,9 +96,11 @@ export function renderFrame(canvas: HTMLCanvasElement, image: HTMLImageElement, 
   ctx.fillText('© ' + author, anchor, bottom + font * .38, limit * 1.22);
 }
 
-export async function makeSignedPair(image: HTMLImageElement, logo: HTMLImageElement, author: string,
-  crops: Record<Format, Crop>) {
+export async function makeWallpapers(image: HTMLImageElement, logo: HTMLImageElement, author: string,
+  crops: Record<Format, Crop>, choice: Choice) {
+  if (!logo || !author.trim()) throw Error('Za potpis trebamo tvoj logo i ime.');
   async function encode(format: Format) {
+    if (choice !== 'both' && choice !== format) return null;
     const canvas = document.createElement('canvas');
     try {
       renderFrame(canvas, image, logo, author, format, crops[format]);
@@ -87,7 +108,7 @@ export async function makeSignedPair(image: HTMLImageElement, logo: HTMLImageEle
         const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/jpeg', quality));
         if (blob?.type === 'image/jpeg' && blob.size > 0 && blob.size <= 1_350_000) return blob;
       }
-      throw Error('Fotografija je prevelika za slanje. Pokušaj s manjom verzijom.');
+      throw Error(`Potpisana fotografija za ${format === 'mobile' ? 'mobitel' : 'računalo'} prevelika je za slanje. Pokušaj s drugim kadrom ili drugom fotografijom.`);
     } finally {
       canvas.width = canvas.height = 0;
     }

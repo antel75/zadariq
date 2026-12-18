@@ -28,7 +28,7 @@ function portfolio(value) {
   } catch { return null; }
 }
 
-// The browser sends two canvas JPEGs, never the photographer's originals.
+// Each selected format must be a signed canvas export at its native resolution.
 function jpeg(value, format, upstream = false) {
   const err = upstream ? 502 : 400;
   check(typeof value === 'string', err);
@@ -45,8 +45,8 @@ function jpeg(value, format, upstream = false) {
     if (marker === 0xc0 || marker === 0xc2) {
       check(!frame && size >= 11, err);
       const h = bytes.readUInt16BE(i + 5), w = bytes.readUInt16BE(i + 7);
-      const [maxW, maxH] = format === 'mobile' ? [1080,2340] : [1920,1080];
-      check(w > 0 && h > 0 && w <= maxW && h <= maxH && Math.abs(w * maxH - h * maxW) <= Math.max(maxW,maxH), err);
+      const [width, height] = format === 'mobile' ? [1440,3200] : [3840,2160];
+      check(w === width && h === height, err);
       frame = true;
     }
     if (marker === 0xda) {
@@ -58,25 +58,26 @@ function jpeg(value, format, upstream = false) {
   throw Object.assign(new Error(), {status:err});
 }
 
-function urls(id, action) {
+function urls(id, action, hasMobile, hasDesktop) {
   check(validId(id), 502);
   const prefix = '/api/photos?action=' + action + '&id=' + id + '&format=';
-  return {mobile:prefix + 'mobile', desktop:prefix + 'desktop'};
+  return {mobile:hasMobile ? prefix + 'mobile' : null, desktop:hasDesktop ? prefix + 'desktop' : null};
 }
 function studio(data) {
   check(typeof data?.author === 'string' && typeof data.username === 'string' && Array.isArray(data.photos), 502);
-  return {author:data.author, username:data.username, photos:data.photos.map(({id,title,status}) => {
+  return {author:data.author, username:data.username, photos:data.photos.map(({id,title,status,hasMobile,hasDesktop,publishedAt}) => {
     check(validId(id) && typeof title === 'string' && ['pending','published','withdrawn'].includes(status),502);
-    return {id,title,status,...(status === 'withdrawn' ? {desktop:null,mobile:null} : urls(id,'mine'))};
+    return {id,title,status,publishedAt,...(status === 'withdrawn' ? {desktop:null,mobile:null} : urls(id,'mine',hasMobile,hasDesktop))};
   })};
 }
 function gallery(data, review) {
   check(Array.isArray(data), 502);
-  return data.map(({id,title,story,author,portfolio:link,publishedAt,status}) => {
+  return data.map(({id,title,story,author,portfolio:link,publishedAt,status,hasMobile,hasDesktop}) => {
     check(validId(id) && typeof title === 'string' && typeof author === 'string' &&
-      (review ? ['pending','published'].includes(status) : (!status || status === 'published')),502);
+      (hasMobile === true || hasDesktop === true) &&
+      (review ? ['pending','published'].includes(status) : status === 'published' && Date.parse(publishedAt)<=Date.now()),502);
     return {id,title,story:typeof story === 'string' ? story : '',author,portfolio:portfolio(link),publishedAt,
-      ...(review ? {mobile:null,desktop:null,status} : urls(id,'image'))};
+      ...(review ? {mobile:null,desktop:null,status,hasMobile,hasDesktop} : urls(id,'image',hasMobile,hasDesktop))};
   });
 }
 async function rpc(op, p, auth) {
@@ -160,8 +161,9 @@ export default async function handler(req, res) {
       p = {...p,token};
     }
     if (op === 'submit') {
-      jpeg(p.mobile,'mobile');
-      jpeg(p.desktop,'desktop');
+      check(p.mobile !== null || p.desktop !== null);
+      if (p.mobile !== null) jpeg(p.mobile,'mobile');
+      if (p.desktop !== null) jpeg(p.desktop,'desktop');
     }
     const data = await rpc(op,p,auth);
     if (op === 'login') {

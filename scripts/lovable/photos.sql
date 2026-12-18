@@ -13,11 +13,36 @@ create table if not exists private.iq_photo_pairs(
 alter table private.iq_photographers enable row level security;
 alter table private.iq_photo_pairs enable row level security;
 revoke all on private.iq_photographers,private.iq_photo_pairs from anon,authenticated,public;
+-- The public RPC can be called without Vercel. Check the dimensions there too.
+create or replace function private.iq_frame_ok(img bytea, w integer, h integer) returns boolean
+language plpgsql immutable strict set search_path='' as $$
+declare at_byte int:=2; marker int; size int; seen boolean:=false; data bytea:=substring(img from 1 for 65536);
+begin
+ if length(img) not between 24 and 1350000 or encode(substr(img,1,3),'hex')<>'ffd8ff'
+   or encode(substr(img,length(img)-1),'hex')<>'ffd9' then return false; end if;
+ while at_byte+4<length(data) loop
+   if get_byte(data,at_byte)<>255 then return false; end if;
+   marker:=get_byte(data,at_byte+1);
+   size:=get_byte(data,at_byte+2)*256+get_byte(data,at_byte+3);
+   if size<2 or at_byte+size+2>=length(data)-2 then return false; end if;
+   if marker in (192,194) then
+     if seen or size<11 then return false; end if;
+     if get_byte(data,at_byte+5)*256+get_byte(data,at_byte+6)<>h
+       or get_byte(data,at_byte+7)*256+get_byte(data,at_byte+8)<>w then return false; end if;
+     seen:=true;
+   elsif marker=218 then return seen and size>=8;
+   end if;
+   at_byte:=at_byte+size+2;
+ end loop;
+ return false;
+end $$;
+revoke all on function private.iq_frame_ok(bytea,integer,integer) from public,anon,authenticated;
 create or replace function public.iq_photos(op text,p jsonb) returns jsonb
 language plpgsql security definer set search_path='' as $$
 declare
  a private.iq_photographers; k text; secret text; token text; result jsonb; admin_ok boolean:=false;
  main_image bytea; second_image bytea; pid uuid;
+ slot timestamp;
 begin
  if op in ('review','moderate','preview') then
    admin_ok:=coalesce(private.has_role(auth.uid(),'admin'::public.app_role),false);
@@ -49,7 +74,8 @@ begin
    end if;
  end if;
  if op in ('login','studio') then
-   select jsonb_build_object('username',a.username,'author',a.author,'photos',coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title,'status',status) order by consent_at desc),'[]')) into result
+   select jsonb_build_object('username',a.username,'author',a.author,'photos',coalesce(jsonb_agg(jsonb_build_object('id',id,'title',title,'status',status,
+    'publishedAt',published_at,'hasMobile',mobile is not null,'hasDesktop',desktop is not null) order by consent_at desc),'[]')) into result
     from private.iq_photo_pairs where owner_name=a.username;
    if op='login' then return jsonb_build_object('token',token,'studio',result); end if;
    return result;
@@ -57,31 +83,45 @@ begin
    update private.iq_photographers set session_hash=null,expires=null where username=a.username;
    return 'true';
  elsif op in ('gallery','review') then
-   select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'title',s.title,'story',s.story,'portfolio',s.portfolio,'status',s.status,'author',u.author,'publishedAt',s.published_at) order by s.published_at desc nulls first,s.consent_at desc),'[]') into result
+   select coalesce(jsonb_agg(jsonb_build_object('id',s.id,'title',s.title,'story',s.story,'portfolio',s.portfolio,'status',s.status,'author',u.author,'publishedAt',s.published_at,
+    'hasMobile',s.mobile is not null,'hasDesktop',s.desktop is not null) order by s.published_at desc nulls first,s.consent_at desc),'[]') into result
    from private.iq_photo_pairs s join private.iq_photographers u on u.username=s.owner_name
-   where s.status='published' or (admin_ok and s.status='pending');
+   where (s.status='published' and s.published_at<=now()) or (admin_ok and s.status in ('pending','published'));
    return result;
  elsif op='submit' then
    if p->'consent' is distinct from 'true'::jsonb or coalesce(length(btrim(p->>'title')),0) not between 1 and 70
     or length(p->>'story')>220 or length(p->>'portfolio')>300
     or (coalesce(p->>'portfolio','')<>'' and (p->>'portfolio') !~ '^https://[a-zA-Z0-9.-]+(/[^[:space:]]*)?$')
-    or coalesce(length(p->>'mobile'),0) not between 8 and 1800000 or coalesce(length(p->>'desktop'),0) not between 8 and 1800000 then return '{"error":400}'; end if;
+    or (p->>'mobile' is null and p->>'desktop' is null)
+    or length(p->>'mobile') not between 8 and 1800000 or length(p->>'desktop') not between 8 and 1800000 then return '{"error":400}'; end if;
    if (select count(*) from private.iq_photo_pairs where owner_name=a.username and (status<>'withdrawn' or consent_at>now()-interval '24 hours'))>=20 then return '{"error":429}'; end if;
    main_image:=decode(p->>'mobile','base64'); second_image:=decode(p->>'desktop','base64');
-   if left(encode(substr(main_image,1,3),'hex'),6)<>'ffd8ff' or encode(substr(second_image,1,3),'hex')<>'ffd8ff'
-    or encode(substr(main_image,length(main_image)-1),'hex')<>'ffd9' or encode(substr(second_image,length(second_image)-1),'hex')<>'ffd9' then return '{"error":400}'; end if;
-   insert into private.iq_photo_pairs(owner_name,title,story,portfolio,mobile,desktop)
-   values(a.username,btrim(p->>'title'),coalesce(p->>'story',''),nullif(p->>'portfolio',''),main_image,second_image);
+   if not private.iq_frame_ok(main_image,1440,3200) or not private.iq_frame_ok(second_image,3840,2160) then return '{"error":400}'; end if;
+   insert into private.iq_photo_pairs(owner_name,title,story,portfolio,mobile,desktop,consent_version)
+   values(a.username,btrim(p->>'title'),coalesce(p->>'story',''),nullif(p->>'portfolio',''),main_image,second_image,'personal-v2');
    return 'true';
  end if;
  if op not in ('image','mine','preview','moderate','withdraw') or op is null then return '{"error":400}'; end if;
  pid:=(p->>'id')::uuid;
  if op in ('image','mine','preview') then
    select to_jsonb(replace(encode(case p->>'format' when 'mobile' then mobile when 'desktop' then desktop end,'base64'),chr(10),'')) into result
-   from private.iq_photo_pairs where id=pid and status<>'withdrawn' and (status='published' or admin_ok or owner_name=a.username);
+   from private.iq_photo_pairs where id=pid and status<>'withdrawn'
+    and ((status='published' and published_at<=now()) or admin_ok or owner_name=a.username);
    return coalesce(result,'{"error":404}'::jsonb);
  elsif op='moderate' and admin_ok and p->>'status'='published' then
-   update private.iq_photo_pairs set status='published',published_at=now() where id=pid and status='pending';
+   -- One release per Zagreb calendar week, even when two editors approve concurrently.
+   perform pg_advisory_xact_lock(74038832);
+   slot:=date_trunc('week',now() at time zone 'Europe/Zagreb');
+   -- The two signed launch photographs are already on the CDN for this week.
+   if slot=timestamp '2026-12-14 00:00' then slot:=slot+interval '7 days'; end if;
+   while exists(select 1 from private.iq_photo_pairs where status='published'
+       and date_trunc('week',published_at at time zone 'Europe/Zagreb')=slot) loop
+     slot:=slot+interval '7 days';
+   end loop;
+   update private.iq_photo_pairs set status='published',published_at=greatest(now(),slot at time zone 'Europe/Zagreb')
+   where id=pid and status='pending' and (mobile is not null or desktop is not null)
+     and (mobile is null or private.iq_frame_ok(mobile,1440,3200))
+     and (desktop is null or private.iq_frame_ok(desktop,3840,2160));
  elsif op='withdraw' or (op='moderate' and admin_ok and p->>'status'='withdrawn') then
    update private.iq_photo_pairs set status='withdrawn',mobile=null,desktop=null where id=pid and (admin_ok or owner_name=a.username) and status<>'withdrawn';
  else return '{"error":400}';

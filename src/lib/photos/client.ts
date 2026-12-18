@@ -4,10 +4,10 @@ export type GalleryEntry = {
   desktop:string|null; mobile:string|null; publishedAt:string; illustration?:boolean;
   preview?:string; portrait?:string;
 };
-export type ReviewEntry = GalleryEntry & { status:'pending'|'published' };
+export type ReviewEntry = GalleryEntry & { status:'pending'|'published'; hasMobile:boolean; hasDesktop:boolean };
 export type StudioData = {
   author:string; username:string;
-  photos:{id:string;title:string;status:'pending'|'published'|'withdrawn';mobile:string|null;desktop:string|null}[];
+  photos:{id:string;title:string;status:'pending'|'published'|'withdrawn';mobile:string|null;desktop:string|null;publishedAt:string|null}[];
 };
 
 async function request<T>(action:string, data?:Record<string,unknown>):Promise<T> {
@@ -36,8 +36,8 @@ function base64(file:Blob):Promise<string>{
     reader.readAsDataURL(file);
   });
 }
-export async function submitPhoto(item:{title:string;story:string;portfolio:string;mobile:Blob;desktop:Blob;consent:boolean}){
-  const [mobile,desktop]=await Promise.all([base64(item.mobile),base64(item.desktop)]);
+export async function submitPhoto(item:{title:string;story:string;portfolio:string;mobile:Blob|null;desktop:Blob|null;consent:boolean}){
+  const [mobile,desktop]=await Promise.all([item.mobile && base64(item.mobile),item.desktop && base64(item.desktop)]);
   return request<void>('submit',{...item,mobile,desktop});
 }
 
@@ -55,7 +55,9 @@ export async function reviewList():Promise<ReviewEntry[]> {
   const urls:string[]=[];
   try {
     for(const entry of list) {
+      if (entry.status !== 'pending') continue;
       for(const format of ['mobile','desktop'] as const) {
+        if (!(format==='mobile' ? entry.hasMobile : entry.hasDesktop)) continue;
         const image=await editor<string>('preview',{id:entry.id,format});
         const bytes=Uint8Array.from(atob(image),c=>c.charCodeAt(0));
         entry[format]=URL.createObjectURL(new Blob([bytes],{type:'image/jpeg'}));
