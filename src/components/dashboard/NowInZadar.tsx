@@ -3,7 +3,7 @@ import { zagrebDate } from '@/lib/radar/calendar';
 import { type AppMode } from '@/hooks/useAppMode';
 import { useNavigate } from 'react-router-dom';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Pill, Stethoscope, Ship, Car, CloudRain, Zap, Droplets, AlertTriangle, Sunset, Sunrise, Phone, MapPin, Fuel, ShieldAlert, Coffee, UtensilsCrossed, Film, ShoppingBag, Landmark, Trophy, WifiOff } from 'lucide-react';
+import { Pill, Ship, Car, CloudRain, Zap, Droplets, AlertTriangle, Sunset, Sunrise, Phone, Fuel, ShieldAlert, Coffee, UtensilsCrossed, Film, ShoppingBag, Landmark, Trophy, WifiOff } from 'lucide-react';
 import { useSmartFerry, formatTime, getTimeRemaining } from '@/hooks/useTransportSchedules';
 import { getParkingStatus } from '@/data/parkingData';
 import { useIsHoliday } from '@/hooks/useIsHoliday';
@@ -41,7 +41,6 @@ function getWeatherAdvice(
   return t('advice.warmNoJacket');
 }
 
-const isNightHour = (h: number) => h >= 0 && h < 6;
 const isEveningOrNight = (h: number) => h >= 20 || h < 6;
 
 // ── Data hooks ──
@@ -229,8 +228,7 @@ function getModePriorityBoost(mode: SituationalMode, cardType: string): number {
 
 function selectTopCards(
   candidates: NowCard[],
-  fallbacks: NowCard[],
-  hour: number
+  fallbacks: NowCard[]
 ): NowCard[] {
   // Separate pinned cards (live sport, critical alerts) from the rest
   const pinned = candidates.filter(c => c.pinFirst);
@@ -471,7 +469,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
       answer: pharmacyLabel,
       action: () => {
         if (dutyPharmacy.phone) window.open(`tel:${dutyPharmacy.phone}`);
-        else navigate('/category/pharmacy?open=1');
+        else navigate('/danas');
       },
       priority: (mode === 'night' ? 105 : 80) + getModePriorityBoost(mode, 'pharmacy'),
       isActionable: true,
@@ -497,7 +495,8 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
       label: t('now.open247'),
       answer: open247Place.name,
       action: () => {
-        if (open247Place.maps_url) window.open(open247Place.maps_url, '_blank');
+        if (open247Place.maps_url) window.open(open247Place.maps_url, '_blank', 'noopener,noreferrer');
+        else navigate('/search?q=' + encodeURIComponent(open247Place.name));
       },
       priority: (isEveningOrNight(hour) ? 70 : 50) + getModePriorityBoost(mode, 'open247'),
       isActionable: true,
@@ -512,7 +511,7 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
       const cardType = isLate ? 'lastTransport' : 'transport';
       candidates.push({
         icon: Ship, iconColor: isLate ? 'text-orange-400' : 'text-accent',
-        label: isLate ? t('now.lastFerry') : t('now.nextFerry'),
+        label: t('now.nextFerry'),
         answer: `${ferry.destination || ferry.route} — ${formatTime(ferry.departure_time)} (${getTimeRemaining(ferry.departure_time)})`,
         action: () => navigate('/transport'),
         priority: 70 + getModePriorityBoost(mode, cardType),
@@ -540,14 +539,6 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
     action: () => navigate('/parking'),
     priority: 50 + getModePriorityBoost(mode, 'parking'),
     isActionable: true,
-  });
-
-  const crowdLevel = hour < 9 || hour >= 22 ? t('now.oldTownQuiet') : t('now.oldTownBusy');
-  candidates.push({
-    icon: MapPin, iconColor: 'text-[hsl(var(--status-open))]',
-    label: t('now.oldTown'), answer: crowdLevel,
-    action: () => {}, priority: (hour >= 8 && hour < 20) ? 50 : 20,
-    isActionable: false,
   });
 
   // ── Mode-specific contextual cards ──
@@ -650,8 +641,8 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
     {
       icon: Pill, iconColor: 'text-muted-foreground',
       label: t('now.pharmacy'),
-      answer: dutyPharmacy ? `${dutyPharmacy.name}` : t('now.pharmacyNoData'),
-      action: () => navigate('/category/pharmacy?open=1'),
+      answer: t('now.pharmacyDirectory'),
+      action: () => navigate('/danas'),
       priority: 100, isActionable: true,
     },
     {
@@ -663,14 +654,14 @@ export function NowInZadar({ mode = 'day', appMode = 'normal' }: NowInZadarProps
     },
     {
       icon: Fuel, iconColor: 'text-accent',
-      label: t('now.open247'),
-      answer: open247Place?.name || t('now.gasStation'),
-      action: () => { if (open247Place?.maps_url) window.open(open247Place.maps_url, '_blank'); },
+      label: t('category.gas'),
+      answer: t('search.placeholder'),
+      action: () => navigate('/category/gas'),
       priority: 80, isActionable: true,
     },
   ];
 
-  const topCards = selectTopCards(candidates, fallbacks, hour);
+  const topCards = selectTopCards(candidates, fallbacks);
 
   return (
     <div>
