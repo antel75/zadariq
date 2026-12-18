@@ -16,7 +16,7 @@ for (const item of [...films, ...series]) {
 }
 for(const [path,title,summary,image] of [
   ['/gledaj','Što gledati večeras?', 'Filmovi i serije kod kuće ili kino u Zadru. Odaberi prema vremenu i raspoloženju.', 'zadar'],
-  ['/marenda','Gdje na marendu u Zadru?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
+  ['/marenda','Gdje na marendu u Zadru i okolici?','Istraži jelovnike i cijene, nazovi lokal i dogovori marendu s ekipom.','marenda'],
   ['/izleti','Gdje na izlet iz Zadra?','Tri ideje za ovaj tjedan, s polazištima i prijedlozima za put.','izleti'],
   ['/puls','Puls grada','Kakva je gužva? Pogledaj svježe dojave i javi kako je u tvom dijelu Zadra.','zadar'],
   ['/radar','Radar Zadar','Pogledaj što radi u nedjelju, odaberi vrijeme dolaska i pronađi najbližu poslovnicu.','zadar'],

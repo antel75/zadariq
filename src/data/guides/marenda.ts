@@ -48,6 +48,21 @@ export const lunches: Lunch[] = [
     phone:'023 551 051', source:'https://batak.hr/batak-zadar/', keywords:'brunch vikend roštilj',
     about:'Radnim danom marenda, vikendom brunch', note:'Ako dogovaraš kasni doručak za vikend, na stranici zadarske poslovnice otvori zaseban brunch jelovnik.',
   },
+  {
+    slug:'heritage', name:'Bistro Heritage', area:'Poluotok', address:'Varoška 6, Zadar',
+    phone:'099 167 5295', source:'https://restaurant-heritage.eatbu.com/?lang=hr', keywords:'stari grad varoš bistro',
+    about:'Pauza u Varoši', note:'Prije dolaska na Poluotok nazovi bistro i provjeri do kada traje marenda.',
+  },
+  {
+    slug:'capos', name:'Capo’s', area:'Zagrebačka', address:'Zagrebačka 33, Zadar',
+    phone:'023 211 163', source:'https://www.facebook.com/61590322715450/', keywords:'capos roštilj s karakterom dvi pumpe za van',
+    about:'Kod dvi pumpe', note:'Ovaj je lokal u Zagrebačkoj. Pogledaj tjedni jelovnik na Facebooku ili nazovi za narudžbu za van.',
+  },
+  {
+    slug:'story-vir', name:'Story', area:'Vir', address:'Bobovik XVII/1, Vir',
+    phone:'092 430 1424', source:'https://storyvir.com/hr/usluge/marende/', keywords:'otok bobovik dostava privlaka',
+    about:'Marenda na Viru', note:'Za dostavu provjeri s restoranom pokrivaju li tvoju adresu i koliko se čeka.',
+  },
 ];
 
 export function menuFor(place: Lunch, today: string) {

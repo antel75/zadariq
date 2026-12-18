@@ -13,6 +13,7 @@
 .lunch-cover p {max-width:380px;margin-bottom:22px;font-weight:600}
 .lunch-cover small {position:absolute;bottom:14px;right:16px;background:#102117ad;border-radius:18px;font-size:11px;padding:3px 9px}
 .lunch-find {gap:12px;margin:26px 0 12px}
+@media(max-width:600px){.lunch .lunch-find{flex-wrap:wrap;gap:8px}.lunch .lunch-find label{flex:1 0 100%}.lunch .lunch-find button{flex:1 1 auto}}
 .lunch-find label {flex:1;min-width:0;padding:0 16px}
 .lunch-find button,.lunch-find label {border-radius:16px;border:1px solid var(--line);min-height:48px;background:hsl(var(--card))}
 .lunch-find input {font:inherit;background:transparent;min-width:0;flex:1;width:100%;height:42px}

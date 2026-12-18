@@ -1,0 +1,75 @@
+[
+  {
+    "venue": "capo",
+    "from": "10:00",
+    "until": "14:00",
+    "source": "https://www.facebook.com/100091227717782/posts/pfbid0PUz5x7SWb1uN9BgZqFGe1Ukc4spvnBpoe1bcpSHyQMLRBRfbH182JZoJPn8yKJRXl",
+    "dishes": [
+      [
+        "Oslić na bijelo",
+        8
+      ],
+      [
+        "Rižoto od liganja",
+        10
+      ]
+    ],
+    "day": "2026-12-18",
+    "checkedAt": "2026-12-18T08:56:04Z"
+  },
+  {
+    "venue": "capos",
+    "from": "10:00",
+    "until": "15:00",
+    "source": "https://www.facebook.com/61590322715450/posts/pfbid02S6tsxoNrWuwChbXMniRM3L44K3DUvkkC1XXCzTeWwhAkPjN8ZFeN1dD5uShcJEAZl",
+    "dishes": [
+      [
+        "Crni rižot od sipe",
+        9
+      ],
+      [
+        "Pržene lignje s pomfritom",
+        10
+      ]
+    ],
+    "day": "2026-12-18",
+    "checkedAt": "2026-12-18T08:56:04Z"
+  },
+  {
+    "venue": "heritage",
+    "until": "14:45",
+    "source": "https://www.facebook.com/reel/1042860008881531/",
+    "dishes": [
+      [
+        "Hrskava fritura s pomfritom",
+        10
+      ]
+    ],
+    "day": "2026-12-18",
+    "checkedAt": "2026-12-18T08:56:04Z"
+  },
+  {
+    "venue": "story-vir",
+    "source": "https://www.facebook.com/100089299416501/posts/pfbid02g6SDapp7EEqCFD2bCgMPqwqTAo3GJJUBTEGMXEicehgayQpXyT2v4yxHfdn1ibJCl",
+    "dishes": [
+      [
+        "Pašta fažol sa salatom",
+        7.5
+      ],
+      [
+        "Rižoto s kozicama",
+        9
+      ],
+      [
+        "Pržene lignje s pomfritom",
+        13
+      ],
+      [
+        "File brancina ili orade s blitvom",
+        14.5
+      ]
+    ],
+    "day": "2026-12-18",
+    "checkedAt": "2026-12-18T08:56:04Z"
+  }
+]

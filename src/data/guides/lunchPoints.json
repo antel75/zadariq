@@ -62,5 +62,29 @@
     "lng": 15.2557,
     "source": "https://batak.hr/batak-zadar/",
     "kind": "venue"
+  },
+  {
+    "slug": "heritage",
+    "address": "Varoška 6, Zadar",
+    "lat": 44.1132898,
+    "lng": 15.2262397,
+    "source": "https://restaurant-heritage.eatbu.com/?lang=hr",
+    "kind": "venue"
+  },
+  {
+    "slug": "capos",
+    "address": "Zagrebačka 33, Zadar",
+    "lat": 44.116113,
+    "lng": 15.259623,
+    "source": "https://geoportal.dgu.hr/cms/podaci-i-servisi/",
+    "kind": "address"
+  },
+  {
+    "slug": "story-vir",
+    "address": "Bobovik XVII/1, Vir",
+    "lat": 44.3068965,
+    "lng": 15.0980473,
+    "source": "https://storyvir.com/hr/usluge/marende/",
+    "kind": "venue"
   }
 ]

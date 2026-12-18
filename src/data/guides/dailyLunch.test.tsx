@@ -40,8 +40,22 @@ describe('Samo provjerene dnevne ponude', () => {
     const bistro = lunches.find(p => p.slug === 'pjat')!;
     const summer = { ...sample, venue: bistro.slug, source:bistro.source, day:'2026-06-01',
       checkedAt:'2026-05-31T22:30:00Z', until:undefined };
-    expect(menuToday(bistro,new Date('2026-06-01T21:59:59Z'),[summer])?.time).toBe('00:30');
+    expect(menuToday(bistro,new Date('2026-06-01T12:59:59Z'),[summer])?.time).toBe('00:30');
+    expect(menuToday(bistro,new Date('2026-06-01T13:00:00Z'),[summer])).toBeNull();
     expect(menuToday(bistro,new Date('2026-06-01T22:00:00Z'),[summer])).toBeNull();
+  });
+
+  it('provjerava dopuštenu objavu, lokaciju, satnicu i duplikate prije objave', () => {
+    expect(() => assertLunchReview()).not.toThrow();
+    const reel = { ...sample, venue:'heritage', source:'https://www.facebook.com/reel/1042860008881531/' };
+    expect(validLunch(reel)).toBe(true);
+    expect(validLunch({ ...reel, venue:'capos' })).toBe(false);
+    expect(validLunch({ ...reel, source:reel.source+'?comment_id=1' })).toBe(false);
+    expect(validLunch({ ...reel, source:'https://www.facebook.com/reel/12345/' })).toBe(false);
+    expect(validLunch({ ...sample, venue:'capos', source:'https://www.facebook.com/61590322715450/' })).toBe(false);
+    expect(validLunch({ ...sample, from:'14:00' })).toBe(false);
+    expect(validLunch({ ...sample, from:'10:00' })).toBe(true);
+    expect(validLunch({ ...sample, dishes:[['Riba',10],['Riba',12]] })).toBe(false);
   });
 
   afterEach(() => vi.useRealTimers());
