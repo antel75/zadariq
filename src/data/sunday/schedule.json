@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:28:25.193Z",
+  "generatedAt": "2026-12-18T05:31:15.117Z",
   "rows": [
     {
       "key": "bipa-bleiburskih-zrtava-17",
@@ -12,7 +12,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "bipa-siroka-ulica-3",
@@ -25,7 +25,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "bipa-ulica-bana-josipa-jelacica-20",
@@ -38,7 +38,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "bipa-ulica-benka-benkovica-17",
@@ -51,7 +51,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "city-park",
@@ -64,7 +64,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "dm-andrije-hebranga-2",
@@ -76,7 +76,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "dm-bleiburskih-zrtava-18",
@@ -88,7 +88,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "dm-ulica-akcije-maslenica-1",
@@ -100,7 +100,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "emmezeta",
@@ -114,7 +114,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "eurospin-ulica-4-gardijske-brigade-1",
@@ -126,7 +126,7 @@
         "nedjelja",
         "skrticaEuro"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "eurospin-ulica-matije-gupca-59",
@@ -139,7 +139,7 @@
         "nedjelja",
         "skrticaEuro"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "hey-park",
@@ -151,7 +151,7 @@
         "hey",
         "radne"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "interspar-ante-starcevica-5a",
@@ -163,7 +163,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "interspar-bleiburskih-zrtava-18",
@@ -176,7 +176,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "jysk-ulica-matije-gupca-59",
@@ -188,7 +188,7 @@
         "jysk",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "kaufland-andrije-hebranga-2",
@@ -202,7 +202,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "kaufland-ulica-4-gardijske-brigade-69",
@@ -216,7 +216,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "konzum-put-pudarice-34",
@@ -230,7 +230,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "konzum-ulica-bleiburskih-zrtava-17",
@@ -244,7 +244,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "lidl-benka-benkovica-17",
@@ -257,7 +257,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "lidl-benkovacka-cesta-2",
@@ -271,7 +271,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "lidl-put-murvice-18",
@@ -285,7 +285,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "muller-galleria",
@@ -296,7 +296,7 @@
       "sources": [
         "cg"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "pevex-ul-159-brigade-hv-6",
@@ -308,7 +308,7 @@
         "radne",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "pivac-gazenica",
@@ -320,7 +320,7 @@
         "pivac",
         "skrticaPivac"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "pivac-murvicka",
@@ -332,7 +332,7 @@
         "pivac",
         "skrticaPivac"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "plodine-biogradska-cesta-68",
@@ -345,7 +345,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-put-pudarice-11",
@@ -358,7 +358,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-put-simunova-2",
@@ -372,7 +372,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-ulica-andrije-hebranga-10a",
@@ -386,7 +386,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-ulica-ivana-lucica-18",
@@ -400,7 +400,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-ulica-krste-odaka-5a",
@@ -414,7 +414,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-ulica-matije-gupca-22a",
@@ -428,7 +428,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-ulica-miroslava-krleze-1a",
@@ -442,7 +442,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-ulica-zrinsko-frankopanska-18",
@@ -456,7 +456,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "ribola-vukovarska-ulica-6a",
@@ -470,7 +470,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "spar-ulica-akcije-maslenica-1",
@@ -483,7 +483,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "sport-vision-ulica-matije-gupca-59",
@@ -495,7 +495,7 @@
         "radne",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "studenac-ul-mihovila-pavlinovica-49",
@@ -509,7 +509,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "supernova",
@@ -521,7 +521,7 @@
         "supernova",
         "nedjelja"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "tommy-ulica-marka-marulica-7",
@@ -533,7 +533,7 @@
         "nedjelja",
         "portal"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "lidl-put-murvice-18",
@@ -544,7 +544,7 @@
       "sources": [
         "lidl2"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "muller-galleria",
@@ -555,7 +555,7 @@
       "sources": [
         "cg"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     },
     {
       "key": "spar-galleria",
@@ -566,7 +566,7 @@
       "sources": [
         "cgspar"
       ],
-      "fetchedAt": "2026-12-18T01:28:25.193Z"
+      "fetchedAt": "2026-12-18T05:31:15.117Z"
     }
   ],
   "blocked": [
