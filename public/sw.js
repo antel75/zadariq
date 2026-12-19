@@ -3,8 +3,8 @@ self.addEventListener('push', function(event) {
   const title = data.title || 'ZadarIQ';
   const options = {
     body: data.body || '',
-    icon: '/kompas-192.png?v=3',
-    badge: '/kompas-192.png?v=3',
+    icon: '/kompas-192.png?v=4',
+    badge: '/kompas-192.png?v=4',
     data: { url: data.url || '/' }
   };
   event.waitUntil(self.registration.showNotification(title, options));
