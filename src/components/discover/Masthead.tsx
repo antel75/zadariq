@@ -8,7 +8,7 @@ import { ContentRefresh } from './ContentRefresh';
 export function Wordmark() {
   return (
     <Link className="iq-brand" to="/" aria-label="ZadarIQ početna">
-      <ZadarIQLogo size="large" />
+      <ZadarIQLogo decorative />
     </Link>
   );
 }

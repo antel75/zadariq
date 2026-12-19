@@ -1,13 +1,38 @@
-export function ZadarIQLogo({ size = 'default' }: { size?: 'default' | 'large' }) {
-  const edge = size === 'large' ? 38 : 28;
+// The compass and Q share Manrope ExtraBold's outside curve and the same
+// 45° cut on the baseline. All letters use the same coordinate system.
+// Manrope Project Authors, SIL OFL 1.1 — see public/otkrica/Manrope-OFL.txt.
+const bowl = 'M758 1500Q542 1500 385 1406Q229 1312 144 1143Q60 974 60 750Q60 526 144 357Q229 188 385 94Q542 0 758 0Q974 0 1130 94Q1287 188 1371 357Q1456 526 1456 750Q1456 974 1371 1143Q1287 1312 1130 1406Q974 1500 758 1500Z';
+const counter = 'M758 1244Q895 1246 986 1185Q1077 1124 1122 1012Q1168 900 1168 750Q1168 600 1122 490Q1077 380 986 319Q895 258 758 256Q621 254 530 315Q439 376 393 488Q348 600 348 750Q348 900 393 1010Q439 1120 530 1181Q621 1242 758 1244Z';
+const tip = '1508 1332 1340 1500';
+const needle = `M300 292 908 600 1116 940 ${tip} 948 1108 608 900Z`;
+const lowerA = 'M440 1500Q324 1500 243 1456Q163 1411 121 1337Q80 1262 80 1172Q80 1097 103 1035Q126 973 177 926Q229 878 316 846Q376 824 459 807Q542 790 647 775Q752 759 878 740L780 794Q780 698 734 653Q688 608 580 608Q520 608 455 637Q390 666 364 740L118 662Q159 528 272 444Q385 360 580 360Q723 360 834 404Q945 448 1002 556Q1034 616 1040 676Q1046 736 1046 810L1046 1470L808 1470L808 1248L842 1294Q763 1403 671 1452Q580 1500 440 1500ZM498 1286Q573 1286 624 1260Q676 1233 706 1199Q737 1165 748 1142Q769 1098 772 1040Q776 981 776 942L856 962Q735 982 660 996Q585 1009 539 1020Q493 1031 458 1044Q418 1060 393 1079Q369 1097 357 1119Q346 1141 346 1168Q346 1205 364 1232Q383 1258 417 1272Q451 1286 498 1286Z';
+
+export function ZadarIQLogo({ decorative = false }: { decorative?: boolean }) {
   return (
-    <span className="iq-logotype">
-      <svg viewBox="0 0 42 42" width={edge} height={edge} fill="none" aria-hidden>
-        <circle cx="21" cy="21" r="20" fill="#ffce34" />
-        <path d="M9.8 9.8 24.8 17.2 37.5463 37.5463 17.2 24.8Z" fill="#172322" />
-        <circle cx="21" cy="21" r="2.85" fill="#ffce34" />
-      </svg>
-      <span>Zadar<span>IQ</span></span>
-    </span>
+    <svg
+      className="iq-logotype"
+      aria-hidden={decorative || undefined}
+      role={decorative ? undefined : 'img'}
+      aria-label={decorative ? undefined : 'ZadarIQ'}
+      viewBox="0 0 9014 1500"
+      width="151"
+      fill="currentColor"
+    >
+      <path d={bowl} fill="#ffce34" />
+      <path className="iq-needle" d={needle} fill="#172322" />
+      <circle cx="758" cy="750" r="107" fill="#ffce34" />
+
+      <path transform="translate(1838)" d="M100 1470L100 1436L784 284L160 284L160 30L1260 30L1260 64L580 1214L1240 1214L1240 1470L100 1470Z" />
+      <path transform="translate(3083)" d={lowerA} />
+      <path transform="translate(4134)" d="M578 1500Q429 1500 317 1425Q205 1350 142 1221Q80 1092 80 930Q80 765 143 637Q207 508 322 434Q437 360 592 360Q746 360 851 435Q956 510 1010 639Q1064 768 1064 930Q1064 1092 1009 1221Q955 1350 847 1425Q739 1500 578 1500ZM622 1258Q713 1258 767 1217Q822 1176 846 1102Q870 1028 870 930Q870 832 846 758Q822 684 769 643Q717 602 632 602Q541 602 482 647Q424 691 396 766Q368 840 368 930Q368 1021 395 1096Q422 1170 478 1214Q534 1258 622 1258ZM870 1470L870 730L836 730L836 30L1110 30L1110 1470L870 1470Z" />
+      <path transform="translate(5269)" d={lowerA} />
+      <path transform="translate(6320)" d="M140 1470L140 390L380 390L380 654L354 620Q375 564 410 518Q445 472 496 442Q535 418 581 405Q627 391 676 388Q725 384 774 390L774 644Q729 630 669 635Q610 639 562 662Q514 684 481 721Q448 757 431 807Q414 856 414 918L414 1470L140 1470Z" />
+      <path transform="translate(7029)" d="M160 1470L160 30L432 30L432 1470L160 1470Z" />
+
+      <g transform="translate(7506)">
+        <path d={bowl + counter} />
+        <path d={`M854 1014 1022 846 ${tip}Z`} />
+      </g>
+    </svg>
   );
 }

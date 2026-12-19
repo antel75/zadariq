@@ -170,7 +170,8 @@
 .city-auth {display:grid;place-items:center;min-height:calc(100dvh - var(--city-header));padding:38px 17px}
 .city-auth>div {max-width:490px;padding:clamp(9px,2vw,24px)}
 .city-auth>div.text-center,.city-auth>div.space-y-5 {padding:clamp(25px,4vw,48px)}
-.city-auth .iq-logotype {font-size:26px;gap:6px}
+.city-auth .iq-logotype {width:131px}
+.dark .city-shell .iq-needle {stroke:#ffce34;stroke-width:60;stroke-linejoin:round;paint-order:stroke fill}
 :is(.city-auth,.workspace-body,.city-form) button[type=submit]:not([role=tab]),.city-auth .w-full.bg-primary,.workspace-body button.w-full.bg-primary {background:var(--sun);color:#172322;min-height:47px;font-weight:800;border-radius:40px}
 :is(.city-auth,.workspace-body,.city-form) button[type=submit]:hover:not([role=tab]) {background:#ffe27d}
 .city-workspace.owner-overview > .workspace-body,.city-workspace.admin-workspace > .workspace-body {padding:0 0 42px;border:none;box-shadow:none;background:none}

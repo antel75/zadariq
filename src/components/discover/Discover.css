@@ -37,11 +37,8 @@
 .iq-tile-actions,.iq-tile-actions>*,.iq-lead-tip,.iq-footer-links,.iq-panel-title,
 .iq-find,.iq-row-link,.iq-toast,.iq-detail-top,.iq-detail-top>a,.iq-links a {display:flex;align-items:center}
 .iq-header {height:80px;gap:clamp(28px,5vw,78px)}
-.iq-brand {gap:8px;font-size:30px;font-weight:800;letter-spacing:-.064em;line-height:1;flex:none}
-.iq-logotype {display:inline-flex;align-items:center;gap:inherit;font-weight:800;letter-spacing:-.064em;line-height:1}
-.iq-logotype > span span {letter-spacing:-.058em}
-.iq-brand .iq-logotype svg {flex:none}
-.iq-footer .iq-brand {gap:6px}
+.iq-brand {flex:none;min-height:44px}
+.iq-logotype {display:block;width:151px;height:auto;flex:none}
 .iq-nav {height:100%;gap:clamp(22px,2.4vw,36px);font-size:15px;font-weight:700}
 .iq-nav>* {gap:6px;position:relative;height:100%;color:#52605c;white-space:nowrap}
 .iq-nav>*:hover,.iq-nav>[aria-current] {color:var(--ink)}
@@ -133,8 +130,7 @@
 .iq-lead-tip p {margin-top:5px;color:#d9e3dd}
 .iq-footer {border-top:1px solid var(--line);padding:28px 0 34px}
 .iq-footer>.iq-wrap {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.iq-footer .iq-brand {font-size:23px}
-.iq-footer .iq-brand svg {width:29px;height:29px}
+.iq-footer .iq-logotype {width:116px}
 .iq-footer-links {gap:14px 24px;font-size:13px;flex-wrap:wrap;font-weight:650}
 .iq-footer p,.iq-figure-info {width:100%;font-size:12px;color:var(--faint)}
 .iq-feed .iq-fine {margin:14px 0 24px}
@@ -193,8 +189,7 @@ div.iq-panel {width:min(calc(100% - 28px),510px);max-height:90dvh;overflow:auto;
   .iq-nav {font-size:14px;gap:20px}
   .iq-quick {gap:2px}
   .iq-quick .iq-tip {margin-left:5px;padding-inline:13px}
-  .iq-brand {font-size:26px;gap:6px}
-  .iq-brand svg {width:34px;height:34px}
+  .iq-header .iq-logotype {width:131px}
   .iq-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
   .iq-hero {min-height:388px}
   .iq-feature {max-width:70%}
@@ -263,8 +258,7 @@ div.iq-panel {width:min(calc(100% - 28px),510px);max-height:90dvh;overflow:auto;
   .iq-tag {font-size:11px}
 }
 @media(max-width:355px){
-  .iq-header .iq-brand {font-size:23px;gap:4px}
-  .iq-header .iq-brand svg {width:30px;height:30px}
+  .iq-header .iq-logotype {width:114px}
   .iq-quick {gap:0}
 }
 @media(prefers-reduced-motion:reduce){
