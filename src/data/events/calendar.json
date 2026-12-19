@@ -273,40 +273,6 @@
     "checkedOn": "2026-12-18"
   },
   {
-    "id": "bozicni-sajam-ovo-i-ono-20261219",
-    "title": "Božićni sajam Ovo i ono",
-    "start": "2026-12-19",
-    "time": "10:00",
-    "endsAt": "14:00",
-    "venue": "Gradska tržnica",
-    "region": "zadar",
-    "category": "festa",
-    "advent": true,
-    "url": "https://zadar.travel/hr/dogadaji/bo%C5%BEi%C4%87ni-sajam-ovo-i-ono-66",
-    "coords": [
-      44.114918,
-      15.227924
-    ],
-    "checkedOn": "2026-12-18"
-  },
-  {
-    "id": "kazaliste-na-forumu-20261219",
-    "title": "Kazalište i radionice za djecu na Forumu",
-    "start": "2026-12-19",
-    "time": "10:00",
-    "endsAt": "13:00",
-    "venue": "Forum",
-    "region": "zadar",
-    "category": "obitelj",
-    "advent": true,
-    "url": "https://zadar.travel/hr/dogadaji/u-susret-bo%C5%BEi%C4%87u:-dje%C4%8Dji-kazali%C5%A1ni-i-kreativni-program",
-    "coords": [
-      44.11555,
-      15.224407
-    ],
-    "checkedOn": "2026-12-18"
-  },
-  {
     "id": "subota-dobrih-djela-u-poratu-20261219",
     "title": "Subota dobrih djela u Poratu",
     "start": "2026-12-19",
@@ -383,6 +349,19 @@
     "checkedOn": "2026-12-18"
   },
   {
+    "id": "advent-kod-silje-20261219",
+    "title": "Kod Šilje na divljač s njokima ili burger za 4 €",
+    "start": "2026-12-19",
+    "time": "15:00",
+    "venue": "Kod Šilje, Ulica Ante Starčevića 19",
+    "region": "zadar",
+    "category": "gastro",
+    "advent": true,
+    "url": "https://www.instagram.com/reel/Dg-gOOroNHJ/",
+    "note": "Svako jelo stoji 4 €, a piće 3 €. Na humanitarnom Adventu u kvartu bit će i program za djecu, nagradna igra i DJ. Organizatori najavljuju program i u slučaju kiše.",
+    "checkedOn": "2026-12-19"
+  },
+  {
     "id": "paljenje-svijece-i-obiteljski-program-20261219",
     "title": "Paljenje svijeće i obiteljski program",
     "start": "2026-12-19",
@@ -413,23 +392,6 @@
     "checkedOn": "2026-12-18"
   },
   {
-    "id": "emanuel-20261219",
-    "title": "Emanuel",
-    "start": "2026-12-19",
-    "time": "19:00",
-    "endsAt": "21:00",
-    "venue": "Forum",
-    "region": "zadar",
-    "category": "koncerti",
-    "advent": true,
-    "url": "https://zadar.travel/hr/dogadaji/emanuel-2026",
-    "coords": [
-      44.115714,
-      15.224553
-    ],
-    "checkedOn": "2026-12-18"
-  },
-  {
     "id": "rock-repeticije-s-profesorom-prtom-20261219",
     "title": "Rock repeticije s Profesorom Prtom",
     "start": "2026-12-19",
@@ -439,12 +401,13 @@
     "region": "zadar",
     "category": "nocni-zivot",
     "advent": true,
-    "url": "https://zadar.travel/hr/dogadaji/rock-repeticije-live-%E2%80%93-profesor-prte-na-bo%C5%BEi%C4%87nom-gramofonu",
+    "url": "https://zadar.travel/hr/advent/events/rock-repeticije-live-%E2%80%93-profesor-prte-na-bo%C5%BEi%C4%87nom-gramofonu",
     "coords": [
       44.114918,
       15.227924
     ],
-    "checkedOn": "2026-12-18"
+    "checkedOn": "2026-12-19",
+    "price": "free"
   },
   {
     "id": "knin-aerodrom-20261219",

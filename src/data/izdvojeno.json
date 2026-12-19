@@ -1,5 +1,36 @@
 [
   {
+    "id": "izbor-lignja-murvica-20261219",
+    "topic": "discovery",
+    "title": "Lignja u METRO-u Murvica danas 11,96 €/kg, jučer 20,99 €",
+    "detail": "Za dva kilograma razlika je 18,06 €. U cjeniku za subotu 19. prosinca potraži šifru 245073. Za maloprodajni račun ne treba ti METRO kartica. Prije polaska provjeri zalihu i je li lignja svježa ili smrznuta. Cjenik to ne navodi.",
+    "source": "METRO Murvica · cjenik od 19. 12. u 6:31 (CSV)",
+    "url": "https://metrocjenik.com.hr/prodajno_skladiste_cash_and_carry_METRO_20261219T0631_S15_MURVICA_IK_2%2C_ZADAR.csv",
+    "checkedAt": "2026-12-19T06:36:42Z",
+    "expiresAt": "2026-12-19T18:00:00Z"
+  },
+  {
+    "id": "izbor-advent-izmjene-20261219",
+    "topic": "service",
+    "title": "Otkazani sajam na tržnici, dječji program i koncert na Forumu",
+    "detail": "U subotu 19. prosinca nema sajma „Ovo i ono” na Gradskoj tržnici. Na Forumu su otkazani jutarnja predstava i radionice za djecu te večernji koncert Emanuela.",
+    "source": "Turistička zajednica grada Zadra",
+    "url": "https://zadar.travel/hr/dogadaji",
+    "path": "/events",
+    "checkedAt": "2026-12-19T06:32:52Z",
+    "expiresAt": "2026-12-19T18:00:00Z"
+  },
+  {
+    "id": "izbor-intersport-zadar-20261219",
+    "topic": "discovery",
+    "title": "INTERSPORT u Supernovi daje 20 % popusta za kupnju iznad 70 €",
+    "detail": "Otvorenje u Supernovi Zadar je u subotu 19. prosinca u 10 sati. Popust vrijedi na redovne cijene. Ako odabereš artikl od 80 € na koji se popust primjenjuje, platit ćeš 64 €. Za kupnju od točno 70 € popust nije najavljen.",
+    "source": "INTERSPORT Hrvatska · uvjeti otvorenja",
+    "url": "https://www.intersport.hr/zones/otvorenje-intersport-zadar-supernova/",
+    "checkedAt": "2026-12-19T06:32:52Z",
+    "expiresAt": "2026-12-19T09:00:00Z"
+  },
+  {
     "id": "izbor-vidikovac-2026",
     "topic": "discovery",
     "title": "Advent na Vidikovcu uz besplatnu hranu i piće",
