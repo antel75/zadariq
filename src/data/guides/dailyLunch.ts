@@ -10,7 +10,10 @@ const businessPages = new Map([
   ['capos', '61590322715450'],
   ['story-vir', '100089299416501'],
 ]);
-const reviewedReels = new Map([['1042860008881531', 'heritage']]);
+const reviewedReels = new Map([
+  ['1042860008881531', 'heritage'],
+  ['2202581407009870', 'heritage'],
+]);
 
 export type DailyLunch = {
   venue: string;
