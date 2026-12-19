@@ -58,6 +58,13 @@
 .iq-quick .iq-tip {margin-left:12px;min-height:43px;padding:10px 19px;font-size:14px;gap:7px}
 .iq-count {position:absolute;right:0;top:0;background:var(--sun);border:1px solid #fff;line-height:17px;min-width:19px;border-radius:10px;font-size:11px;font-weight:800}
 .iq-quick .iq-menu {display:none}
+.iq-refresh[data-new]::after {content:"";position:absolute;top:5px;right:4px;width:10px;height:10px;background:var(--sun);border-radius:50%;box-shadow:0 0 0 1px var(--ink)}
+.iq-refresh[aria-busy=true] {color:var(--pine)}
+@media(prefers-reduced-motion:no-preference) {
+  .iq-refresh[aria-busy=true] svg {animation:iq-reload .85s linear infinite}
+}
+@keyframes iq-reload {to {transform:rotate(360deg)}}
+.iq-pull {position:fixed;z-index:35;top:calc(12px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none;border-radius:22px;padding:10px 16px;font-weight:750;font-size:14px;color:#fff;background:#176353;box-shadow:0 3px 12px #0002}
 
 /* Naslovna fotografija */
 .iq-hero {margin-top:27px;position:relative;isolation:isolate;border-radius:26px;overflow:hidden;background:#293b31;color:white;display:flex;align-items:center;min-height:clamp(400px,34vw,472px)}
@@ -254,6 +261,11 @@ div.iq-panel {width:min(calc(100% - 28px),510px);max-height:90dvh;overflow:auto;
   .iq-feature h1 {font-size:27px}
   .iq-feature .iq-btn {padding-inline:12px;font-size:13px}
   .iq-tag {font-size:11px}
+}
+@media(max-width:355px){
+  .iq-header .iq-brand {font-size:23px;gap:4px}
+  .iq-header .iq-brand svg {width:30px;height:30px}
+  .iq-quick {gap:0}
 }
 @media(prefers-reduced-motion:reduce){
   .iq-app * {transition:none!important}

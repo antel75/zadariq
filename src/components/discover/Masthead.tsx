@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Bookmark, ChevronDown, Menu, Plus, Search } from 'lucide-react';
 import type { Panel } from './Panels';
 import { ZadarIQLogo } from '@/components/ZadarIQLogo';
+import { ContentRefresh } from './ContentRefresh';
 
 export function Wordmark() {
   return (
@@ -33,6 +34,7 @@ export function Masthead({ open, count }: { open: (panel: Panel) => void; count:
           </button>
         </nav>
         <div className="iq-quick">
+          <ContentRefresh />
           <button className="iq-round" aria-label="Pretraži" onClick={() => open('search')}>
             <Search />
           </button>
