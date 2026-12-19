@@ -58,6 +58,44 @@ describe('Samo provjerene dnevne ponude', () => {
     expect(validLunch({ ...sample, dishes:[['Riba',10],['Riba',12]] })).toBe(false);
   });
 
+  it('prikazuje vikend ručkove samo na odgovarajući zagrebački datum', () => {
+    const place = lunches.find(p=>p.slug==='story-vir')!;
+    const meal: DailyLunch = {
+      venue:place.slug, source:place.source, day:'2026-12-19', checkedAt:'2026-12-18T23:00:00Z',
+      dishes:[['Peka',40]], familyBillDiscount:10,
+      weekend:[{dish:'Peka',kind:'Obiteljski ručak',people:4,reservationRequired:true}],
+    };
+    expect(menuToday(place,new Date('2026-12-18T22:59:59Z'),[meal])).toBeNull();
+    expect(menuToday(place,new Date(meal.checkedAt),[meal])?.familyBillDiscount).toBe(10);
+    expect(menuToday(place,new Date('2026-12-19T23:00:00Z'),[meal])).toBeNull();
+    expect(validLunch({...meal,day:'2026-12-20',checkedAt:'2026-12-20T08:00:00Z'})).toBe(true);
+    expect(validLunch({...meal,day:'2026-12-21',checkedAt:'2026-12-21T08:00:00Z'})).toBe(false);
+    expect(validLunch({...meal,familyBillDiscount:101})).toBe(false);
+    expect(validLunch({...meal,weekend:[{dish:'Drugo',kind:'Pečenje'}]})).toBe(false);
+    expect(validLunch({...meal,weekend:[{dish:'Peka',kind:'Pečenje',people:0}]})).toBe(false);
+  });
+
+  it('razdvaja cijenu po osobi, broj osoba, rezervaciju i obiteljski popust', () => {
+    vi.useFakeTimers({toFake:['Date']});
+    vi.setSystemTime(new Date('2026-12-20T11:00:00Z'));
+    const place = lunches.find(p=>p.slug==='story-vir')!;
+    const saved = publishedLunches.splice(0,publishedLunches.length,{
+      venue:place.slug, source:place.source, day:'2026-12-20', checkedAt:'2026-12-20T08:00:00Z',
+      dishes:[['Peka',18]], familyBillDiscount:10,
+      weekend:[{dish:'Peka',kind:'Obiteljski ručak',people:4,perPerson:true,reservationRequired:true}],
+    });
+    try {
+      render(<LanguageProvider><HelmetProvider><MemoryRouter future={{v7_startTransition:true,v7_relativeSplatPath:true}}>
+        <Marenda />
+      </MemoryRouter></HelmetProvider></LanguageProvider>);
+      expect(screen.getByRole('heading',{name:'Marende i vikend ručkovi'})).toBeVisible();
+      for (const text of ['Obiteljski ručak','Broj osoba · 4','Obvezna rezervacija','po osobi','Obiteljski popust · 10 % na ukupan račun'])
+        expect(screen.getByText(text)).toBeVisible();
+      fireEvent.click(screen.getByRole('button',{name:'Do 10 €'}));
+      expect(screen.queryByText('Obiteljski ručak')).toBeNull();
+    } finally { publishedLunches.splice(0,publishedLunches.length,...saved); }
+  });
+
   afterEach(() => vi.useRealTimers());
   it('izdvaja današnju objavu, skriva jelo bez cijene pod filtrom i uklanja isteklo', () => {
     vi.useFakeTimers({ toFake: ['Date'] });

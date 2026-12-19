@@ -15,7 +15,23 @@ const reviewedReels = new Map([
   ['2202581407009870', 'heritage'],
 ]);
 
+const lunchTypes = ['Obiteljski ručak', 'Vikend meni', 'Pečenje', 'Ispod peke', 'Meni u više sljedova'] as const;
+
+export function isWeekend(day: string) {
+  return [0, 6].includes(new Date(day + 'T12:00Z').getUTCDay());
+}
+
+type WeekendDish = {
+  dish: string;
+  kind: typeof lunchTypes[number];
+  people?: number;
+  perPerson?: boolean;
+  reservationRequired?: boolean;
+};
+
 export type DailyLunch = {
+  weekend?: WeekendDish[];
+  familyBillDiscount?: number;
   venue: string;
   day: string;
   checkedAt: string;
@@ -53,7 +69,7 @@ function isVenueSource(place: Lunch, source: string) {
 }
 
 export function validLunch(menu: DailyLunch) {
-  if (!menu || Object.keys(menu).some(k => !['venue','day','checkedAt','from','until','source','dishes'].includes(k))) return false;
+  if (!menu || Object.keys(menu).some(k => !['venue','day','checkedAt','from','until','source','dishes','weekend','familyBillDiscount'].includes(k))) return false;
   const place = lunches.find(p => p.slug === menu.venue);
   if (!place || !isVenueSource(place, menu.source)) return false;
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(menu.checkedAt)) return false;
@@ -64,11 +80,32 @@ export function validLunch(menu: DailyLunch) {
   if (menu.until !== undefined && !isTime(menu.until)) return false;
   if (menu.from !== undefined && (!isTime(menu.from) || menu.from >= (menu.until ?? editorialCutoff))) return false;
   if (clock.format(checked) >= (menu.until ?? editorialCutoff)) return false;
-  if (place.slug === 'capo' || place.slug === 'batak') {
+  if ((place.slug === 'capo' || place.slug === 'batak') && !menu.weekend) {
     const weekday = new Date(menu.day + 'T12:00Z').getUTCDay();
     if (weekday === 0 || weekday === 6) return false;
   }
-  if (place.slug === 'capo' && (!menu.until || menu.until > '14:00' || menu.until <= '10:00')) return false;
+  if (place.slug === 'capo' && !menu.weekend && (!menu.until || menu.until > '14:00' || menu.until <= '10:00')) return false;
+  const { weekend, familyBillDiscount } = menu;
+  if (weekend !== undefined || familyBillDiscount !== undefined) {
+    if (!isWeekend(menu.day)) return false;
+    if (familyBillDiscount !== undefined && (!Number.isInteger(familyBillDiscount) ||
+        familyBillDiscount < 1 || familyBillDiscount > 100)) return false;
+    if (weekend !== undefined) {
+      if (!Array.isArray(weekend) || !weekend.length || !Array.isArray(menu.dishes)) return false;
+      const tagged = new Set<string>();
+      for (const offer of weekend) {
+        if (!offer || Object.keys(offer).some(k => !['dish','kind','people','perPerson','reservationRequired'].includes(k)) ||
+            !lunchTypes.includes(offer.kind) || tagged.has(offer.dish)) return false;
+        const row = menu.dishes.find(d => Array.isArray(d) && d[0] === offer.dish);
+        if (!row || (offer.perPerson !== undefined && (offer.perPerson !== true || row[1] === null)) ||
+            (offer.reservationRequired !== undefined && offer.reservationRequired !== true) ||
+            (offer.people !== undefined && (!Number.isInteger(offer.people) || offer.people < 1 || offer.people > 100))) return false;
+        tagged.add(offer.dish);
+      }
+    }
+  }
+  if ((place.slug === 'capo' || place.slug === 'batak') && menu.weekend &&
+      menu.weekend.length !== menu.dishes.length) return false;
   const seen = new Set<string>();
   return Array.isArray(menu.dishes) && menu.dishes.length > 0 && menu.dishes.every(dish => {
     if (!Array.isArray(dish) || dish.length !== 2) return false;

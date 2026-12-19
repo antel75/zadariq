@@ -19,7 +19,7 @@
   {
     "venue": "story-vir",
     "day": "2026-12-19",
-    "checkedAt": "2026-12-19T10:13:45Z",
+    "checkedAt": "2026-12-19T12:11:14Z",
     "source": "https://www.facebook.com/100089299416501/posts/pfbid02YFo3qb8Y7Be1D4d3acGPQMVqnBBWqJD2tnxTHjARs2cyKbtrZVRAhit2vDQmGeRLl",
     "dishes": [
       [
@@ -82,6 +82,13 @@
         "Poslovni ručak (krem juha od mrkve, svinjski medaljoni u umaku s riži-biži, lava cake)",
         13.5
       ]
+    ],
+    "familyBillDiscount": 10,
+    "weekend": [
+      {
+        "dish": "Poslovni ručak (krem juha od mrkve, svinjski medaljoni u umaku s riži-biži, lava cake)",
+        "kind": "Meni u više sljedova"
+      }
     ]
   }
 ]

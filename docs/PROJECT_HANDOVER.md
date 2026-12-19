@@ -1,5 +1,9 @@
 # ZadarIQ — pregled i preuzimanje projekta
 
+## Vikend ručkovi od 19. prosinca 2026.
+
+Na HP-u tri provjere marendi vikendom uključuju ručkove. Dodatna provjera subotom i nedjeljom u 12:00 po Zagrebu samostalno pregledava javne izvore. Nema novog Museova termina. Provjerene ponude objavljuju se na /marenda prema [uputama za vikend](MARENDA.md#vikend-ručkovi).
+
 ## Operativno stanje 18. prosinca 2026.
 
 Ovaj odjeljak ima prednost pred starijim bilješkama ispod. Dana 18. prosinca 2026. na GitHub su poslane grana `codex/otkrica` i produkcijska grana `main` s [izdanjem marendi d293304](https://github.com/antel75/zadariq/commit/d29330467414d3320450f2629a6d28806abf1ff4). Zadržati privatne izvještaje u ignoriranoj mapi `.otkrica/`.

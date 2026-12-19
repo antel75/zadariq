@@ -45,3 +45,10 @@
 .lunch-bottom {gap:20px;flex-wrap:wrap}
 @media(max-width:1090px){.lunch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.lunch-grid{grid-template-columns:minmax(0,1fr);gap:12px}.lunch-cover:after{background:linear-gradient(75deg,#102720df,#102720ab 48%,#11291c31)}.lunch-cover {border-radius:20px}.lunch-find label{padding:0 10px}.lunch-cover>div{padding:32px 19px 48px}.lunch-find button{padding:0 13px}.lunch-cover p{font-size:15px}.lunch-top a{font-size:13px}}
+.lunch-cover h1.lunch-weekend {font-size:clamp(30px,7vw,72px);line-height:1.08;letter-spacing:-.045em}
+.lunch-labels {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lunch-labels span,.lunch-kind {font-size:13px;font-weight:800;line-height:1.4}
+.lunch-labels span {padding:5px 10px;border-radius:10px;background:#fff2c3;color:#584200}
+.lunch-kind,.lunch-detail {display:block;color:var(--pine)}
+.lunch-kind {margin:5px 0 2px}
+.lunch-dishes b:has(.lunch-detail) {text-align:right}
